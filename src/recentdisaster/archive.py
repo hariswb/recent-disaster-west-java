@@ -11,6 +11,12 @@ sources from before the window, plus this run's. An archived source inside the w
 that no incident of this run claims was dropped (re-extracted as no incident, or split
 into another cluster), so it leaves the archive too.
 
+One stray report in a cluster must not chain two events for good (a Dramaga poisoning
+sharing one source with a Cirebon one became one 224-report entry). So an incident only
+merges with an entry it shares STRONG sources with, or that is about the same event as
+far as the archive can tell: same regency, related category, no other kecamatan. The
+sources it shares with any other entry move to it; that entry keeps the rest.
+
 `refs` holds every source as a short url hash and its time (matching, counts); `sources`
 keeps at most MAX_SOURCES links to show, publisher links before Google News ones, which
 are long and make up most sources. `ref_victims` holds the victim counts each source gave
@@ -45,6 +51,7 @@ MAX_SOURCES = 8
 # Reports stay in the cache for 48 hours, so an incident's entry is at most this old.
 _LOOKBACK = timedelta(days=3)
 FOLLOW_UP = timedelta(days=4)
+STRONG = 3
 _RARE = 2  # a rare word is in the headlines of at most this many regencies that week
 
 
@@ -124,8 +131,20 @@ def _dump(month: str, entries: list[dict]) -> str:
     return f'{{"month":"{month}","incidents":[\n{rows}\n]}}\n'
 
 
+def _compatible(e: dict, inc: dict) -> bool:
+    """Could be one event: no other regency or kecamatan, related category."""
+    gaz = gazetteer()
+    a, b = gaz.base(e.get("kab_kota")), gaz.base(inc.get("kab_kota"))
+    if a and b and a != b:
+        return False
+    if family(e["category"]) != family(inc["category"]) and not weather_pair(e["category"], inc["category"]):
+        return False
+    # two warehouse fires in one regency
+    return not (e.get("kecamatan") and inc.get("kecamatan") and e["kecamatan"].lower() != inc["kecamatan"].lower())
+
+
 class _FollowUps:
-    """Archived entries a source-less incident may follow up."""
+    """Archived entries a source-less incident may follow up: in the same, known regency."""
 
     def __init__(self, alive: dict[int, dict], cutoff: datetime):
         gaz = gazetteer()
@@ -139,17 +158,14 @@ class _FollowUps:
 
     def find(self, inc: dict, alive: dict[int, dict], touched: set[int]) -> tuple[int, list[str]] | None:
         """The entry `inc` follows up, and the rare words they share."""
-        base = gazetteer().base(inc.get("kab_kota"))
         first = _t(inc["first_reported"])
         words = {w for s in inc["sources"] for w in title_tokens(s["title"])}
         best = None
         for n, e in alive.items():
-            if n in touched or self.base.get(n) != base or not base:
+            if n in touched or not inc.get("kab_kota") or self.base.get(n) != gazetteer().base(inc["kab_kota"]):
                 continue
-            if family(e["category"]) != family(inc["category"]) and not weather_pair(e["category"], inc["category"]):
+            if not _compatible(e, inc):
                 continue
-            if e.get("kecamatan") and inc.get("kecamatan") and e["kecamatan"].lower() != inc["kecamatan"].lower():
-                continue  # two warehouse fires in one regency
             last = max((_t(t) for t in e["refs"].values() if _t(t) < self.cutoff), default=None)
             if last is None or not timedelta(0) <= first - last <= FOLLOW_UP:
                 continue
@@ -171,7 +187,8 @@ def update(incidents: list[dict], now: datetime, cutoff: datetime, root: Path = 
     # Incidents sharing a source with the archive claim their entries before any follow-up is linked.
     claimed = {n for inc in incidents for s in inc["sources"] if (n := owner.get(_ref(s["url"]))) is not None}
     for inc in incidents:
-        hits = sorted({n for s in inc["sources"] if (n := owner.get(_ref(s["url"]))) in alive})
+        shared = Counter(n for s in inc["sources"] if (n := owner.get(_ref(s["url"]))) in alive)
+        hits = sorted(n for n, k in shared.items() if k >= STRONG or _compatible(alive[n], inc))
         if not hits and (found := follow_ups.find(inc, alive, touched | claimed)):
             hits = [found[0]]
             log.info("follow-up: %r -> %r %s", inc["title"], alive[hits[0]]["title"], found[1])

@@ -158,3 +158,37 @@ def test_incidents_the_run_kept_apart_stay_apart(tmp_path):
     run(tmp_path, [mine("a1", ("https://x.id/1", 5), title="Longsor Tambang Emas Pongkor"),
                    mine("b2", ("https://x.id/2", 2), title="Longsor Tambang Emas Pongkor Lagi")])
     assert len(entries(tmp_path)) == 2
+
+
+def test_one_stray_report_does_not_chain_two_events(tmp_path):
+    cirebon = inc("c1", ("https://x.id/c1", 30), ("https://x.id/c2", 20), title="Keracunan MBG Kalijaga",
+                  category="mbg", kab_kota="Kota Cirebon")
+    run(tmp_path, [cirebon])
+    # This run's Bogor cluster wrongly picked up report c2 from the Cirebon event.
+    ids = run(tmp_path, [inc("b1", ("https://x.id/c2", 20), ("https://x.id/b2", 5), ("https://x.id/b3", 4),
+                             title="Keracunan MBG Dramaga", category="mbg", kab_kota="Kabupaten Bogor")])
+    assert ids == {"b1": "b1"}
+    by_id = {e["id"]: e for e in entries(tmp_path)}
+    assert by_id["c1"]["report_count"] == 1  # c2 moved with the run's cluster
+    assert by_id["b1"]["report_count"] == 3
+
+
+@pytest.mark.parametrize("kw, joins", [
+    ({"kab_kota": "Kabupaten Garut", "kecamatan": "Banjarwangi"}, True),
+    ({"kab_kota": "Kabupaten Garut", "kecamatan": "Pameungpeuk"}, False),  # another landslide
+    ({"kab_kota": None}, True),  # place unknown: no conflict
+])
+def test_a_report_shared_with_an_entry_joins_it_unless_they_conflict(tmp_path, kw, joins):
+    run(tmp_path, [inc("a1", ("https://x.id/1", 30), ("https://x.id/2", 20), title="Longsor Banjarwangi",
+                       category="longsor", kab_kota="Kabupaten Garut", kecamatan="Banjarwangi")])
+    ids = run(tmp_path, [inc("b1", ("https://x.id/2", 20), ("https://x.id/3", 5), title="Longsor", category="longsor", **kw)])
+    assert (ids["b1"] == "a1") is joins
+
+
+def test_many_shared_reports_join_despite_a_conflicting_place(tmp_path):
+    # One fire, two kecamatan from two extractions; five shared reports settle it.
+    old = [(f"https://x.id/{n}", 22 - n) for n in range(6)]
+    run(tmp_path, [inc("a1", *old, title="Kebakaran Pool DAMRI", category="kebakaran", kab_kota="Kota Bandung", kecamatan="Cicendo")])
+    ids = run(tmp_path, [inc("b1", *old[2:], ("https://x.id/9", 1), title="Kebakaran Pool DAMRI", category="kebakaran",
+                             kab_kota="Kota Bandung", kecamatan="Cidadap")])
+    assert ids == {"b1": "a1"}
