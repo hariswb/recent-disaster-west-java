@@ -69,6 +69,17 @@ def test_cluster_merges_same_event_across_outlets(make_item, now):
     assert merged["lat"] and merged["lon"]
 
 
+def test_cluster_merges_one_weather_disaster_filed_under_several_categories(make_item, now):
+    bogor = "Kabupaten Bogor"
+    reports = [
+        _report(make_item, now, "Update Evakuasi Longsor Tambang Emas Ilegal Bogor, 13 Orang Tewas", bogor, cat="longsor", dead=13),
+        _report(make_item, now, "19 Korban Longsor Tambang Emas Ilegal di Pongkor Bogor Masih Dicari", bogor, cat="lainnya", missing=19),
+        # same regency and day, a different weather event sharing only the place words
+        _report(make_item, now, "Banjir Rendam Puluhan Rumah di Cibinong Bogor", bogor, cat="banjir"),
+    ]
+    assert sorted(len(g) for g in cluster(reports)) == [1, 2]
+
+
 @pytest.fixture
 def isolated(tmp_path, monkeypatch, now):
     """Run the pipeline against canned feed items, no network."""

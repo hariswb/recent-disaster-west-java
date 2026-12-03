@@ -13,7 +13,9 @@ into another cluster), so it leaves the archive too.
 
 `refs` holds every source as a short url hash and its time (matching, counts); `sources`
 keeps at most MAX_SOURCES links to show, publisher links before Google News ones, which
-are long and make up most sources.
+are long and make up most sources. `ref_victims` holds the victim counts each source gave
+(sources giving none are left out); `victims` is recombined from it whenever `refs`
+changes, so a misread report that left the archive takes its count with it.
 """
 
 import hashlib
@@ -25,8 +27,8 @@ from pathlib import Path
 
 from recentdisaster.cluster import past_fields
 from recentdisaster.config import ARCHIVE_DIR, WIB
-from recentdisaster.models import Victims
 from recentdisaster.normalize import canonical_url
+from recentdisaster.victims import combine
 
 log = logging.getLogger(__name__)
 
@@ -52,9 +54,11 @@ def _shown(sources: list[dict]) -> list[dict]:
     return sorted(pick, key=lambda s: _t(s["published"]))
 
 
-def _finish(e: dict, refs: dict[str, str], sources: list[dict]) -> dict:
+def _finish(e: dict, refs: dict[str, str], sources: list[dict], victims: dict[str, dict]) -> dict:
     times = sorted(refs.values(), key=_t)
     e["refs"] = dict(sorted(refs.items(), key=lambda kv: _t(kv[1])))
+    e["ref_victims"] = {h: victims[h] for h in e["refs"] if h in victims}
+    e["victims"] = combine([e["ref_victims"].get(h, {}) for h in e["refs"]], e["category"])
     uniq: dict[str, dict] = {}
     for s in sources:
         if (h := _ref(s["url"])) in refs:
@@ -69,8 +73,9 @@ def _finish(e: dict, refs: dict[str, str], sources: list[dict]) -> dict:
 def _entry(inc: dict) -> dict:
     """What a recap needs: no confidence, no per-source headline."""
     e = {k: v for k, v in inc.items() if k not in ("confidence", "sources")}
-    sources = [{k: v for k, v in s.items() if k != "title"} for s in inc["sources"]]
-    return _finish(e, {_ref(s["url"]): s["published"] for s in sources}, sources)
+    sources = [{k: v for k, v in s.items() if k not in ("title", "victims")} for s in inc["sources"]]
+    victims = {_ref(s["url"]): s["victims"] for s in inc["sources"] if s.get("victims")}
+    return _finish(e, {_ref(s["url"]): s["published"] for s in sources}, sources, victims)
 
 
 def _merge(inc: dict, olds: list[dict], cutoff: datetime) -> dict:
@@ -83,14 +88,11 @@ def _merge(inc: dict, olds: list[dict], cutoff: datetime) -> dict:
     if not before:
         return e  # every report is in this run's window: this run's version stands
     e["event_time"] = e.get("event_time") or next((o["event_time"] for o in olds if o.get("event_time")), None)
-    e["victims"] = {
-        k: n for k in Victims.model_fields
-        if (n := max([e["victims"].get(k) or 0] + [o["victims"].get(k) or 0 for o in olds]))
-    }
     seen = {(x["type"], x.get("name")) for x in e["affected_entities"]}
     e["affected_entities"] = (e["affected_entities"] + [
         x for o in olds for x in o["affected_entities"] if (x["type"], x.get("name")) not in seen])[:10]
-    return _finish(e, {**before, **e["refs"]}, [*e["sources"], *(s for o in olds for s in o["sources"])])
+    victims = {h: v for o in olds for h, v in o["ref_victims"].items() if h in before} | e["ref_victims"]
+    return _finish(e, {**before, **e["refs"]}, [*e["sources"], *(s for o in olds for s in o["sources"])], victims)
 
 
 def _load(root: Path, month: str) -> list[dict]:
@@ -129,7 +131,7 @@ def update(incidents: list[dict], now: datetime, cutoff: datetime, root: Path = 
         if len(kept) == len(e["refs"]):
             continue
         if kept:
-            alive[n] = _finish(e, kept, e["sources"])
+            alive[n] = _finish(e, kept, e["sources"], e["ref_victims"])
         else:
             del alive[n]
 

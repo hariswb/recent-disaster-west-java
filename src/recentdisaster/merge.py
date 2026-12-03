@@ -8,7 +8,7 @@ import logging
 from datetime import timedelta
 
 from recentdisaster import llm
-from recentdisaster.cluster import _Cluster, _gap, family, title_tokens
+from recentdisaster.cluster import _Cluster, _gap, family, title_tokens, weather_pair
 from recentdisaster.config import WIB
 from recentdisaster.models import Report
 from recentdisaster.normalize import canonical_url
@@ -52,8 +52,8 @@ def _tokens(group: list[Report]) -> frozenset[str]:
 
 
 def candidates(groups: list[list[Report]], limit: int = MAX_PAIRS) -> list[tuple[int, int]]:
-    """Pairs the rules kept apart but that could be one event: same category family,
-    close in time, and sharing a word few clusters use. Best first."""
+    """Pairs the rules kept apart but that could be one event: same category family (or
+    two weather categories), close in time, and sharing a word few clusters use. Best first."""
     gaz = gazetteer()
     clusters = [_Cluster(g) for g in groups]
     toks = [_tokens(g) for g in groups]
@@ -68,7 +68,8 @@ def candidates(groups: list[list[Report]], limit: int = MAX_PAIRS) -> list[tuple
     for i, a in enumerate(clusters):
         for j in range(i + 1, len(clusters)):
             b = clusters[j]
-            if family(a.category) != family(b.category) or _gap(a, b) > MAX_GAP:
+            related = family(a.category) == family(b.category) or weather_pair(a.category, b.category)
+            if not related or _gap(a, b) > MAX_GAP:
                 continue
             shared = toks[i] & toks[j] & rare
             if not shared:

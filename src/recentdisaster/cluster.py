@@ -10,9 +10,10 @@ from functools import cache
 from rapidfuzz import fuzz
 
 from recentdisaster.config import WIB
-from recentdisaster.models import Report, Victims
+from recentdisaster.models import Report
 from recentdisaster.normalize import strip_site_suffix
 from recentdisaster.rules import Gazetteer, gazetteer, taxonomy
+from recentdisaster.victims import combine
 
 _STOP = set("""
 di ke dari dan yang untuk dengan pada dalam oleh akibat karena usai saat setelah sejak hingga sampai
@@ -154,6 +155,18 @@ def family(category: str | None) -> str | None:
     return next((min(f) for f in _FAMILIES if category in f), category)
 
 
+# One weather disaster is filed under any of these, article by article (the Pongkor mine
+# collapse was a landslide, a flood and "lainnya"). Unlike a family, they only merge on
+# headlines sharing two rare words ("tambang", "emas"): on a rainy day every headline
+# says "terjang", "rumah", "warga", and two floods and a landslide are separate events.
+_WEATHER = {"banjir", "longsor", "angin", "lainnya"}
+_RARE = 2  # a rare word is used in at most this many regencies
+
+
+def weather_pair(a: str | None, b: str | None) -> bool:
+    return a != b and a in _WEATHER and b in _WEATHER
+
+
 _ADVISORY = re.compile(
     r"\b(waspada|ingatkan|imbau|himbau|ajak|prospek cuaca|prakiraan|berpotensi|mengancam|pencegahan|antisipasi|sosialisasi|simulasi)\b",
     re.I,
@@ -189,6 +202,9 @@ class _Spread:
         """Some word is used in these regencies and nowhere else."""
         return any(self._bases.get(w, {None}) <= set(bases) for w in words)
 
+    def rare(self, words: frozenset[str]) -> frozenset[str]:
+        return frozenset(w for w in words if len(self._bases.get(w, ())) <= _RARE)
+
     def distinctive(self, words: frozenset[str], category, base) -> bool:
         return any(w in self._groups and self._groups[w] <= {(category, base)} for w in words)
 
@@ -223,7 +239,8 @@ def _same_event(a: _Cluster, b: _Cluster, spread: _Spread) -> bool:
     if any(_near_copy(x, y) for x, y in pairs):
         return True
     if family(a.category) != family(b.category):
-        return False
+        return bool(a.base and a.base == b.base and weather_pair(a.category, b.category)) and any(
+            len(spread.rare(title_tokens(x.item.title) & title_tokens(y.item.title))) >= 2 for x, y in pairs)
     # Two known, different kecamatan: two fires in one regency, not one.
     if a.kecamatans and b.kecamatans and not a.kecamatans & b.kecamatans:
         return False
@@ -279,10 +296,7 @@ def to_incident(reports: list[Report], gaz: Gazetteer) -> dict:
     kec = next((r.extraction.kecamatan for r in reports if r.extraction.kab_kota == kab and r.extraction.kecamatan), None)
     desa = next((r.extraction.desa for r in reports if r.extraction.kab_kota == kab and r.extraction.desa), None)
     coords = gaz.centroid(kab, kec)
-    victims = {
-        k: max((getattr(r.extraction.victims, k) or 0 for r in reports), default=0) or None
-        for k in Victims.model_fields
-    }
+    victims = combine([r.extraction.victims.model_dump(exclude_none=True) for r in reports], c.category)
     entities: dict[tuple, dict] = {}
     for r in reports:
         for e in r.extraction.affected_entities:
@@ -313,11 +327,12 @@ def to_incident(reports: list[Report], gaz: Gazetteer) -> dict:
         **past_fields(event_time, first),
         "first_reported": first.isoformat(),
         "last_reported": max(times).isoformat(),
-        "victims": {k: v for k, v in victims.items() if v},
+        "victims": victims,
         "affected_entities": list(entities.values())[:10],
         "sources": [
             {"name": r.item.source_name, "url": r.item.url, "title": r.item.title,
-             "published": r.time.isoformat()}
+             "published": r.time.isoformat(),
+             **({"victims": v} if (v := {k: n for k, n in r.extraction.victims.model_dump().items() if n}) else {})}
             for r in sorted(reports, key=lambda r: r.time)
         ],
         "report_count": len(reports),

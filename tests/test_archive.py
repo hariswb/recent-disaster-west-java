@@ -11,8 +11,9 @@ NOW = datetime(2026, 10, 20, 14, 0, tzinfo=WIB)
 
 
 def inc(id_, *sources, title="Banjir di Garut", **kw):
-    """sources: (url, hours before NOW)."""
-    src = [{"name": "S", "url": u, "title": "t", "published": (NOW - timedelta(hours=h)).isoformat()} for u, h in sources]
+    """sources: (url, hours before NOW[, victims])."""
+    src = [{"name": "S", "url": u, "title": "t", "published": (NOW - timedelta(hours=h)).isoformat(),
+            **({"victims": v[0]} if v else {})} for u, h, *v in sources]
     src.sort(key=lambda s: s["published"])
     return {"id": id_, "category": "banjir", "title": title, "victims": kw.pop("victims", {}), "affected_entities": [],
             "event_time": None, "first_reported": src[0]["published"], "last_reported": src[-1]["published"],
@@ -31,7 +32,7 @@ def test_follow_up_runs_extend_one_entry_and_keep_its_id(tmp_path):
     run(tmp_path, [inc("a1", ("https://x.id/1", 20), ("https://x.id/2", 6))])
     later = NOW + timedelta(hours=12)
     # Next run: report 1 is out of the window; 2 and a new 3 cluster under another id.
-    ids = archive.update([inc("b2", ("https://x.id/2", 6), ("https://x.id/3", -10), victims={"dead": 2})],
+    ids = archive.update([inc("b2", ("https://x.id/2", 6, {"dead": 2}), ("https://x.id/3", -10))],
                          later, later - timedelta(hours=24), tmp_path)
     assert ids == {"b2": "a1"}
     later2 = later + timedelta(hours=12)
@@ -39,8 +40,18 @@ def test_follow_up_runs_extend_one_entry_and_keep_its_id(tmp_path):
     [e] = entries(tmp_path)
     assert e["id"] == "a1"
     assert e["report_count"] == 4 and len(e["refs"]) == 4
-    assert e["victims"] == {"dead": 2}  # kept from the earlier version
-    assert "confidence" not in e and "title" not in e["sources"][0]
+    assert e["victims"] == {"dead": 2}  # report 2's count, kept after it left the window
+    assert e["ref_victims"] == {archive._ref("https://x.id/2"): {"dead": 2}}
+    assert "confidence" not in e and "title" not in e["sources"][0] and "victims" not in e["sources"][1]
+
+
+def test_a_misread_count_leaves_with_its_report(tmp_path):
+    # Report 1 misread "91 korban" as 91 dead; the run that re-extracts it inside the window drops it.
+    run(tmp_path, [inc("a1", ("https://x.id/1", 20, {"dead": 91}), ("https://x.id/2", 30, {"displaced": 91}))])
+    assert entries(tmp_path)[0]["victims"] == {"dead": 91, "displaced": 91}
+    run(tmp_path, [inc("a1", ("https://x.id/1", 20, {"displaced": 91}))])
+    [e] = entries(tmp_path)
+    assert e["victims"] == {"displaced": 91}
 
 
 def test_reports_dropped_inside_the_window_leave_the_archive(tmp_path):

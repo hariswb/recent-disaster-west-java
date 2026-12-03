@@ -54,6 +54,32 @@ def _finalize_llm(ext: Extraction, fallback: Extraction, gaz: rules.Gazetteer) -
     return ext.model_copy(update={"kab_kota": kab, "kecamatan": kec, "desa": ext.desa or fallback.desa, "victims": victims})
 
 
+def build_incidents(cache: Cache, cutoff: datetime, gaz: rules.Gazetteer, pool: "llm.ProviderPool | None" = None) -> tuple[list[dict], dict, int]:
+    """Incidents from every cached report in the window. Returns (incidents, LLM merge
+    stats, reports in the window). Without an available pool, only merges cached verdicts."""
+    in_window = [
+        r for r in cache.reports.values()
+        if r.time >= cutoff and r.extraction.is_incident and r.extraction.in_jabar and r.extraction.category
+        and not is_advisory(r)
+    ]
+    # One article cached under two urls (direct feed and Google News) in different runs.
+    kept = {id(it) for it in dedupe([r.item for r in in_window])}
+    in_window = [r for r in in_window if id(r.item) in kept]
+    groups = cluster(in_window)
+    merge_stats = {}
+    try:
+        groups, merge_stats = merge.refine(groups, pool or _NoPool(), cache.merges)
+    except Exception:  # refinement is a bonus; the rule clusters stand on their own
+        log.exception("LLM cluster refinement failed; using rule clusters")
+    incidents = unique_ids([to_incident(group, gaz) for group in groups])
+    incidents.sort(key=lambda i: i["last_reported"], reverse=True)
+    return incidents, merge_stats, len(in_window)
+
+
+class _NoPool:
+    available = False
+
+
 def run(
     *,
     use_llm: bool = True,
@@ -128,26 +154,10 @@ def run(
         )
 
     # 4. incidents from everything in the window (not only this run's feed items)
-    in_window = [
-        r for r in cache.reports.values()
-        if r.time >= cutoff and r.extraction.is_incident and r.extraction.in_jabar and r.extraction.category
-        and not is_advisory(r)
-    ]
-    # One article cached under two urls (direct feed and Google News) in different runs.
-    kept = {id(it) for it in dedupe([r.item for r in in_window])}
-    in_window = [r for r in in_window if id(r.item) in kept]
-    groups = cluster(in_window)
-    merge_stats = {}
     if llm_ok:
         pool.max_total += merge.CALL_RESERVE  # extraction may have used the whole cap
         pool.deadline += merge.TIME_RESERVE
-    if llm_ok and pool.available:
-        try:
-            groups, merge_stats = merge.refine(groups, pool, cache.merges)
-        except Exception:  # refinement is a bonus; the rule clusters stand on their own
-            log.exception("LLM cluster refinement failed; using rule clusters")
-    incidents = unique_ids([to_incident(group, gaz) for group in groups])
-    incidents.sort(key=lambda i: i["last_reported"], reverse=True)
+    incidents, merge_stats, n_in_window = build_incidents(cache, cutoff, gaz, pool if llm_ok else None)
     if not dry_run and archive_dir:
         # Kept for the weekly/monthly recaps; the archive's ids are stable across runs.
         try:
@@ -167,7 +177,7 @@ def run(
             "items_in_window": len(recent),
             "candidates": len(candidates),
             "extracted_this_run": counts,
-            "reports_in_window": len(in_window),
+            "reports_in_window": n_in_window,
             "incidents": len(incidents),
             "llm_merge": merge_stats,
         },
