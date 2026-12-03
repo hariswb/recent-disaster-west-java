@@ -76,15 +76,28 @@ export function pastTag(i) {
   return i.past ? `<span class="tag past">${PAST_LABEL}</span>` : "";
 }
 
-// Case list row. `detail` adds the impact line (topic/list level); the overview keeps rows to title + meta.
+// "25 Nov" or "25–30 Nov": the days a case was in the news (WIB).
+const fmtD = (iso, o) => new Intl.DateTimeFormat("id-ID", { timeZone: TZ, ...o }).format(new Date(iso));
+function newsDays(i) {
+  const a = fmtD(i.first_reported, { day: "numeric", month: "short" });
+  const b = fmtD(i.last_reported, { day: "numeric", month: "short" });
+  if (a === b) return a;
+  const sameMonth = fmtD(i.first_reported, { month: "short" }) === fmtD(i.last_reported, { month: "short" });
+  return `${sameMonth ? fmtD(i.first_reported, { day: "numeric" }) : a}–${b}`;
+}
+
+// Case list row. `detail` adds the impact line and when it was in the news; the overview keeps rows
+// to title + meta. A case merged from several reports says how many ("6 berita").
 export function caseRow(data, i, { detail = false, archived = false, now = new Date() } = {}) {
   const l = lensOf(i.category);
-  const impact = detail ? impactText(i, ["dead", "injured", "missing", "displaced"]) : "";
+  const impact = detail ? impactText(i) : "";
+  const when = archived ? newsDays(i) : ago(i.last_reported, now);
+  const n = i.report_count || i.sources?.length || 1;
   return `<li><a class="case-row" href="${esc(caseHref(i, archived))}" style="--lc:var(--l-${l.key})">
     <span class="case-body">
-      <span class="case-meta">${lensIcon(l, 16)}<span>${esc(catLabel(data, i.category))} · ${esc(shortKab(i.kab_kota) || "Jawa Barat")}</span>${detail ? `<span class="muted">· ${ago(i.last_reported, now)}</span>` : ""}${pastTag(i)}</span>
+      <span class="case-meta">${lensIcon(l, 16)}<span>${esc(catLabel(data, i.category))} · ${esc(shortKab(i.kab_kota) || "Jawa Barat")}</span>${detail ? `<span class="muted">· ${esc(when)}</span>` : ""}${pastTag(i)}</span>
       <span class="case-title">${esc(i.title)}</span>
-      ${impact ? `<span class="case-impact">${esc(impact)}</span>` : ""}
+      ${impact || (detail && n > 1) ? `<span class="case-impact">${impact ? `<span>${esc(impact)}</span>` : ""}${detail && n > 1 ? `<span class="case-n">${nf.format(n)} berita</span>` : ""}</span>` : ""}
     </span>${CHEVRON}
   </a></li>`;
 }
@@ -100,11 +113,6 @@ const CARET = '<svg class="caret" width="18" height="18" viewBox="0 0 24 24" fil
 export function select(id, label, options, value) {
   return `<label class="field" for="${id}"><span>${esc(label)}</span><span class="select"><select id="${id}">${options.map(([v, l]) =>
     `<option value="${esc(v)}"${v === value ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>${CARET}</span></label>`;
-}
-
-export function sortToggle(value) {
-  return `<div class="seg" role="group" aria-label="Urutkan">${[["dampak", "Dampak terbesar"], ["terbaru", "Terbaru"]].map(([k, l]) =>
-    `<button type="button" id="sort-${k}" data-sort="${k}" aria-pressed="${value === k}">${l}</button>`).join("")}</div>`;
 }
 
 export function lensChips(counts, value) {

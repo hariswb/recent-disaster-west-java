@@ -3,10 +3,11 @@
 // cases grouped by topic and folded. A second tab puts the same period on the map.
 // Past incidents (follow-ups of an event a week or more before the first report) are listed apart, not counted.
 import {
-  LENS, addDays, byLens, countBy, dayDate, esc, fmtUpdated, fmtYmd, headlineParts, impactText,
+  LENS, addDays, byLens, countBy, dayDate, esc, fmtUpdated, fmtYmd, headlineParts,
   lensIcon, lensOf, nf, shortKab, sortCases, totals, wibDay,
 } from "../model.js";
-import { analysisSection, caseHref, caseList, columnChart, contentNote, href, select } from "../ui.js";
+import { caseBrowser } from "../list.js";
+import { analysisSection, caseHref, caseList, columnChart, href } from "../ui.js";
 import { mapSection } from "./map.js";
 
 export const KIND = {
@@ -131,15 +132,14 @@ export function recap({ data, archive, period, query }) {
   const prevPeriod = recapPeriod(period.kind, period.prev);
   const prev = !period.current && since && prevPeriod.start >= since ? incidentsIn(archive, prevPeriod).list : null;
 
-  const wil = query.get("wil") || "";
-  const open = LENS[query.get("lensa")] ? query.get("lensa") : "";
   const t = totals(list);
   const pt = prev && totals(prev);
   const groups = byLens(list).filter((g) => g.count);
   const prevBy = prev && Object.fromEntries(byLens(prev).map((g) => [g.lens.key, g.count]));
   const kabs = countBy(list, (i) => i.kab_kota).slice(0, 6);
   const top = sortCases(list, "dampak").slice(0, 5);
-  const inWil = list.filter((i) => !wil || i.kab_kota === wil);
+  const browser = caseBrowser(data, list, { query, archived: true, lenses: true, clear: href(self),
+    empty: `Belum ada insiden tercatat ${k.when}.` });
 
   const FIG = [["dead", "meninggal"], ["injured", "luka / dirawat"], ["missing", "hilang"], ["displaced", "mengungsi"]];
   const figs = `<dl class="figures">${FIG.map(([key, label]) =>
@@ -147,7 +147,7 @@ export function recap({ data, archive, period, query }) {
       pt ? `<dd class="fig-prev">${esc(k.ago)}: ${nf.format(pt[key])}</dd>` : ""}</div>`).join("")}</dl>`;
 
   const topicRows = groups.map((g) => `<tr style="--lc:var(--l-${g.lens.key})">
-      <th scope="row"><a href="${href(self, { wil, lensa: g.lens.key })}" data-scroll="grp-${g.lens.key}">${lensIcon(g.lens, 18)}<span>${esc(g.lens.short)}</span></a></th>
+      <th scope="row"><a href="${href(self, { lensa: g.lens.key })}" data-scroll="h-kasus">${lensIcon(g.lens, 18)}<span>${esc(g.lens.short)}</span></a></th>
       <td><b>${nf.format(g.count)}</b>${prevBy ? ` <span class="d">${delta(g.count, prevBy[g.lens.key] || 0)}</span>` : ""}</td>
       <td>${g.totals.dead ? nf.format(g.totals.dead) : "–"}</td>
       <td>${g.totals.displaced ? nf.format(g.totals.displaced) : "–"}</td>
@@ -160,20 +160,6 @@ export function recap({ data, archive, period, query }) {
       <td><b>${nf.format(n)}</b></td>
       <td><span class="tl" style="--lc:var(--l-${l.key})">${lensIcon(l, 16)}${esc(l.short)}</span></td>
     </tr>`;
-  }).join("");
-
-  const SHOWN = 8;
-  const groupBlocks = byLens(inWil).filter((g) => g.count).map((g) => {
-    const cases = sortCases(g.items, "dampak");
-    const impact = impactText({ victims: g.totals }, ["dead", "injured", "missing", "displaced"]);
-    return `<details class="grp" id="grp-${g.lens.key}" style="--lc:var(--l-${g.lens.key})"${open === g.lens.key ? " open" : ""}>
-      <summary>${lensIcon(g.lens, 20)}<span class="grp-name">${esc(g.lens.label)}</span><span class="grp-n">${nf.format(g.count)}</span>
-        ${impact ? `<span class="grp-impact">${esc(impact)}</span>` : ""}</summary>
-      ${g.lens.sensitive ? contentNote() : ""}
-      ${caseList(data, cases.slice(0, SHOWN), { detail: true, archived: true })}
-      ${cases.length > SHOWN ? `<details class="grp-more"><summary>Tampilkan ${nf.format(cases.length - SHOWN)} kasus lainnya</summary>
-        ${caseList(data, cases.slice(SHOWN), { detail: true, archived: true })}</details>` : ""}
-    </details>`;
   }).join("");
 
   const html = `
@@ -220,25 +206,23 @@ export function recap({ data, archive, period, query }) {
     note: `Kajian dan pendapat pakar tentang kejadian di Jawa Barat yang terbit ${esc(k.when)}.`,
   })}
 
-  <section class="sec" aria-labelledby="h-kasus">
-    <h2 id="h-kasus">Kasus per topik</h2>
-    ${list.length ? `<div class="filters">
-      ${select("f-wil", "Wilayah", [["", "Semua wilayah"], ...countBy(list, (i) => i.kab_kota).map(([w, n]) => [w, `${shortKab(w)} (${n})`])], wil)}
-    </div>` : ""}
-    ${groupBlocks || `<p class="empty">${list.length ? "Tidak ada kasus di wilayah ini." : `Belum ada insiden tercatat ${k.when}.`}</p>`}
+  ${browser.html}
+
+  <section class="sec" aria-label="Catatan">
     ${past.length ? `<details class="grp past-list">
       <summary><span class="grp-name">Kejadian lampau, tidak dihitung</span><span class="grp-n">${nf.format(past.length)}</span></summary>
       <p class="muted">Kejadiannya seminggu atau lebih sebelum pertama kali diberitakan: tindak lanjut, proses hukum, atau kisah ulang.</p>
       ${caseList(data, sortCases(past, "terbaru"), { archived: true })}
     </details>` : ""}
-    <p class="method-note">Insiden dihitung pada tanggal pertama kali diberitakan (WIB). Kejadian yang diberitakan lagi setelah jeda lebih dari sehari dapat tercatat dua kali.</p>
+    <p class="method-note">Insiden dihitung pada tanggal pertama kali diberitakan (WIB). Berita lanjutan tentang kejadian yang sama digabung menjadi satu kasus; yang tidak dapat dikenali sebagai lanjutan dapat tercatat dua kali.</p>
   </section>`;
 
   return {
     title: titleOf(period),
     html,
     share: { kind: "recap", period, label: k.label, list },
-    filters: { keys: { "f-wil": "wil" } },
+    filters: { keys: browser.keys, lensParam: "lensa" },
+    browser,
   };
 }
 

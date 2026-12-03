@@ -3,8 +3,8 @@
 // Cloudflare tells browsers to keep CSS/JS for 4 hours but the HTML for 10 minutes, so after a deploy
 // a plain fetch can pair new HTML with old CSS/JS. Every request is revalidated with the server instead
 // ("no-cache": a 304 when unchanged), and the install skips the HTTP cache entirely ("reload").
-const CACHE = "kebencanaan-jabar-v4";
-const SHELL = ["./", "index.html", "style.css", "manifest.webmanifest", "js/app.js", "js/model.js", "js/ui.js",
+const CACHE = "kebencanaan-jabar-v5";
+const SHELL = ["./", "index.html", "style.css", "manifest.webmanifest", "js/app.js", "js/model.js", "js/ui.js", "js/list.js",
   "js/share.js", "js/views/overview.js", "js/views/topic.js", "js/views/cases.js", "js/views/case.js",
   "js/views/map.js", "js/views/recap.js", "../analytics.js", "../fonts/atkinson-next-latin.woff2", "../fonts/jakarta-latin.woff2",
   "icons/icon-192.png", "data/incidents.json"];

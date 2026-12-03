@@ -1,17 +1,17 @@
 // L1 Topik: one psychosocial lens — its numbers, kinds of events, and cases.
-import { LENS, catLabel, countBy, esc, lensIcon, lensOf, nf, shortKab, sortCases, totals } from "../model.js";
-import { analysisDays, analysisSection, barChart, caseList, contentNote, crumbs, figures, href, sectionHead, select, sortToggle } from "../ui.js";
+import { LENS, catLabel, countBy, esc, lensIcon, lensOf, nf, totals } from "../model.js";
+import { caseBrowser } from "../list.js";
+import { analysisDays, analysisSection, barChart, contentNote, crumbs, figures, href } from "../ui.js";
 
 export function topic({ data, list, params, query }) {
   const lens = LENS[params.lens];
   if (!lens) return null;
   const inLens = list.filter((i) => lensOf(i.category).key === lens.key);
   const kat = query.get("kat") || "";
-  const wil = query.get("wil") || "";
-  const urut = query.get("urut") || "dampak";
-  const shown = sortCases(inLens.filter((i) => (!kat || i.category === kat) && (!wil || i.kab_kota === wil)), urut);
   const self = `/topik/${lens.key}`;
-  const keep = { wil, urut: urut === "dampak" ? "" : urut };
+  const keep = { wil: query.get("wil") || "", q: query.get("q") || "" };
+  const browser = caseBrowser(data, inLens, { query, clear: href(self), link: [href("/peta", { lensa: lens.key }), "Lihat di peta"],
+    empty: "Tidak ada laporan untuk topik ini dalam 24 jam terakhir." });
 
   const catCounts = new Map(countBy(inLens, (i) => i.category));
   const catRows = [...new Set([...lens.cats, ...catCounts.keys()])]
@@ -19,7 +19,6 @@ export function topic({ data, list, params, query }) {
     .sort((a, b) => b.n - a.n)
     .map(({ c, n }) => ({ label: catLabel(data, c), value: n, lens: lens.key, pressed: kat === c, scroll: "h-kasus",
       link: href(self, { ...keep, kat: kat === c ? "" : c }) }));
-  const kabs = countBy(inLens, (i) => i.kab_kota);
 
   const html = `
   <header class="band" style="--ld:var(--d-${lens.key})">
@@ -37,16 +36,7 @@ export function topic({ data, list, params, query }) {
     ${barChart(catRows, { label: "Jumlah insiden menurut jenis kejadian" })}
   </section>
 
-  <section class="sec" aria-labelledby="h-kasus">
-    ${sectionHead("h-kasus", `Kasus <span class="count">${nf.format(shown.length)}</span>`, [href("/peta", { lensa: lens.key }), "Lihat di peta"])}
-    <div class="filters">
-      ${select("f-kat", "Jenis", [["", "Semua jenis"], ...[...catCounts.keys()].map((c) => [c, catLabel(data, c)])], kat)}
-      ${select("f-wil", "Wilayah", [["", "Semua wilayah"], ...kabs.map(([k]) => [k, shortKab(k)])], wil)}
-      ${sortToggle(urut)}
-    </div>
-    ${caseList(data, shown, { detail: true,
-      empty: inLens.length ? "Tidak ada kasus yang cocok dengan saringan." : "Tidak ada laporan untuk topik ini dalam 24 jam terakhir." })}
-  </section>
+  ${browser.html}
 
   ${analysisSection(data, (data.analysis || []).filter((a) => lensOf(a.category).key === lens.key && (!kat || a.category === kat)), {
     title: `Analisis${kat ? ` <span class="ana-scope">· ${esc(catLabel(data, kat))}</span>` : ""}`,
@@ -56,7 +46,8 @@ export function topic({ data, list, params, query }) {
   return {
     title: lens.label,
     html,
-    share: { kind: "topic", lens, list: inLens, filtered: shown, kat, wil },
-    filters: { keys: { "f-kat": "kat", "f-wil": "wil" } },
+    share: { kind: "topic", lens, list: inLens, filtered: browser.shown, kat, wil: keep.wil },
+    filters: { keys: browser.keys },
+    browser,
   };
 }

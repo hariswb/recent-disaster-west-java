@@ -1,7 +1,7 @@
 // Share-as-image: 1080×1440 (3:4) PNGs for each level, rendered client-side with html-to-image.
 import {
   PAST_LABEL, SUPPORT_LINE, TZ, byLens, catLabel, countBy, esc, fmtEventDate, groupsAffected, headlineParts, impactText,
-  lensIcon, lensOf, locationText, nf, pastAge, shortKab, sortCases, totals,
+  lensIcon, lensOf, locationText, nf, pastAge, shortKab, sortCases, totals, wilayahLabel,
 } from "./model.js";
 
 const LIB = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js";
@@ -124,7 +124,7 @@ function recapCard(data, { period, label, list }) {
 
 function listCard(data, { lens, list, filtered, kat, wil }) {
   const src = filtered ?? list;
-  const filt = [kat && catLabel(data, kat), wil && shortKab(wil)].filter(Boolean).join(" · ");
+  const filt = [kat && catLabel(data, kat), wil && wilayahLabel(wil)].filter(Boolean).join(" · ");
   const sensitive = lens?.sensitive || sortCases(src, "dampak").slice(0, 5).some((i) => lensOf(i.category).sensitive);
   const catRows = countBy(list, (i) => i.category).slice(0, 4)
     .map(([c, n]) => ({ label: catLabel(data, c), value: n, lens: lensOf(c).key }));

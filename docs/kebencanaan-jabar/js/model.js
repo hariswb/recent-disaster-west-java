@@ -104,6 +104,52 @@ export function priority(i) {
     + (i.report_count || 1);
 }
 
+// Impact tiers, the case list's order: a reader sees why a case is on top, unlike a score.
+export const TIERS = [
+  { key: "jiwa", label: "Korban jiwa", note: "meninggal atau hilang", test: (i) => v(i, "dead") || v(i, "missing") },
+  { key: "luka", label: "Luka / mengungsi", test: (i) => v(i, "injured") || v(i, "displaced") },
+  { key: "rusak", label: "Kerusakan / terdampak", note: "rumah rusak atau warga terdampak, tanpa korban", test: (i) => v(i, "houses") || v(i, "affected") },
+  { key: "nol", label: "Tanpa angka korban", note: "berita tidak menyebut jumlah korban", test: () => true },
+];
+export const tierOf = (i) => TIERS.find((t) => t.test(i));
+
+// Six zones the local press already uses ("Cirebon Raya Sepekan", "Purwasuka Sepekan").
+// Every kabupaten/kota is in exactly one.
+export const ZONES = [
+  { key: "bandung-raya", label: "Bandung Raya",
+    kabs: ["Kota Bandung", "Kabupaten Bandung", "Kabupaten Bandung Barat", "Kota Cimahi", "Kabupaten Sumedang"] },
+  { key: "bodebek", label: "Bogor, Depok, Bekasi",
+    kabs: ["Kota Bogor", "Kabupaten Bogor", "Kota Depok", "Kota Bekasi", "Kabupaten Bekasi"] },
+  { key: "sukabumi-cianjur", label: "Sukabumi, Cianjur", kabs: ["Kota Sukabumi", "Kabupaten Sukabumi", "Kabupaten Cianjur"] },
+  { key: "priangan-timur", label: "Priangan Timur",
+    kabs: ["Kabupaten Garut", "Kota Tasikmalaya", "Kabupaten Tasikmalaya", "Kabupaten Ciamis", "Kota Banjar", "Kabupaten Pangandaran"] },
+  { key: "ciayumajakuning", label: "Ciayumajakuning",
+    kabs: ["Kota Cirebon", "Kabupaten Cirebon", "Kabupaten Indramayu", "Kabupaten Majalengka", "Kabupaten Kuningan"] },
+  { key: "purwasuka", label: "Purwasuka", kabs: ["Kabupaten Purwakarta", "Kabupaten Subang", "Kabupaten Karawang"] },
+];
+const ZONE_OF = Object.fromEntries(ZONES.flatMap((z) => z.kabs.map((k) => [k, z])));
+export const zoneOf = (kab) => ZONE_OF[kab] || null;
+
+// `wil` is a kabupaten/kota name or "zona:<key>".
+export function inWilayah(i, wil) {
+  if (!wil) return true;
+  return wil.startsWith("zona:") ? zoneOf(i.kab_kota)?.key === wil.slice(5) : i.kab_kota === wil;
+}
+export function wilayahLabel(wil) {
+  return wil.startsWith("zona:") ? ZONES.find((z) => z.key === wil.slice(5))?.label || wil : shortKab(wil);
+}
+
+// Search over what a reader remembers of a case: its headlines (the 24-hour data has every
+// source's; the archive keeps the words they share) and its place names.
+const fold = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+export function matches(i, q) {
+  const words = fold(q).split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  i._hay ??= fold([i.title, i.kecamatan, i.desa, i.kab_kota, ...(i.words || []), ...(i.sources || []).map((s) => s.title)].filter(Boolean).join(" "));
+  const hay = i._hay;
+  return words.every((w) => hay.includes(w));
+}
+
 export function totals(list) {
   const t = Object.fromEntries(VICTIMS.map(([k]) => [k, 0]));
   for (const i of list) for (const [k] of VICTIMS) t[k] += v(i, k);

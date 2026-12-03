@@ -127,7 +127,7 @@ h2[tabindex]:focus { outline: none; }
   font-size: .95rem; text-align: center; vertical-align: 2px; font-variant-numeric: tabular-nums; }
 .count-head { font-size: 1.1rem; font-weight: 600; color: var(--ink-2); }
 .count-head b { font-size: 2.25rem; font-weight: 800; color: var(--ink); margin-right: 6px; font-variant-numeric: tabular-nums; }
-.pill { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border-radius: 999px; background: var(--accent-soft);
+.pill { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: 999px; background: var(--accent-soft);
   color: var(--accent); font-weight: 700; font-size: .9rem; text-decoration: none; white-space: nowrap; }
 .pill:hover { filter: brightness(.97); }
 .empty { padding: 16px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--ink-2); }
@@ -194,7 +194,7 @@ a.chart-row[aria-current="true"] { background: var(--accent-soft); font-weight: 
 .ana-title:hover { color: var(--accent); }
 .ana-finding { font-size: .975rem; }
 .ana-who { font-size: .875rem; color: var(--muted); }
-.ana-quote summary, .ana-more summary { cursor: pointer; font-size: .875rem; font-weight: 700; color: var(--accent); min-height: 32px; display: flex; align-items: center; }
+.ana-quote summary, .ana-more summary { cursor: pointer; font-size: .875rem; font-weight: 700; color: var(--accent); min-height: 44px; display: flex; align-items: center; }
 .ana-quote blockquote { margin: 6px 0 0; padding: 8px 12px; border-left: 3px solid var(--line); font-size: .925rem; color: var(--ink-2); }
 .ana-more > summary { margin-top: 4px; }
 
@@ -293,8 +293,46 @@ html.map-full { overflow: hidden; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .chip[aria-pressed="true"] .icon, .chip[aria-pressed="true"] .n { color: inherit; }
 .seg { display: inline-flex; border-radius: 999px; padding: 3px; background: var(--surface-2); }
-.seg button { border: 0; background: none; border-radius: 999px; padding: 6px 14px; min-height: 38px; cursor: pointer; font-size: .9rem; color: var(--ink-2); }
+.seg button { border: 0; background: none; border-radius: 999px; padding: 6px 14px; min-height: 44px; cursor: pointer; font-size: .9rem; color: var(--ink-2); }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 700; box-shadow: var(--shadow); }
+
+/* ------------------------------------------------------------------ case list (list.js) */
+/* The filters pin to the top on wide screens. On a phone the bar is a third of the screen tall,
+   so it stays where it is, at the top of the list. */
+.browse-bar { display: grid; gap: 10px; padding-block: 8px; background: var(--page); }
+@media (min-width: 900px) and (min-height: 640px) {
+  .browse-bar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); }
+}
+.browse-bar .chips { flex-basis: auto; }
+.search input { display: block; width: 100%; min-height: 44px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink); font: inherit; font-size: .95rem; }
+.search input::placeholder { color: var(--muted); }
+.search input:hover { background: var(--surface-2); }
+.tier { display: grid; gap: 4px; padding-top: 8px; }
+.tier-h { display: flex; align-items: baseline; gap: 10px; font-size: 1.1rem; }
+.tier-n { font-family: var(--font-head); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.tier-note { font-size: .875rem; color: var(--muted); }
+.case-n { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2);
+  font-size: .85rem; font-variant-numeric: tabular-nums; }
+.case-impact > span + .case-n { margin-left: 8px; }
+.more-btn { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 16px; margin-top: 4px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+.more-btn:hover { background: var(--surface-2); }
+.more-btn .muted { font-weight: 400; }
+.digest { list-style: none; margin: 0; padding: 0; }
+.digest > li + li { border-top: 1px solid var(--line); }
+.dig > summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; min-height: 52px; padding: 6px 0;
+  cursor: pointer; list-style: none; }
+.dig > summary::-webkit-details-marker { display: none; }
+.dig-name { font-weight: 700; }
+.dig-n { color: var(--ink-2); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.dig-n::after { content: "›"; display: inline-block; margin-left: 10px; color: var(--muted); transition: transform .15s; }
+.dig[open] .dig-n::after { transform: rotate(90deg); }
+.dig > .cases, .dig > .more-btn { margin-left: 12px; }
+.dig > .more-btn { margin-bottom: 8px; }
+.clear-line { font-size: .95rem; }
+.clear-line a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .dig-n::after, .grp-n::after { transition: none; } }
 
 /* ------------------------------------------------------------------ past incidents */
 .tag { display: inline-flex; align-items: center; padding: 1px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; line-height: 1.5; }

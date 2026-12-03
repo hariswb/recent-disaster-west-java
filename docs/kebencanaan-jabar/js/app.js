@@ -114,7 +114,10 @@ function render({ routeChange = true } = {}) {
     window.scrollTo({ top: 0 });
     main.querySelector("h1")?.focus({ preventScroll: true });
   } else if (focusKey) {
-    document.getElementById(focusKey)?.focus({ preventScroll: true });
+    const el = document.getElementById(focusKey);
+    el?.focus({ preventScroll: true });
+    // A redrawn search box keeps the reader typing where they were.
+    if (el?.type === "search") el.setSelectionRange(el.value.length, el.value.length);
   }
 }
 
@@ -156,6 +159,17 @@ function bind() {
     const keys = state.view?.filters?.keys || {};
     if (keys[e.target.id]) setQuery({ [keys[e.target.id]]: e.target.value });
   });
+  // Case search: the list follows the typing, a moment after it pauses.
+  let typing;
+  main.addEventListener("input", (e) => {
+    if (e.target.id !== "f-q") return;
+    clearTimeout(typing);
+    typing = setTimeout(() => setQuery({ q: e.target.value.trim() }), 250);
+  });
+  // A folded kind of event builds its rows the first time it opens.
+  main.addEventListener("toggle", (e) => {
+    if (e.target.matches?.("details[data-lazy]") && e.target.open) state.view?.browser?.fill(e.target);
+  }, true);
   main.addEventListener("click", (e) => {
     // Chart rows that filter the list below: stay on the page and jump to the results.
     const jump = e.target.closest("a[data-scroll]");
@@ -171,6 +185,8 @@ function bind() {
       }
       return;
     }
+    const more = e.target.closest("button[data-more]");
+    if (more) { state.view?.browser?.more(more); return; }
     const sort = e.target.closest("button[data-sort]");
     if (sort) { setQuery({ urut: sort.dataset.sort }); return; }
     const opt = e.target.closest("button[data-q]");
