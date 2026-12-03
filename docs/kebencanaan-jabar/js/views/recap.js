@@ -6,7 +6,7 @@ import {
   LENS, addDays, byLens, countBy, dayDate, esc, fmtUpdated, fmtYmd, headlineParts, impactText,
   lensIcon, lensOf, nf, shortKab, sortCases, totals, wibDay,
 } from "../model.js";
-import { caseHref, caseList, columnChart, contentNote, href, select } from "../ui.js";
+import { analysisSection, caseHref, caseList, columnChart, contentNote, href, select } from "../ui.js";
 import { mapSection } from "./map.js";
 
 export const KIND = {
@@ -214,6 +214,11 @@ export function recap({ data, archive, period, query }) {
     <p class="muted">Lima kasus dengan dampak terbesar.</p>
     ${caseList(data, top, { archived: true })}
   </section>` : ""}
+
+  ${analysisSection(data, (data.analysis || []).filter((a) => { const d = wibDay(a.published); return period.start <= d && d <= period.end; }), {
+    id: "h-kajian", title: "Kajian periode ini",
+    note: `Kajian dan pendapat pakar tentang kejadian di Jawa Barat yang terbit ${esc(k.when)}.`,
+  })}
 
   <section class="sec" aria-labelledby="h-kasus">
     <h2 id="h-kasus">Kasus per topik</h2>

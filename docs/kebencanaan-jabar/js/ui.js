@@ -115,7 +115,8 @@ export function lensChips(counts, value) {
   </div>`;
 }
 
-// "Analisis" column on a topic page: verified expert analysis and research for its kinds of events.
+// Verified expert analysis and research, shown where its scope matches the page: after a topic's
+// cases, in a recap of the period it was published in, and as one related card on a case.
 const KIND_LABEL = { riset: "Riset", pendapat_pakar: "Pendapat pakar", kajian_lembaga: "Kajian lembaga" };
 const ANA_SHOWN = 4;
 const fmtDay = (iso) => new Intl.DateTimeFormat("id-ID", { timeZone: TZ, day: "numeric", month: "short" }).format(new Date(iso));
@@ -131,21 +132,20 @@ function analysisItem(data, a) {
   </li>`;
 }
 
-export function analysisColumn(data, lens, kat) {
-  const all = (data.analysis || []).filter((a) => lensOf(a.category).key === lens.key);
-  const list = kat ? all.filter((a) => a.category === kat) : all;
-  const scope = kat ? catLabel(data, kat).toLowerCase() : "topik ini";
-  const body = !list.length
-    ? `<p class="empty">Belum ada analisis pakar atau riset tentang ${esc(scope)} di Jawa Barat dalam ${data.analysisDays || 30} hari terakhir.</p>`
-    : `<ul class="ana-list">${list.slice(0, ANA_SHOWN).map((a) => analysisItem(data, a)).join("")}</ul>
-      ${list.length > ANA_SHOWN ? `<details class="ana-more"><summary>Tampilkan ${nf.format(list.length - ANA_SHOWN)} lainnya</summary>
-        <ul class="ana-list">${list.slice(ANA_SHOWN).map((a) => analysisItem(data, a)).join("")}</ul></details>` : ""}`;
-  return `<section class="ana-col" aria-labelledby="h-ana">
-    <h2 class="sub" id="h-ana">Analisis${kat ? ` <span class="ana-scope">· ${esc(catLabel(data, kat))}</span>` : ""}</h2>
-    <p class="ana-note">Kajian dan pendapat pakar tentang kejadian di Jawa Barat, ${data.analysisDays || 30} hari terakhir. Diseleksi dan diverifikasi otomatis; baca sumber aslinya.</p>
-    ${body}
+// Nothing to show, no section: an empty box only says the page has a gap.
+export function analysisSection(data, list, { id = "h-ana", title = "Analisis", note }) {
+  if (!list.length) return "";
+  const items = (xs) => `<ul class="ana-list">${xs.map((a) => analysisItem(data, a)).join("")}</ul>`;
+  return `<section class="sec ana-sec" aria-labelledby="${id}">
+    <h2 id="${id}">${title}</h2>
+    <p class="ana-note">${note} Diseleksi dan diverifikasi otomatis; baca sumber aslinya.</p>
+    ${items(list.slice(0, ANA_SHOWN))}
+    ${list.length > ANA_SHOWN ? `<details class="ana-more"><summary>Tampilkan ${nf.format(list.length - ANA_SHOWN)} lainnya</summary>
+      ${items(list.slice(ANA_SHOWN))}</details>` : ""}
   </section>`;
 }
+
+export const analysisDays = (data) => data.analysisDays || 30;
 
 export function contentNote() {
   return `<p class="note" role="note"><strong>Catatan konten:</strong> memuat kasus kekerasan. Nama penyintas tidak ditampilkan.</p>`;

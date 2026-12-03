@@ -1,6 +1,6 @@
 // L1 Topik: one psychosocial lens — its numbers, kinds of events, and cases.
 import { LENS, catLabel, countBy, esc, lensIcon, lensOf, nf, shortKab, sortCases, totals } from "../model.js";
-import { analysisColumn, barChart, caseList, contentNote, crumbs, figures, href, sectionHead, select, sortToggle } from "../ui.js";
+import { analysisDays, analysisSection, barChart, caseList, contentNote, crumbs, figures, href, sectionHead, select, sortToggle } from "../ui.js";
 
 export function topic({ data, list, params, query }) {
   const lens = LENS[params.lens];
@@ -33,13 +33,8 @@ export function topic({ data, list, params, query }) {
   <section class="sec stats" aria-labelledby="h-total">
     <h2 id="h-total" class="count-head"><b>${nf.format(inLens.length)}</b> insiden</h2>
     ${figures(totals(inLens))}
-    <div class="split">
-      <div>
-        <h2 class="sub">Jenis kejadian</h2>
-        ${barChart(catRows, { label: "Jumlah insiden menurut jenis kejadian" })}
-      </div>
-      ${analysisColumn(data, lens, kat)}
-    </div>
+    <h2 class="sub">Jenis kejadian</h2>
+    ${barChart(catRows, { label: "Jumlah insiden menurut jenis kejadian" })}
   </section>
 
   <section class="sec" aria-labelledby="h-kasus">
@@ -51,7 +46,12 @@ export function topic({ data, list, params, query }) {
     </div>
     ${caseList(data, shown, { detail: true,
       empty: inLens.length ? "Tidak ada kasus yang cocok dengan saringan." : "Tidak ada laporan untuk topik ini dalam 24 jam terakhir." })}
-  </section>`;
+  </section>
+
+  ${analysisSection(data, (data.analysis || []).filter((a) => lensOf(a.category).key === lens.key && (!kat || a.category === kat)), {
+    title: `Analisis${kat ? ` <span class="ana-scope">· ${esc(catLabel(data, kat))}</span>` : ""}`,
+    note: `Kajian dan pendapat pakar tentang ${esc(kat ? catLabel(data, kat).toLowerCase() : "topik ini")} di Jawa Barat, ${analysisDays(data)} hari terakhir.`,
+  })}`;
 
   return {
     title: lens.label,

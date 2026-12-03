@@ -3,7 +3,22 @@ import {
   ENTITY_LABEL, PAST_LABEL, SUPPORT_LINE, catLabel, esc, fmtDateTime, fmtEventDate, groupsAffected, impactText, lensIcon,
   lensOf, locationText, pastNote,
 } from "../model.js";
-import { contentNote, crumbs, href, pastTag } from "../ui.js";
+import { analysisSection, contentNote, crumbs, href, pastTag } from "../ui.js";
+
+const DAY = 864e5;
+const RELATED_DAYS = 30;
+
+// The one analysis closest to this case: same kind of event, about its regency (or the
+// whole province), published within a month of it.
+function related(data, i) {
+  const t = Date.parse(i.first_reported);
+  return (data.analysis || [])
+    .filter((a) => a.category === i.category && (!a.kab_kota?.length || a.kab_kota.includes(i.kab_kota))
+      && Math.abs(Date.parse(a.published) - t) <= RELATED_DAYS * DAY)
+    .map((a) => ({ a, rank: [a.kab_kota?.length ? 0 : 1, Math.abs(Date.parse(a.published) - t)] }))
+    .sort((x, y) => x.rank[0] - y.rank[0] || x.rank[1] - y.rank[1])
+    .slice(0, 1).map((x) => x.a);
+}
 
 // `params.incident` comes from the 24-hour data or, for links out of a recap, from the archive.
 export function caseView({ data, params }) {
@@ -51,6 +66,10 @@ export function caseView({ data, params }) {
     <h2 id="h-desk">Deskripsi</h2>
     <p class="summary">${esc(i.summary)}</p>
   </section>` : ""}
+  ${analysisSection(data, related(data, i), {
+    id: "h-ana-terkait", title: "Analisis terkait",
+    note: `Kajian atau pendapat pakar tentang ${esc(catLabel(data, i.category).toLowerCase())} di wilayah ini, terbit dalam sebulan dari kasus ini.`,
+  })}
   ${l.sensitive ? `<p class="support">${esc(SUPPORT_LINE)}</p>` : ""}`;
 
   return { title: i.title, html, share: { kind: "case", incident: i } };
