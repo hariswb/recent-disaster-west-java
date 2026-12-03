@@ -12,7 +12,7 @@ NOW = datetime(2026, 10, 20, 14, 0, tzinfo=WIB)
 
 def inc(id_, *sources, title="Banjir di Garut", **kw):
     """sources: (url, hours before NOW[, victims])."""
-    src = [{"name": "S", "url": u, "title": "t", "published": (NOW - timedelta(hours=h)).isoformat(),
+    src = [{"name": "S", "url": u, "title": title, "published": (NOW - timedelta(hours=h)).isoformat(),
             **({"victims": v[0]} if v else {})} for u, h, *v in sources]
     src.sort(key=lambda s: s["published"])
     return {"id": id_, "category": "banjir", "title": title, "victims": kw.pop("victims", {}), "affected_entities": [],
@@ -115,3 +115,46 @@ def test_past_flag_threshold():
     reported = datetime(2026, 10, 20, 9, 0, tzinfo=WIB)
     assert past_fields((reported - timedelta(days=PAST_DAYS)).date().isoformat(), reported)["past"]
     assert not past_fields((reported - timedelta(days=PAST_DAYS - 1)).date().isoformat(), reported)["past"]
+
+
+def mine(id_, *sources, title, **kw):
+    return inc(id_, *sources, title=title, category=kw.pop("category", "longsor"), kab_kota="Kabupaten Bogor", **kw)
+
+
+def two_days_on(root, *incidents):
+    later = NOW + timedelta(days=2)
+    return archive.update(list(incidents), later, later - timedelta(hours=24), root)
+
+
+def test_a_follow_up_sharing_no_source_joins_the_incident_it_follows(tmp_path):
+    run(tmp_path, [mine("a1", ("https://x.id/1", 5, {"dead": 13}), title="Longsor Tambang Emas Pongkor, 13 Tewas")])
+    ids = two_days_on(tmp_path, mine("b2", ("https://x.id/2", -40, {"dead": 27}), category="lainnya",
+                                     title="Daftar 27 Korban Tambang Emas Pongkor"))
+    assert ids == {"b2": "a1"}
+    [e] = entries(tmp_path)
+    assert e["report_count"] == 2 and e["victims"] == {"dead": 27}
+
+
+@pytest.mark.parametrize("follow", [
+    mine("b2", ("https://x.id/2", -40), title="Banjir Rendam Perumahan di Cibinong"),  # no shared words
+    mine("b2", ("https://x.id/2", -40), title="Tambang Emas Pongkor Longsor Lagi", kecamatan="Cigudeg"),
+    mine("b2", ("https://x.id/2", -40), title="Kebakaran Tambang Emas Pongkor", category="kebakaran"),
+])
+def test_unrelated_incidents_are_not_follow_ups(tmp_path, follow):
+    run(tmp_path, [mine("a1", ("https://x.id/1", 5), title="Longsor Tambang Emas Pongkor", kecamatan="Nanggung")])
+    assert two_days_on(tmp_path, follow) == {"b2": "b2"}
+
+
+def test_a_follow_up_comes_within_days(tmp_path):
+    run(tmp_path, [mine("a1", ("https://x.id/1", 5), title="Longsor Tambang Emas Pongkor")])
+    later = NOW + timedelta(days=6)
+    ids = archive.update([mine("b2", ("https://x.id/2", -140), title="Longsor Tambang Emas Pongkor")],
+                         later, later - timedelta(hours=24), tmp_path)
+    assert ids == {"b2": "b2"}
+
+
+def test_incidents_the_run_kept_apart_stay_apart(tmp_path):
+    # Both in this run's window: clustering already judged them, the archive does not merge them.
+    run(tmp_path, [mine("a1", ("https://x.id/1", 5), title="Longsor Tambang Emas Pongkor"),
+                   mine("b2", ("https://x.id/2", 2), title="Longsor Tambang Emas Pongkor Lagi")])
+    assert len(entries(tmp_path)) == 2

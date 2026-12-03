@@ -16,18 +16,27 @@ keeps at most MAX_SOURCES links to show, publisher links before Google News ones
 are long and make up most sources. `ref_victims` holds the victim counts each source gave
 (sources giving none are left out); `victims` is recombined from it whenever `refs`
 changes, so a misread report that left the archive takes its count with it.
+
+A follow-up story often shares no source with the incident it follows (a story two days
+on is never in the same 24-hour window as the first reports). An incident sharing no
+source is linked to an archived one instead when it is in the same regency, of a related
+category, not in another kecamatan, reported within FOLLOW_UP of it, and its headlines
+share two rare words with the archived one's `words` (the words its latest headlines have
+in common).
 """
 
 import hashlib
 import itertools
 import json
 import logging
+from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from recentdisaster.cluster import past_fields
+from recentdisaster.cluster import family, past_fields, title_tokens, weather_pair
 from recentdisaster.config import ARCHIVE_DIR, WIB
 from recentdisaster.normalize import canonical_url
+from recentdisaster.rules import gazetteer
 from recentdisaster.victims import combine
 
 log = logging.getLogger(__name__)
@@ -35,6 +44,8 @@ log = logging.getLogger(__name__)
 MAX_SOURCES = 8
 # Reports stay in the cache for 48 hours, so an incident's entry is at most this old.
 _LOOKBACK = timedelta(days=3)
+FOLLOW_UP = timedelta(days=4)
+_RARE = 2  # a rare word is in the headlines of at most this many regencies that week
 
 
 def _t(s: str) -> datetime:
@@ -70,9 +81,16 @@ def _finish(e: dict, refs: dict[str, str], sources: list[dict], victims: dict[st
     return e
 
 
+def _words(titles: list[str]) -> list[str]:
+    """Words in at least a third of the headlines: what they are about."""
+    counts = Counter(w for t in titles for w in title_tokens(t))
+    return sorted(w for w, n in counts.items() if 3 * n >= len(titles))
+
+
 def _entry(inc: dict) -> dict:
     """What a recap needs: no confidence, no per-source headline."""
     e = {k: v for k, v in inc.items() if k not in ("confidence", "sources")}
+    e["words"] = _words([s["title"] for s in inc["sources"]])
     sources = [{k: v for k, v in s.items() if k not in ("title", "victims")} for s in inc["sources"]]
     victims = {_ref(s["url"]): s["victims"] for s in inc["sources"] if s.get("victims")}
     return _finish(e, {_ref(s["url"]): s["published"] for s in sources}, sources, victims)
@@ -106,16 +124,57 @@ def _dump(month: str, entries: list[dict]) -> str:
     return f'{{"month":"{month}","incidents":[\n{rows}\n]}}\n'
 
 
+class _FollowUps:
+    """Archived entries a source-less incident may follow up."""
+
+    def __init__(self, alive: dict[int, dict], cutoff: datetime):
+        gaz = gazetteer()
+        self.cutoff = cutoff
+        self.base = {n: gaz.base(e.get("kab_kota")) for n, e in alive.items()}
+        self.bases: dict[str, set] = {}
+        for n, e in alive.items():
+            if _t(e["last_reported"]) >= cutoff - 2 * FOLLOW_UP:  # "tambang" is news somewhere every month
+                for w in e.get("words", ()):
+                    self.bases.setdefault(w, set()).add(self.base[n])
+
+    def find(self, inc: dict, alive: dict[int, dict], touched: set[int]) -> tuple[int, list[str]] | None:
+        """The entry `inc` follows up, and the rare words they share."""
+        base = gazetteer().base(inc.get("kab_kota"))
+        first = _t(inc["first_reported"])
+        words = {w for s in inc["sources"] for w in title_tokens(s["title"])}
+        best = None
+        for n, e in alive.items():
+            if n in touched or self.base.get(n) != base or not base:
+                continue
+            if family(e["category"]) != family(inc["category"]) and not weather_pair(e["category"], inc["category"]):
+                continue
+            if e.get("kecamatan") and inc.get("kecamatan") and e["kecamatan"].lower() != inc["kecamatan"].lower():
+                continue  # two warehouse fires in one regency
+            last = max((_t(t) for t in e["refs"].values() if _t(t) < self.cutoff), default=None)
+            if last is None or not timedelta(0) <= first - last <= FOLLOW_UP:
+                continue
+            rare = [w for w in words & set(e.get("words", ())) if len(self.bases.get(w, ())) <= _RARE]
+            if len(rare) >= 2 and (best is None or (len(rare), last) > best[0]):
+                best = (len(rare), last), n, rare
+        return best and best[1:]
+
+
 def update(incidents: list[dict], now: datetime, cutoff: datetime, root: Path = ARCHIVE_DIR) -> dict[str, str]:
     """Fold this run's incidents into the archive. Returns run id -> archive id."""
     months = {_month(now - _LOOKBACK), _month(now)}
     alive = dict(enumerate(e for m in sorted(months) for e in _load(root, m)))
     owner = {h: n for n, e in alive.items() for h in e["refs"]}
+    follow_ups = _FollowUps(alive, cutoff)
     fresh = itertools.count(len(alive))
     ids: dict[str, str] = {}
     touched: set[int] = set()
+    # Incidents sharing a source with the archive claim their entries before any follow-up is linked.
+    claimed = {n for inc in incidents for s in inc["sources"] if (n := owner.get(_ref(s["url"]))) is not None}
     for inc in incidents:
         hits = sorted({n for s in inc["sources"] if (n := owner.get(_ref(s["url"]))) in alive})
+        if not hits and (found := follow_ups.find(inc, alive, touched | claimed)):
+            hits = [found[0]]
+            log.info("follow-up: %r -> %r %s", inc["title"], alive[hits[0]]["title"], found[1])
         e = _merge(inc, [alive.pop(n) for n in hits], cutoff)
         if not hits and any(o["id"] == e["id"] for o in alive.values()):
             # Same category|kab|kec|date as an archived, unrelated incident.
