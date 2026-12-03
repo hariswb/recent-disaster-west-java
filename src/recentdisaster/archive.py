@@ -2,8 +2,15 @@
 for the weekly and monthly recaps.
 
 Files (served with the dashboard):
-    data/archive/YYYY-MM.json  incidents by the WIB month of their first report
-    data/archive/index.json    months on file and their counts
+    data/archive/YYYY-MM.json            incidents by the WIB month of their first report (the
+                                         archive itself: what the next run reads)
+    data/archive/index.json              months on file, their counts and versions
+    data/archive/page/YYYY-MM.json       what the dashboard loads for a month: the incidents
+                                         without sources and bookkeeping (a third of the bytes)
+    data/archive/sources/YYYY-MM/X.json  the sources to show, by the first character X of the
+                                         id: a case page loads one sixteenth of a month's links
+Each month's `v` in index.json changes whenever its archive file does, so the dashboard can
+keep a month in its cache until then.
 
 Each run owns the sources inside its window. An incident is merged with the archived
 entries it shares a source with; the merged entry keeps the oldest entry's id and its
@@ -35,6 +42,7 @@ import hashlib
 import itertools
 import json
 import logging
+import shutil
 from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -227,11 +235,42 @@ def update(incidents: list[dict], now: datetime, cutoff: datetime, root: Path = 
     return ids
 
 
+_BOOKKEEPING = ("refs", "ref_victims", "sources")
+
+
+def _write(p: Path, text: str) -> None:
+    if not p.exists() or p.read_text() != text:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+
+
+def _write_page(root: Path, month: str, entries: list[dict]) -> None:
+    _write(root / "page" / f"{month}.json",
+           _dump(month, [{k: v for k, v in e.items() if k not in _BOOKKEEPING} for e in entries]))
+    shards: dict[str, dict] = {}
+    for e in entries:
+        shards.setdefault(e["id"][0], {})[e["id"]] = e["sources"]
+    folder = root / "sources" / month
+    for p in folder.glob("*.json"):
+        if p.stem not in shards:
+            p.unlink()
+    for c, by_id in shards.items():
+        rows = ",\n".join(f"{json.dumps(i)}:{json.dumps(s, ensure_ascii=False, separators=(',', ':'))}" for i, s in sorted(by_id.items()))
+        _write(folder / f"{c}.json", f"{{\n{rows}\n}}\n")
+
+
 def _write_index(root: Path, now: datetime) -> None:
     months = []
     for p in sorted(root.glob("????-??.json")):
-        entries = json.loads(p.read_text())["incidents"]
+        text = p.read_text()
+        entries = json.loads(text)["incidents"]
+        _write_page(root, p.stem, entries)
         first = min((e["first_reported"] for e in entries), key=_t)
-        months.append({"month": p.stem, "incidents": len(entries), "first_reported": first})
+        months.append({"month": p.stem, "incidents": len(entries), "first_reported": first,
+                       "v": hashlib.sha1(text.encode()).hexdigest()[:10]})
+    have = {m["month"] for m in months}
+    for p in [*(root / "page").glob("*.json"), *(root / "sources").glob("*")]:
+        if p.stem not in have:  # a month whose last incident left the archive
+            shutil.rmtree(p) if p.is_dir() else p.unlink()
     index = {"updated_at": now.isoformat(timespec="seconds"), "months": months}
     (root / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n")

@@ -50,7 +50,7 @@ export function caseView({ data, params }) {
     ${crumbs([["Ringkasan", "#/"], [l.label, href(`/topik/${l.key}`)], ["Kasus"]])}
     <p class="eyebrow">${lensIcon(l, 18)} ${esc(catLabel(data, i.category))}</p>
     <h1 tabindex="-1">${esc(i.title)}</h1>
-    <p class="meta">Dilaporkan ${esc(fmtDateTime(i.first_reported))} WIB · ${i.sources.length} sumber berita</p>
+    <p class="meta">Dilaporkan ${esc(fmtDateTime(i.first_reported))} WIB · ${i.report_count || i.sources.length} sumber berita</p>
     <p class="src-head" id="h-src">Baca berita selengkapnya:</p>
     <ul class="src-btns" aria-labelledby="h-src">${sources}</ul>
   </header>

@@ -53,9 +53,10 @@ export function recapPeriod(kind, key, today = wibDay(new Date())) {
   return null;
 }
 
-// Months to load: the period and the one before it (for the comparison).
+// Months to load: the period, and the one before it for the comparison, which a running period
+// does not show.
 export function recapMonths(period) {
-  return [...new Set([...period.months, ...recapPeriod(period.kind, period.prev).months])];
+  return [...new Set([...period.months, ...(period.current ? [] : recapPeriod(period.kind, period.prev).months)])];
 }
 
 export const recapPath = (kind, key, tab = "") => `/rekap/${kind}${key ? `/${key}` : ""}${tab ? `/${tab}` : ""}`;

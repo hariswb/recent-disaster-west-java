@@ -192,3 +192,17 @@ def test_many_shared_reports_join_despite_a_conflicting_place(tmp_path):
     ids = run(tmp_path, [inc("b1", *old[2:], ("https://x.id/9", 1), title="Kebakaran Pool DAMRI", category="kebakaran",
                              kab_kota="Kota Bandung", kecamatan="Cidadap")])
     assert ids == {"b1": "a1"}
+
+
+def test_the_dashboard_loads_a_page_file_and_one_source_shard(tmp_path):
+    run(tmp_path, [inc("a1", ("https://x.id/1", 5, {"dead": 2})), inc("b2", ("https://x.id/2", 3))])
+    [month] = json.loads((tmp_path / "index.json").read_text())["months"]
+    page = json.loads((tmp_path / "page" / f"{month['month']}.json").read_text())["incidents"]
+    assert {e["id"] for e in page} == {"a1", "b2"}
+    assert not {"refs", "ref_victims", "sources"} & {k for e in page for k in e}
+    assert page[0]["victims"] or page[1]["victims"]
+    shard = json.loads((tmp_path / "sources" / month["month"] / "a.json").read_text())
+    assert shard["a1"][0]["url"] == "https://x.id/1"
+    # The version follows the archive file: a change elsewhere in the month gives a new one.
+    run(tmp_path, [inc("a1", ("https://x.id/1", 5, {"dead": 3})), inc("b2", ("https://x.id/2", 3))])
+    assert json.loads((tmp_path / "index.json").read_text())["months"][0]["v"] != month["v"]

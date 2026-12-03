@@ -13,9 +13,14 @@ const $ = (s) => document.querySelector(s);
 const state = { data: null, view: null, navigated: false, sample: false };
 
 // ---------------------------------------------------------------- archive (recaps, older cases)
-// Monthly files, fetched the first time a recap or an archived case needs them.
+// Monthly files, fetched the first time a recap or an archived case needs them. The index is always
+// fresh; a month is fetched by its version, so a browser keeps it until the month changes (a closed
+// month: never). Its sources come apart, one sixteenth of a month, when a case page needs them.
 const archive = { index: null, months: new Map(), failed: false };
-const getJSON = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
+const asJSON = (r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)));
+const getJSON = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then(asJSON);
+const getVersion = (u, v) => fetch(`${u}?v=${encodeURIComponent(v)}`).then(asJSON);
+const monthInfo = (m) => archive.index?.months?.find((x) => x.month === m);
 
 async function loadArchive(months) {
   if (state.sample) {
@@ -34,17 +39,25 @@ async function loadArchive(months) {
   await Promise.all(months.map(async (m) => {
     const listed = (await known()).months.some((x) => x.month === m);
     // A month with no file has no incidents; one that is listed but fails to load is reported.
-    const rows = listed ? await getJSON(`data/archive/${m}.json`).then((d) => d.incidents).catch(() => { archive.failed = true; return []; }) : [];
+    const v = monthInfo(m)?.v;
+    const file = v ? getVersion(`data/archive/page/${m}.json`, v) : getJSON(`data/archive/${m}.json`); // index before versions
+    const rows = listed ? await file.then((d) => d.incidents).catch(() => { archive.failed = true; return []; }) : [];
     archive.months.set(m, rows);
   }));
   await known();
 }
 
-function loading(title, months) {
+async function loadSources(m, i) {
+  const v = monthInfo(m)?.v;
+  const shard = await getVersion(`data/archive/sources/${m}/${i.id[0]}.json`, v).catch(() => null);
+  i.sources = shard?.[i.id] || [];
+}
+
+function loading(title, pending) {
   return {
     title,
     html: `<section class="sec"><h1 tabindex="-1" class="sr-only">${esc(title)}</h1><p class="lede">Memuat arsip…</p></section>`,
-    pending: loadArchive(months),
+    pending,
   };
 }
 
@@ -61,8 +74,9 @@ function resolve({ parts, query }) {
     let incident = state.data.incidents.find((x) => x.id === parts[1]);
     const m = query.get("arsip");
     if (!incident && /^\d{4}-\d{2}$/.test(m || "")) {
-      if (!archive.months.has(m)) return loading("Kasus", [m]);
+      if (!archive.months.has(m)) return loading("Kasus", loadArchive([m]));
       incident = archive.months.get(m).find((x) => x.id === parts[1]);
+      if (incident && !incident.sources) return loading("Kasus", loadSources(m, incident));
     }
     return caseView({ ...ctx, params: { id: parts[1], incident } });
   }
@@ -73,7 +87,7 @@ function resolve({ parts, query }) {
     const period = recapPeriod(parts[1] || "minggu", key);
     if (!period || parts.length > (tab ? 4 : 3)) return null;
     const missing = recapMonths(period).filter((m) => !archive.months.has(m));
-    if (missing.length || !archive.index) return loading("Rekap", missing);
+    if (missing.length || !archive.index) return loading("Rekap", loadArchive(missing));
     return (tab ? recapMap : recap)({ ...ctx, archive, period });
   }
   if (parts[0] === "kasus") return cases(ctx);
