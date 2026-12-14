@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-07T17:57:00+07:00",
+ "generated_at": "2026-12-14T23:48:52+07:00",
  "retention_days": 30,
  "stats": {
-  "queued_this_run": 87,
+  "queued_this_run": 71,
   "accepted": 1,
-  "rejected": 24,
-  "deferred": 15,
-  "pending": 109,
-  "published": 8
+  "rejected": 19,
+  "deferred": 20,
+  "pending": 120,
+  "published": 7
  },
  "llm_providers": [
   {
@@ -25,7 +25,7 @@
   {
    "name": "groq",
    "model": "openai/gpt-oss-120b",
-   "calls": 4,
+   "calls": 9,
    "exhausted": null,
    "dead_models": [],
    "errors": []
@@ -41,24 +41,24 @@
   {
    "name": "glm",
    "model": "glm-4.5-flash",
-   "calls": 5,
-   "exhausted": null,
+   "calls": 0,
+   "exhausted": "all models unavailable (rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}})",
    "dead_models": [
-    "glm-4.7-flash"
+    "glm-4.7-flash",
+    "glm-4.5-flash"
    ],
    "errors": [
-    "glm-4.7-flash: rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}"
+    "glm-4.7-flash: rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}",
+    "glm-4.5-flash: rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}"
    ]
   },
   {
    "name": "gemini",
-   "model": "gemini-flash-latest",
-   "calls": 1,
+   "model": "gemini-flash-lite-latest",
+   "calls": 8,
    "exhausted": null,
    "dead_models": [],
-   "errors": [
-    "gemini-flash-latest: no response within 60s"
-   ]
+   "errors": []
   }
  ],
  "source_status": [
@@ -76,7 +76,7 @@
    "ok": true,
    "items": 10,
    "error": null,
-   "seconds": 2.7
+   "seconds": 1.8
   },
   {
    "id": "ipb",
@@ -84,7 +84,7 @@
    "ok": true,
    "items": 10,
    "error": null,
-   "seconds": 7.9
+   "seconds": 4.2
   },
   {
    "id": "unpad",
@@ -92,7 +92,7 @@
    "ok": false,
    "items": 0,
    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.unpad.ac.id/feed/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
-   "seconds": 0.3
+   "seconds": 1.2
   },
   {
    "id": "mongabay-id",
@@ -106,20 +106,44 @@
    "id": "bing-analisis",
    "name": "Bing News",
    "ok": true,
-   "items": 363,
+   "items": 326,
    "error": null,
-   "seconds": 8.0
+   "seconds": 6.7
   },
   {
    "id": "gnews-analisis",
    "name": "Google News",
    "ok": true,
-   "items": 200,
+   "items": 224,
    "error": null,
-   "seconds": 2.5
+   "seconds": 2.8
   }
  ],
  "entries": [
+  {
+   "id": "2b761fad56",
+   "category": "banjir",
+   "kind": "pendapat_pakar",
+   "title": "Benarkah Banjir Pasteur BTC Dipicu Erosi Lembang? Ini Sorotan Kajian Hidrologisnya",
+   "url": "https://www.jabarnews.com/daerah/kajian-hidrologis-banjir-pasteur-btc-evaluasi-erosi-lembang-tata-guna-lahan/",
+   "source": "Jabar News",
+   "published": "2026-12-13T16:02:22+07:00",
+   "experts": [
+    {
+     "name": "Taufan Suranto",
+     "affiliation": "Tim Ahli Satgas Pengendalian, Pencemaran, dan Kerusakan Daerah Aliran Sungai (PPK DAS) Citarum Jawa Barat"
+    }
+   ],
+   "kab_kota": [
+    "Kabupaten Bandung Barat"
+   ],
+   "finding": "Kaitan banjir Pasteur BTC dengan erosi kawasan Lembang belum cukup kuat secara hidrologis karena titik banjir berada dalam sistem tangkapan air Sub-DAS Citepus, sementara wilayah yang terhubung ke Lembang adalah Sub-DAS Cibeureum.",
+   "evidence": "Taufan Suranto, menyatakan kaitan banjir 11 Desember 2026 di depan Bandung Trade Center (BTC) dengan erosi kawasan Lembang belum cukup kuat secara hidrologis.",
+   "verified_by": [
+    "gemini/gemini-flash-lite-latest",
+    "groq/openai/gpt-oss-120b"
+   ]
+  },
   {
    "id": "5f39ae3452",
    "category": "longsor",
@@ -267,52 +291,6 @@
    "evidence": "“Jangan sampai kita hanya sibuk membangun sodetan dan kolam retensi, tetapi persoalan lingkungan yang menjadi penyebab banjir justru tidak disentuh.”",
    "verified_by": [
     "groq/openai/gpt-oss-120b",
-    "gemini/gemini-flash-lite-latest"
-   ]
-  },
-  {
-   "id": "692d764599",
-   "category": "longsor",
-   "kind": "pendapat_pakar",
-   "title": "Bantar Gebang Terancam Longsor! Lereng Sampah Terlalu Curam, Ini Temuan Ahli ITB",
-   "url": "https://karawangbekasi.disway.id/bekasi-raya/read/55280/bantar-gebang-terancam-longsor-lereng-sampah-terlalu-curam-ini-temuan-ahli-itb",
-   "source": "karawang bekasi disway",
-   "published": "2026-11-11T18:18:00+07:00",
-   "experts": [
-    {
-     "name": "Mochammad Chaerul",
-     "affiliation": "Institut Teknologi Bandung (ITB)"
-    }
-   ],
-   "kab_kota": [],
-   "finding": "Lereng timbunan sampah di TPST Bantar Gebang terlalu curam dibandingkan standar ideal 1:3, sehingga berpotensi longsor terutama saat hujan.",
-   "evidence": "\"Jadi, ketika tingginya 1 meter, yang ke sini harus 3 meter. Itu paling ideal. Nah, yang terjadi di Bantar Gebang ada yang 1,2, ada yang hampir 1,1. Bisa dibandingkan, bayangkan 1:1. Kurang banget. Sangat-sangat curam,\" ujarnya.",
-   "verified_by": [
-    "glm/glm-4.5-flash",
-    "gemini/gemini-flash-lite-latest"
-   ]
-  },
-  {
-   "id": "f0221699f2",
-   "category": "gempa",
-   "kind": "kajian_lembaga",
-   "title": "BMKG catat ada 118 aktivitas gempa bumi di Bandung sejak 11 Agustus 2026",
-   "url": "https://kepri.antaranews.com/berita/267797/bmkg-catat-ada-118-aktivitas-gempa-bumi-di-bandung-sejak-11-agustus-2026",
-   "source": "ANTARA News Kepulauan Riau",
-   "published": "2026-11-11T07:29:00+07:00",
-   "experts": [
-    {
-     "name": "Wijayanto",
-     "affiliation": "BMKG"
-    }
-   ],
-   "kab_kota": [
-    "Kabupaten Bandung"
-   ],
-   "finding": "BMKG mencatat 118 aktivitas gempa bumi di Kabupaten Bandung dan sekitarnya dengan kekuatan magnitudo 1,0 hingga 3,4, dan 13 kejadian dirasakan masyarakat.",
-   "evidence": "Sebanyak 118 aktivitas gempa bumi tercatat dengan kekuatan berkisar M1,0 hingga M3,4, dan 13 kali gempa bumi dirasakan di Pangalengan, Talegong, Cisewu, dan sekitarnya.",
-   "verified_by": [
-    "glm/glm-4.5-flash",
     "gemini/gemini-flash-lite-latest"
    ]
   }
