@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T16:56:09+07:00",
+ "generated_at": "2026-12-14T09:23:23+07:00",
  "window_hours": 24,
  "categories": {
   "banjir": {
@@ -76,23 +76,23 @@
   }
  },
  "stats": {
-  "items_fetched": 377,
-  "items_in_window": 291,
-  "candidates": 97,
+  "items_fetched": 395,
+  "items_in_window": 358,
+  "candidates": 139,
   "extracted_this_run": {
-   "llm": 53,
-   "rules": 27,
+   "llm": 95,
+   "rules": 19,
    "llm_failed": 0
   },
-  "reports_in_window": 79,
-  "incidents": 40,
+  "reports_in_window": 108,
+  "incidents": 38,
   "llm_merge": {
-   "pairs": 15,
-   "asked": 15,
-   "merged": 2,
+   "pairs": 23,
+   "asked": 22,
+   "merged": 5,
    "failed": 0
   },
-  "analysis_queued": 2
+  "analysis_queued": 8
  },
  "llm_providers": [
   {
@@ -110,7 +110,7 @@
   {
    "name": "groq",
    "model": "openai/gpt-oss-120b",
-   "calls": 22,
+   "calls": 51,
    "exhausted": null,
    "dead_models": [],
    "errors": []
@@ -126,22 +126,26 @@
   {
    "name": "glm",
    "model": "glm-4.5-flash",
-   "calls": 22,
-   "exhausted": null,
+   "calls": 8,
+   "exhausted": "all models unavailable (rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}})",
    "dead_models": [
-    "glm-4.7-flash"
+    "glm-4.7-flash",
+    "glm-4.5-flash"
    ],
    "errors": [
-    "glm-4.7-flash: rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}"
+    "glm-4.7-flash: rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}",
+    "glm-4.5-flash: rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}"
    ]
   },
   {
    "name": "gemini",
-   "model": "gemini-flash-latest",
-   "calls": 11,
+   "model": "gemini-flash-lite-latest",
+   "calls": 40,
    "exhausted": null,
    "dead_models": [],
-   "errors": []
+   "errors": [
+    "gemini-flash-latest: no response within 60s"
+   ]
   }
  ],
  "source_status": [
@@ -151,7 +155,7 @@
    "ok": true,
    "items": 20,
    "error": null,
-   "seconds": 0.8
+   "seconds": 0.7
   },
   {
    "id": "antara-jabar-jabarterkini",
@@ -159,7 +163,7 @@
    "ok": true,
    "items": 20,
    "error": null,
-   "seconds": 0.8
+   "seconds": 0.7
   },
   {
    "id": "antara-jabar-top",
@@ -167,7 +171,7 @@
    "ok": true,
    "items": 20,
    "error": null,
-   "seconds": 0.8
+   "seconds": 0.7
   },
   {
    "id": "antara-megapolitan",
@@ -175,7 +179,7 @@
    "ok": true,
    "items": 20,
    "error": null,
-   "seconds": 0.8
+   "seconds": 0.7
   },
   {
    "id": "detik-jabar",
@@ -183,7 +187,7 @@
    "ok": false,
    "items": 0,
    "error": "ConnectTimeout: _ssl.c:994: The handshake operation timed out",
-   "seconds": 90.8
+   "seconds": 90.7
   },
   {
    "id": "tribun-jabar",
@@ -191,7 +195,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "id": "radar-sukabumi",
@@ -199,7 +203,7 @@
    "ok": true,
    "items": 30,
    "error": null,
-   "seconds": 3.9
+   "seconds": 5.2
   },
   {
    "id": "radar-bandung",
@@ -207,7 +211,7 @@
    "ok": true,
    "items": 10,
    "error": null,
-   "seconds": 1.5
+   "seconds": 0.9
   },
   {
    "id": "lintas-priangan",
@@ -215,31 +219,31 @@
    "ok": true,
    "items": 50,
    "error": null,
-   "seconds": 1.5
+   "seconds": 1.0
   },
   {
    "id": "gnews",
    "name": "Google News",
    "ok": true,
-   "items": 260,
+   "items": 301,
    "error": null,
-   "seconds": 2.7
+   "seconds": 2.9
   },
   {
    "id": "radar-cirebon",
    "name": "Radar Cirebon",
    "ok": true,
-   "items": 9,
+   "items": 0,
    "error": null,
-   "seconds": 29.4
+   "seconds": 8.2
   },
   {
    "id": "radar-cirebon-disway",
    "name": "Radar Cirebon (Disway)",
    "ok": true,
-   "items": 1,
+   "items": 0,
    "error": null,
-   "seconds": 3.1
+   "seconds": 1.1
   },
   {
    "id": "radar-tasik",
@@ -247,15 +251,15 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "seconds": 6.5
+   "seconds": 3.7
   },
   {
    "id": "inews-garut",
    "name": "iNews Garut",
    "ok": true,
-   "items": 4,
+   "items": 0,
    "error": null,
-   "seconds": 1.2
+   "seconds": 1.0
   },
   {
    "id": "tribun-jabar-sections",
@@ -269,17 +273,17 @@
    "id": "kompas-jabar",
    "name": "Kompas.com Jawa Barat",
    "ok": true,
-   "items": 0,
+   "items": 6,
    "error": null,
-   "seconds": 0.1
+   "seconds": 6.5
   },
   {
    "id": "kompas-tv-jabar",
    "name": "Kompas TV Jawa Barat",
    "ok": true,
-   "items": 2,
+   "items": 1,
    "error": null,
-   "seconds": 1.1
+   "seconds": 0.5
   },
   {
    "id": "pikiran-rakyat",
@@ -303,187 +307,38 @@
    "ok": false,
    "items": 0,
    "error": "RuntimeError: https://www.bandung.go.id/news/berita/: timed out",
-   "seconds": 41.1
+   "seconds": 40.9
   },
   {
    "id": "jabar-ekspres",
    "name": "Jabar Ekspres",
    "ok": true,
-   "items": 1,
+   "items": 2,
    "error": null,
-   "seconds": 6.9
+   "seconds": 9.5
   }
  ],
  "incidents": [
   {
-   "id": "c274d37083",
-   "category": "infrastruktur",
-   "subcategory": "bangunan ambruk",
-   "title": "Perpustakaan SDN 03 Padahurip Garut Ambruk, Polisi Pastikan Tak Ada Korban",
-   "summary": "Bangunan perpustakaan SDN 03 Padahurip di Desa Padahurip, Banjarwangi, Garut ambruk akibat kondisi rusak berat dan curah hujan tinggi tanpa menimbulkan korban jiwa.",
-   "kab_kota": "Kabupaten Garut",
-   "kecamatan": "Banjarwangi",
-   "desa": "Padahurip",
-   "lat": -7.40483,
-   "lon": 107.88301,
-   "location_precision": "kecamatan",
-   "event_time": "2026-12-01T08:00:00+07:00",
-   "past": true,
-   "event_age_days": 12,
-   "first_reported": "2026-12-13T16:56:09.629112+07:00",
-   "last_reported": "2026-12-13T16:56:09.629112+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "sekolah",
-     "name": "SDN 03 Padahurip"
-    }
-   ],
-   "sources": [
-    {
-     "name": "iNews Garut",
-     "url": "https://garut.inews.id/read/734063/perpustakaan-sdn-03-padahurip-garut-ambruk-polisi-pastikan-tak-ada-korban",
-     "title": "Perpustakaan SDN 03 Padahurip Garut Ambruk, Polisi Pastikan Tak Ada Korban",
-     "published": "2026-12-13T16:56:09.629112+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.95
-  },
-  {
-   "id": "3adc6d14ed",
-   "category": "kebakaran",
+   "id": "a412f34ff9",
+   "category": "kekerasan_anak",
    "subcategory": null,
-   "title": "Lupa Matikan Tungku Kompor, Rumah Warga Limbangan Garut Ludes Dilalap Api",
-   "summary": "Sebuah rumah semi permanen di Kampung Ciputat, Desa Limbangan Timur, Kecamatan Balubur Limbangan, Kabupaten Garut terbakar pada 30 November 2026 sekitar pukul 19.00 WIB akibat tungku kompor yang tidak dimatikan, dipadamkan oleh empat petugas pemadam kebakaran.",
-   "kab_kota": "Kabupaten Garut",
-   "kecamatan": "Balubur Limbangan",
-   "desa": "Limbangan Timur",
-   "lat": -7.35945,
-   "lon": 107.78794,
-   "location_precision": "kecamatan",
-   "event_time": "2026-11-30T19:00:00+07:00",
-   "past": true,
-   "event_age_days": 13,
-   "first_reported": "2026-12-13T16:56:09.629112+07:00",
-   "last_reported": "2026-12-13T16:56:09.629112+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "rumah",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "iNews Garut",
-     "url": "https://garut.inews.id/read/733990/lupa-matikan-tungku-kompor-rumah-warga-limbangan-garut-ludes-dilalap-api",
-     "title": "Lupa Matikan Tungku Kompor, Rumah Warga Limbangan Garut Ludes Dilalap Api",
-     "published": "2026-12-13T16:56:09.629112+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.95
-  },
-  {
-   "id": "96b5cf24b7",
-   "category": "longsor",
-   "subcategory": null,
-   "title": "Kapolres Garut Bantu Keluarga Korban Longsor Margawati, Siapkan Modal Usaha untuk Bangkit",
-   "summary": "Sebuah tanah longsor menimpa Koko (45) di Kampung Taringgul, Kecamatan Garut Kota, Kabupaten Garut pada 27 November 2026, menewaskan satu orang dan menyebabkan bantuan modal usaha bagi keluarga korban.",
-   "kab_kota": "Kabupaten Garut",
-   "kecamatan": "Garut Kota",
-   "desa": "Kampung Taringgul",
-   "lat": -7.24493,
-   "lon": 107.92637,
-   "location_precision": "kecamatan",
-   "event_time": "2026-11-27",
-   "past": true,
-   "event_age_days": 16,
-   "first_reported": "2026-12-13T16:56:09.629112+07:00",
-   "last_reported": "2026-12-13T16:56:09.629112+07:00",
-   "victims": {
-    "dead": 1
-   },
-   "affected_entities": [],
-   "sources": [
-    {
-     "name": "iNews Garut",
-     "url": "https://garut.inews.id/read/733504/kapolres-garut-bantu-keluarga-korban-longsor-margawati-siapkan-modal-usaha-untuk-bangkit",
-     "title": "Kapolres Garut Bantu Keluarga Korban Longsor Margawati, Siapkan Modal Usaha untuk Bangkit",
-     "published": "2026-12-13T16:56:09.629112+07:00",
-     "victims": {
-      "dead": 1
-     }
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.98
-  },
-  {
-   "id": "e9ea255739",
-   "category": "infrastruktur",
-   "subcategory": "rumah ambruk",
-   "title": "Rumah Dua Kakak Beradik di Cibiuk Garut Ambruk Diterjang Hujan Kencang",
-   "summary": "Rumah dua warga di Desa Cibiuk Kidul, Kecamatan Cibiuk, Kabupaten Garut ambruk diterjang hujan deras dan angin kencang pada Senin (16/11/2026) sore.",
-   "kab_kota": "Kabupaten Garut",
-   "kecamatan": "Cibiuk",
-   "desa": "Cibiuk Kidul",
-   "lat": -7.0648,
-   "lon": 107.95554,
-   "location_precision": "kecamatan",
-   "event_time": "2026-11-16T17:00:00+07:00",
-   "past": true,
-   "event_age_days": 27,
-   "first_reported": "2026-12-13T16:56:09.629112+07:00",
-   "last_reported": "2026-12-13T16:56:09.629112+07:00",
-   "victims": {
-    "affected": 2,
-    "houses": 1
-   },
-   "affected_entities": [
-    {
-     "type": "rumah",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "iNews Garut",
-     "url": "https://garut.inews.id/read/730787/rumah-dua-kakak-beradik-di-cibiuk-garut-ambruk-diterjang-hujan-kencang",
-     "title": "Rumah Dua Kakak Beradik di Cibiuk Garut Ambruk Diterjang Hujan Kencang",
-     "published": "2026-12-13T16:56:09.629112+07:00",
-     "victims": {
-      "affected": 2,
-      "houses": 1
-     }
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.9
-  },
-  {
-   "id": "1de2893ed9",
-   "category": "tppo",
-   "subcategory": null,
-   "title": "Diduga Korban TPPO di Mimika, Ibu di Cikalongkulon Minta KDM dan Bupati Cianjur Evakuasi Anaknya",
-   "summary": "Seorang ibu di Cikalongkulon, Cianjur meminta KDM dan Bupati Cianjur untuk evakuasi anaknya yang diduga menjadi korban TPPO di Mimika.",
-   "kab_kota": "Kabupaten Cianjur",
-   "kecamatan": "Cikalongkulon",
+   "title": "Remaja 17 Tahun Tewas Dikeroyok di Bandung, Alarm Kekerasan Anak: Teman Sebaya hingga Ruang Digital Jadi Sorotan",
+   "summary": "Seorang remaja 17 tahun tewas dikeroyok di Kota Bandung, menyoroti kekerasan antar teman sebaya dan ruang digital.",
+   "kab_kota": "Kota Bandung",
+   "kecamatan": null,
    "desa": null,
-   "lat": -6.68477,
-   "lon": 107.21196,
-   "location_precision": "kecamatan",
+   "lat": -6.91924,
+   "lon": 107.6366,
+   "location_precision": "kab_kota",
    "event_time": null,
    "past": false,
    "event_age_days": null,
-   "first_reported": "2026-12-13T16:49:00+07:00",
-   "last_reported": "2026-12-13T16:49:00+07:00",
-   "victims": {},
+   "first_reported": "2026-12-14T09:00:59+07:00",
+   "last_reported": "2026-12-14T09:00:59+07:00",
+   "victims": {
+    "dead": 1
+   },
    "affected_entities": [
     {
      "type": "lainnya",
@@ -492,10 +347,49 @@
    ],
    "sources": [
     {
-     "name": "PELITA KARAWANG",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMjg0MVZ4a0t5VzFCYzFFWWZpWXh4b2Y1ZjBReHhaYjJ3ZWtLQkdPSVZ6LWdhMWQ0bnVUZ0VocHViRzk1UnlFRFB6eGVvMDVUUG1yZ1NRTmNfeUptQmFVSl9QRWhlYk9oLXk3d3dqWGhNQ2sxd1RET0JUbHg4RTdmR2tjZTc0Zw?oc=5",
-     "title": "Diduga Korban TPPO di Mimika, Ibu di Cikalongkulon Minta KDM dan Bupati Cianjur Evakuasi Anaknya",
-     "published": "2026-12-13T16:49:00+07:00"
+     "name": "Bukamata.id",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQWN0c19TaS1BYlNSUUxDUjVjVUZndXNnSWMzVUt2YkpybkVRUDNadlc4S212U1FSOXpXd2tjV05ZeXVYOUZtU3VsdEJpSW1ZYTZoZEljODBqWVFVYnlVaEJJM3YxN2Q5TDE3MklfM2EtcExBOGw1U21HaXdwdjg3dGhCVm01OXlaSzY0LVVoWVpoRkdMQXZmZ2czTno4RVVHOHhwSU9kM0NmOEdCeGduZHR4X011VnVGWnJoUG1TTEVCeDBESUJjMWIwZw?oc=5",
+     "title": "Remaja 17 Tahun Tewas Dikeroyok di Bandung, Alarm Kekerasan Anak: Teman Sebaya hingga Ruang Digital Jadi Sorotan",
+     "published": "2026-12-14T09:00:59+07:00",
+     "victims": {
+      "dead": 1
+     }
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.9
+  },
+  {
+   "id": "4093f8c9cf",
+   "category": "tppo",
+   "subcategory": "penculikan",
+   "title": "Gekbrong Masa Lalu, Bus Disabotase hingga Penculikan Calon Polisi",
+   "summary": "Di Gekbrong, Cianjur, terjadi insiden penculikan calon polisi dan penyabotase bus masa lalu.",
+   "kab_kota": "Kabupaten Cianjur",
+   "kecamatan": "Gekbrong",
+   "desa": null,
+   "lat": -6.87146,
+   "lon": 107.04756,
+   "location_precision": "kecamatan",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-14T09:00:50+07:00",
+   "last_reported": "2026-12-14T09:00:50+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "lainnya",
+     "name": "calon polisi"
+    }
+   ],
+   "sources": [
+    {
+     "name": "detikcom",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSXhTTTZJOTNLNTJFYVRRMV96WmdGTUNtRmZBZ1JxV0RmSlQyOUI2ZjZMeFVSazJpSjhlUjNONmMyVnMydmh4YWROSTVlbTZOWjduYWFuaFJVcnU0VGRKR0FYbVV0Z0lSc0ZDRVdvM21KWWZONlFrakpRRlJ0cExSQTRzTGlzTkVKUVFLblhRM0djbjVzXzVuejVlSWxLMjBvYXRteHJLUE1MWXJGVnfSAbMBQVVfeXFMTkNLOGRjYXRHS01QT0dMZGs1a0wzbmFZOGhFUkFOZGlGc1JuOWZIYmJGTWIybElQVlB2N21lZ21fN2RhS2tRSkhBcUVVY3JfaTN1YXF6M2gtVXgxYnVUcHBxTVZsZ2stb081Vks5aDVONHdPcmx4V1VaRFAxX2FRMF9jNVFxaFJXMDEycHRMZ25RcE0wbE9jRmJmOFBaSVBDY0w0dVUzeHpGT2s0SnlIYXRvd3M?oc=5",
+     "title": "Gekbrong Masa Lalu, Bus Disabotase hingga Penculikan Calon Polisi",
+     "published": "2026-12-14T09:00:50+07:00"
     }
    ],
    "report_count": 1,
@@ -503,72 +397,105 @@
    "confidence": 0.8
   },
   {
-   "id": "d04266d248",
-   "category": "banjir",
-   "subcategory": null,
-   "title": "Hujan Deras Kembali Mengguyur, Banjir Kepung Parungpanjang",
-   "summary": "Hujan deras menyebabkan banjir yang mengepung wilayah Parungpanjang, Kabupaten Bogor.",
-   "kab_kota": "Kabupaten Bogor",
-   "kecamatan": "Parungpanjang",
-   "desa": null,
-   "lat": -6.37676,
-   "lon": 106.55505,
+   "id": "8f149de323",
+   "category": "kebakaran",
+   "subcategory": "kebakaran warung",
+   "title": "Warung di Kayumanis Bogor Terbakar Tengah Malam Tadi, Pemilik Rugi 30 Juta",
+   "summary": "Sebuah warung di Kelurahan Kayumanis, Kecamatan Tanah Sareal, Kota Bogor terbakar tengah malam, menyebabkan kerugian material sekitar Rp30 juta.",
+   "kab_kota": "Kota Bogor",
+   "kecamatan": "Tanah Sareal",
+   "desa": "Kayumanis",
+   "lat": -6.54683,
+   "lon": 106.78545,
    "location_precision": "kecamatan",
    "event_time": null,
    "past": false,
    "event_age_days": null,
-   "first_reported": "2026-12-12T23:39:59+07:00",
-   "last_reported": "2026-12-13T16:44:32+07:00",
-   "victims": {},
+   "first_reported": "2026-12-14T08:48:30+07:00",
+   "last_reported": "2026-12-14T08:48:30+07:00",
+   "victims": {
+    "houses": 1
+   },
    "affected_entities": [
     {
-     "type": "permukiman",
-     "name": "Parungpanjang"
+     "type": "lainnya",
+     "name": "warung"
     }
    ],
    "sources": [
     {
-     "name": "Bogor-Kita.com",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQeDZWTmxfMlVRNk1EanpHZUlmVE9mQ2ViLXdld2VJQUFJWFRlZWVjbVVRM25LVG81clprM0pMOWxtdGFYR1VCVkNJSzgwSnVMN1RaUFlJc0c2cjItSlZOT1BQQmNrTG1Cc3JrNmEyakNZUjFpaXVrTzBncEJFQUgxNnpNSlRfTUh6T1lLeXRhTnkyZldXdXBqS0lHb1RqdllpZ0xiX083RWtWRGx4NS1hb3dfbVR6V09VSmFMbEctWU9raERP?oc=5",
-     "title": "Penanganan Banjir Luapan Kali Cibunar, Camat Parungpanjang Usulkan Normalisasi dan Penambahan Pintu Air",
-     "published": "2026-12-12T23:39:59+07:00"
-    },
-    {
-     "name": "Bogor-Kita.com",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNT3loREJfX0wxOEFiYm40OHFEckQ0UXVQdWdBLTIwYnkyRzZGeWcwM0FOc09pZTFHRUtQYWR5VVNkNmFuOVZkUjd6dkpnQTBQSC12cmxXYmNhNHMwQkpDYWVjTktVczVIVGZrbnM0WUI0eWNnTWxhNGUtcGxvdDJqMDk5aTc0NUpQ?oc=5",
-     "title": "Hujan Deras Kembali Mengguyur, Banjir Kepung Parungpanjang",
-     "published": "2026-12-13T16:44:32+07:00"
+     "name": "Tribunnewsbogor.com",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVEk2b2h6T24wamNGR1Z6TWlGVjFwakVZNkt4V2JZUmM1cnBmaTZPSkgyRkI3aDQwd0E1SE5WRGFNM3gwRlZYNTdFVnFieHo2TE9FdVpJa25sbUJzc1RKaXJqbGtIRlk3U3Z0RlVlMGZwemVpeFIwUnp0MDBRN29tcVVnTnRNbFlKU1llZXdyTTlpNFVOWjZmVk42VHo0LS0zWUdCaFp5NVNKUHpWdloyaUgzVU9heTRHR2hhVA?oc=5",
+     "title": "Warung di Kayumanis Bogor Terbakar Tengah Malam Tadi, Pemilik Rugi 30 Juta",
+     "published": "2026-12-14T08:48:30+07:00",
+     "victims": {
+      "houses": 1
+     }
     }
    ],
-   "report_count": 2,
+   "report_count": 1,
    "extraction": "llm",
-   "confidence": 0.7
+   "confidence": 0.95
   },
   {
    "id": "cf355e8b9d",
    "category": "banjir",
-   "subcategory": "banjir bandang",
-   "title": "Banjir 1,5 Meter di Parung Panjang Bogor, Warga Terjebak Dievakuasi",
-   "summary": "Banjir setinggi 1,5 meter melanda Parung Panjang, Kabupaten Bogor, menyebabkan warga terjebak dan dievakuasi.",
+   "subcategory": "banjir dan anak hanyut",
+   "title": "Anak Hanyut Terseret Arus Saat Banjir Parung Panjang, BPBD Evakuasi",
+   "summary": "Seorang anak dilaporkan hanyut terseret arus di saluran irigasi saat banjir akibat luapan Kali Cibunar melanda Desa Pingku, Kecamatan Parung Panjang, Kabupaten Bogor, pada Minggu (13/12/2026). Banjir tersebut juga merendam 468 rumah dan berdampak pada 1.780 warga.",
    "kab_kota": "Kabupaten Bogor",
    "kecamatan": "Parung Panjang",
    "desa": "Parung Panjang",
    "lat": -6.5598,
    "lon": 106.76705,
    "location_precision": "kecamatan",
-   "event_time": null,
+   "event_time": "2026-12-13",
    "past": false,
-   "event_age_days": null,
+   "event_age_days": 0,
    "first_reported": "2026-12-13T15:16:36+07:00",
-   "last_reported": "2026-12-13T16:43:26+07:00",
+   "last_reported": "2026-12-14T08:29:29+07:00",
    "victims": {
+    "dead": 1,
+    "missing": 1,
     "affected": 1780,
-    "houses": 468
+    "houses": 486
    },
    "affected_entities": [
     {
      "type": "permukiman",
      "name": "Perumahan Sentraland"
+    },
+    {
+     "type": "permukiman",
+     "name": "Parungpanjang"
+    },
+    {
+     "type": "jalan_jembatan",
+     "name": "Kali Cibunar"
+    },
+    {
+     "type": "permukiman",
+     "name": "Sentraland Bogor"
+    },
+    {
+     "type": "sekolah",
+     "name": "SD Negeri Perumnas BP Parung Panjang"
+    },
+    {
+     "type": "desa",
+     "name": "Lima desa di Parungpanjang"
+    },
+    {
+     "type": "rumah_ibadah",
+     "name": null
+    },
+    {
+     "type": "sekolah",
+     "name": "SD Negeri Perumnas Parung Panjang"
+    },
+    {
+     "type": "desa",
+     "name": "Parung Panjang"
     }
    ],
    "sources": [
@@ -599,64 +526,230 @@
      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOLUFXU2wwcVVhUWRKTXNFYlMyZmpJUHN3MldWRlZMc2N0UG1KeWhMY2VqdkE0Y2FfYlhoS0JCdjQxdll5R3VwRHV5UW9FTE40c2JINmJKdkpBMFVjYTF4QkRCRmhWTzJWREYyc2dWM2RTUmxzeFJqajN6bnhNbmV2dkREV3M4RmpzWmR6SW5MODl5bEVTeF9ycA?oc=5",
      "title": "Banjir Rendam Parung Panjang, Warga Minta Pertolongan",
      "published": "2026-12-13T16:43:26+07:00"
-    }
-   ],
-   "report_count": 4,
-   "extraction": "llm",
-   "confidence": 0.95
-  },
-  {
-   "id": "2dd2f0a502",
-   "category": "angin",
-   "subcategory": null,
-   "title": "Rumah Warga di Cilebut Bogor Ambruk Diterpa Angin Kencang, Satu Orang Alami Luka",
-   "summary": "Sebuah rumah warga di Cilebut, Kabupaten Bogor ambruk diterpa angin kencang, menyebabkan satu orang luka.",
-   "kab_kota": "Kabupaten Bogor",
-   "kecamatan": "Sukaraja",
-   "desa": "Cilebut",
-   "lat": -6.5792,
-   "lon": 106.8408,
-   "location_precision": "kecamatan",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T19:15:00+07:00",
-   "last_reported": "2026-12-13T16:18:23+07:00",
-   "victims": {
-    "injured": 1,
-    "houses": 1
-   },
-   "affected_entities": [
-    {
-     "type": "desa",
-     "name": null
     },
     {
-     "type": "rumah",
-     "name": null
-    }
-   ],
-   "sources": [
+     "name": "Bogor-Kita.com",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNT3loREJfX0wxOEFiYm40OHFEckQ0UXVQdWdBLTIwYnkyRzZGeWcwM0FOc09pZTFHRUtQYWR5VVNkNmFuOVZkUjd6dkpnQTBQSC12cmxXYmNhNHMwQkpDYWVjTktVczVIVGZrbnM0WUI0eWNnTWxhNGUtcGxvdDJqMDk5aTc0NUpQ?oc=5",
+     "title": "Hujan Deras Kembali Mengguyur, Banjir Kepung Parungpanjang",
+     "published": "2026-12-13T16:44:32+07:00"
+    },
     {
-     "name": "Kompas.com",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZmk5UkZqZ0RFbk00ZGkxUUhpOXZ0Z2piQXk0UzVVSlFTdFRsNDQyaWJNdjhuMlFwTGcwZEpxNEJTSDFqMzJRTkJaYThDaF9lTkdMM0l4a1gzZ3dFZy1QMHZpS3JuSkNjTHRhT1I3Si1HRmhya0V5cHJPcUF3bVlSalQxOGYzZzhUZGVzUzJXUEFJcUp1U00wZ1lLNFhVdmp3N2x4UFNnNHFvVTZFaXJ6T2I1NWFjbFlBakJGTVNTc1ZvUEMtOHNZUA?oc=5",
-     "title": "Dapur Rumah Warga di Sukaraja Bogor Ambruk Diterjang Angin Kencang, Penghuni Terluka",
-     "published": "2026-12-12T19:15:00+07:00"
+     "name": "Lensa Hukum",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAxOWxmelJZR1FDMjZ0bEdMZ2xlbFZId2g4MFlVQ1RHN1hCbVhzdkd5NFl3OHJLVWd0VUVpVktLeUtpbVJZejIzVUc0RXJOUm5WbVMzeVZJejBFNXMxVkdEaXZvTDVlVzVIYTViallKNFA?oc=5",
+     "title": "Banjir Luapan Sungai Cibunar Rendam Empat Desa di Bogor",
+     "published": "2026-12-13T16:45:26+07:00"
     },
     {
      "name": "Radar Bogor",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPeUZmLUszYmNPZGhETWFiLVpLSW1JVXlLR1JxU0gwZXdaeGpNMk5WWVAtcmIwbTdtVTkxc295TlpYLW9yR1dBb0R5MnFmSWRZc00zOXZYRGRTQk9TS0VHTW83c1EzOHNhV3dlNi05TUJvSGJ0RFMwMVF4UDRFdTdUN3BWWVhJUHhXSllwdUVJTXh3WFNuRWFfVk5hMVU2djNUREpRVXp3U1NuX1Y4T1NTT2d5U21lRXZqamRyTDd0c3kzWXJ4Vzdxd3hCNS1Sa2psWHhz0gHYAUFVX3lxTE5PM1FfUGtOV0NsUlVHSER5WWliYUN5TnVKYzlTLTJqTXZqcFlERnlQTVNuSTRWMFZVUFVvODJRWGNoYWRxNXA1RWY4SkwzcGJfM3VpdWRydUdOVW5uTnNIQ1JFLWx4ZVFsYnA2SmFJVmNBQUxxSjdUSTlYRl8zakZhWHptRV82MHJyWFpQVzdBMmVvenJNaWpSdTAzYjRRRFBKLS1NbmtyY3pSZ2hmTGZ1WV92XzlscHpCX0I2aHNzMlNjLW5HNHVkMHVsTDNpSWRPWHNUdVA4NQ?oc=5",
-     "title": "Rumah Warga di Cilebut Bogor Ambruk Diterpa Angin Kencang, Satu Orang Alami Luka",
-     "published": "2026-12-13T16:18:23+07:00",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQcTJRWlJhbnNjTVF1Q01UNUVjcy1wcVE0Qk51R1NKQ1RNMEQ5Nk1hd1pqNnIzZ0ZMVGt2Q3BHcnlSSVRPT0ZZZEVwa2ZTUVhBMTcwT2E5cVJ6ODJRbzhmU2dVRHVOUW1iOTZwT1lZeF84VlJVeUVwVEJHV0RkX3BITlRXTnh1UU1YQXI2Z0RmZWFFRkZpTzZHSFBoTWdyTXZTQXFyYjRJdE9mRlAyZzJKaDRiSDZuNEFPRTJsTGNVdjnSAcYBQVVfeXFMTjYyeVJXNFlVRHhBTHFLWUl5ZXl3Z3ZVckRaRXgzcWhhTXVPVEtXZXc0a2YxaHNUcXRKWG9MaV9OTzlfc1N5NGtJNWdiUTVvcjBEenlIQ05tNmtidHgzS3NsbkxlTHg4Qzc0dExMQ3ZtcjRTcHoyeFN1dkJXQ2RzWEF4UVBXMjFiYjU3OE9xMkJLLUE3TjVsN0RRdktjM0JBd190QlFzNG94RlhNTHItdTNJcW1GWTl1UTRFX1lIWHczWktVbl9n?oc=5",
+     "title": "Banjir 2 Hari Beruntun, Warga Parung Panjang Bogor Mulai Kewalahan",
+     "published": "2026-12-13T16:56:56+07:00"
+    },
+    {
+     "name": "CNN Indonesia",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOQWhuc2lDSjJONGdLX0hWQ2hsQlRjUlFQMVJIT0ZBcVg3Zi00LXJCbkJyRF8yM0dXV2dsWGF1YUJJNnd5RGtIY0d3cG5mYkR5aEhtMnZnaUl4Q3ZoLVJMR1J6N0pVcUZGb0l5QndPUXlYTDk5T0ZRbGVVMVdQOW5RbzA4NC00bjRnWmxMTVA2U3JrZ3FSVDByTWdodnV4Q3VZLUFCUmttQzIxeTV6N201RmttRjVvSFdVZGtZbUNPd2pGY0nSAcgBQVVfeXFMT254VTM2T0g3VVhOMWlKNDNaWFhKWEl5bEM0VDRoXzh1YUJMeGp6dFp0Q3ozUEYzRUJDbmhlQ3JQWTJRMC05TFFZclJRTmktZlZmSVhPdWltQzRKVjZLX2tQLTg5UF9rVVBUREh6ZG5xcmtDLXE0Q1NoOWdfVnNWZno3akoyV3BhYXFZbUlhUm9JdEZualBRZV9kMURWeUdFR2s3cUMxN2xHeGh0bExEOHhfRURzQ1ZpZjNDVTBHbnlxR2RubU50dGs?oc=5",
+     "title": "Banjir Rendam Parung Panjang hingga 1,5 Meter, Warga Dievakuasi",
+     "published": "2026-12-13T17:06:07+07:00"
+    },
+    {
+     "name": "BicaraIndonesia.net",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNczlORlI1bC0zM0l1QTI5NExuN1RIT3BUbUgxRnZJRnZTeUtOZDhrNlBDWjJGUGVYTUpCa0FhN1hlUVRGRWJnaE1SYlRhd2dYNXR1TjdCRnB0ZnBJc0FTOEtKWWw2UXdHd1VlOHZSTUZVdlVkWmFENFVJRzFRNjJjUU1id2NvLUx5REd6RUhlczJFd2ZZOGstYUd2QzN2aldjT0hN?oc=5",
+     "title": "Parung Panjang Bogor Diterjang Banjir 1,5 Meter, Banyak Warga Terjebak",
+     "published": "2026-12-13T17:49:00+07:00"
+    },
+    {
+     "name": "Kompas.com Jawa Barat",
+     "url": "https://bandung.kompas.com/read/2026/12/13/175109578/kali-cibunar-meluap-permukiman-warga-di-parung-panjang-bogor-terendam-banjir",
+     "title": "Kali Cibunar Meluap, Permukiman Warga di Parung Panjang Bogor Terendam Banjir",
+     "published": "2026-12-13T17:51:09+07:00",
      "victims": {
-      "injured": 1,
-      "houses": 1
+      "displaced": 1780
      }
+    },
+    {
+     "name": "CentralBatam",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB4dW51ZVlsV2lmTFhRZmNBMUx1V3ViRXBEMHJiTUY4SEtYazVzUWh1RHZjZ0VSeGU3RFR3aEZPS211UEJxeU1XS3B0c3pmVXRmWTBnNXBnUTJxSmNhbDdDRW4tTVl5dTFxQmNHZVh3?oc=5",
+     "title": "Banjir Rendam Jakarta dan Bogor, BPBD Siagakan Evakuasi",
+     "published": "2026-12-13T17:59:24+07:00"
+    },
+    {
+     "name": "Tribunnews.com",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPbW9GN1VoX09tdDBGZ0pyUFV0LVMxb1pXZVNkR2xUSFdHbk4xYUZKTmpvTmpVZS1HaVc1TV8wdHd3dDd6Y1gtWkRqQVh2RGExcE8yRHEzUVZKUGo3VzFkc2JGNm5lOGw5ZEhuTlFFZC1td1JRZUk5Q3AxbXFmeVNtaC1nZWFpQUJxRXUtRzgzY2lndzZhMnRFVHVTUXpURDMzZy1CcVNzWFFuM2tLa2JiZEtqUkxrdU1vN2xwNlhoUHlyeUxpS2xZZ2EyQ0FVSTRtcW5iTA?oc=5",
+     "title": "Banjir Terjang Parungpanjang Bogor, Warga Terjebak di Rumah hingga Lansia Sakit Dievakuasi BPBD",
+     "published": "2026-12-13T18:03:00+07:00"
+    },
+    {
+     "name": "Kompas.com Jawa Barat",
+     "url": "https://bandung.kompas.com/read/2026/12/13/184631878/anak-hanyut-terseret-arus-saat-banjir-parung-panjang-bpbd-evakuasi",
+     "title": "Anak Hanyut Terseret Arus Saat Banjir Parung Panjang, BPBD Evakuasi",
+     "published": "2026-12-13T18:46:31+07:00",
+     "victims": {
+      "missing": 1,
+      "affected": 1780,
+      "houses": 468
+     }
+    },
+    {
+     "name": "Kompas.com Jawa Barat",
+     "url": "https://bandung.kompas.com/read/2026/12/13/185605578/hujan-deras-picu-sungai-cibunar-meluap-banjir-terjang-permukiman-warga-di",
+     "title": "Hujan Deras Picu Sungai Cibunar Meluap, Banjir Terjang Permukiman Warga di Parung Panjang",
+     "published": "2026-12-13T18:56:05+07:00"
+    },
+    {
+     "name": "Peradaban.id",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4xeUlGdTViTWFvV0c1WmxmZnpOYlpxU19zM1p2dHVRZHYzTVVZa05jMFhBU0RoNlpWQUMzOG5jTlQxMVh1Yk9RdllYbEdPMFBQN2FvbUpnZ0N3OEthdEJ5WU9WRnhpVzg?oc=5",
+     "title": "Banjir Rendam Bogor dan Jakarta, Petugas Evakuasi Warga",
+     "published": "2026-12-13T18:59:54+07:00"
+    },
+    {
+     "name": "inijabar.com",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1DVjlqQnpfaGNLRGhKdUlEUndJWFltNXJ6NWl5NkxXMjZjT25SQlJ3Ulh2akU0Z0RUQ29BMzBoalpHQWlHUmQ1NTJNbWpzdEFSLXI3RzZuZGRnM1FqNkZDWmNhdjRQV09TVGEyNjlTd2NGUmpLeW1mSjBkYUJIUzg?oc=5",
+     "title": "Banjir Rendam Sentraland Bogor, Warga Nekat Terobos Arus Deras",
+     "published": "2026-12-13T19:12:00+07:00"
+    },
+    {
+     "name": "Hallo Bogor",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQU2pTREtGOXdwZmw2TnpRWFNOLVdwUlo0MjdLWFlSVDkzZXhKVEdCNm5GUlE1SFpURzdYdHN3VUQ4WUNXTVZXUkFWeFdnRXc0X0hDdTd0b2J4YTRrRDlNRVZTalE3cTdxT1FSWjNWWEtqVk9laXNON1hVLXl2bE54V0lyb3IxM05ZckM5c0FpVWk2VnJXX2ZnbWYwYVB0SjZKSEx4ZnlsYXZwc0R5SlRNYVF0Y05VeUM1eU5JZmxMd2R5VXo3OFZhUmhpQm9sNEJXcVd2MExjTGR5cXZ6cjJ6OG1pRzl4S2PSAecBQVVfeXFMUFNqU0RLRjl3cGZsNk56UVhTTi1XcFJaNDI3S1hZUlQ5M2V4SlRHQjZuRlJRNUhaVEc3WHRzd1VEOFlDV01WV1JBVnhXZ0V3NF9IQ3U3dG9ieGE0a0Q5TUVWU2pRN3E3cU9RUlozVlhLalZPZWlzTjdYVS15dmxOeFdJcm9yMTNOWXJDOXNBaVVpNlZyV19mZ21mMGFQdEo2SkhMeGZ5bGF2cHNEeUpUTWFRdGNOVXlDNXlOSWZsTHdkeVV6NzhWYVJoaUJvbDRCV3FXdjBMY0xkeXF2enIyejhtaUc5eEtj?oc=5",
+     "title": "Anak Kecil yang Dilaporkan Masuk Gorong-Gorong Saat Banjir di Parung Panjang Bogor Berhasil Dievakuasi",
+     "published": "2026-12-13T19:40:00+07:00"
+    },
+    {
+     "name": "Radar Bogor",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVkR3VkFXa3RXbnU4VjA4Rkh3MlVIVmF4YkpXR1hybHJVbnlLWWVBalZPTVhBM2RXdW1RUGl5bXhQYlRZOWxFbVBjbW55Tk9vblFkTERPYldxRjFsMTUtWDdpa1VNOUJRdi1KbXBzT0ZHWFBlcHpqRWVrRHFfUV9EY095QWl4RDZqaTRMaWFxVkF4RG1hQnlnSl9TM01ZTHltZkpkcE9fU3Q1bllBX09JWEl5TzQxa0VPZm80ZXZZZ9IBxAFBVV95cUxQOGVnMlEyWEFlYVVDM1RHWDVyLWtTM0EwYnp5MjZTQmZCVVFXR194NDB1UUtOYmJyZ19tTjZEMWZwZ3hrLVFUTkoydjh6NldrSlI2aU5QdWI5blJWLXVjY0I1Q3hQbnNtSEpNeHhuV0NqaFZNb3o4UVRNVTZmcXRheExNeEp5d2JHT0FyX0EwazhtUDZOTUtxbEkzSDBlSzVnNHZPazRQaTR4S1A3QkJULVVTcXZ1TUdxczhyME5YVzQ3bW83?oc=5",
+     "title": "Banjir Rendam 7 Kelas SD Negeri Perumnas BP Parung Panjang Bogor",
+     "published": "2026-12-13T19:46:39+07:00"
+    },
+    {
+     "name": "Kumparan.com",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPcEx3T25uSy1McmdFRjNScmVJTDd2WExzVUxKUnlTTC1pRkV3Z29BNlVXbTJNdGktM1pxcXJHcjkyTHNGNndTNDVjOXdqLWRMcmZtMi1MTlVxckt4eTMtMXV4SGlNZGs5VFJjVFRBUUNNZWhvY0VNWHgzaHhoUXdzQ1IyaE16X0w5MVVtSURhUEZSME1ZSE52NGRZdldBbnl4N3lad2RaYWxwQVVmaVExYktGbkF5WkpIWHphdUtwc2xZUkHSAcsBQVVfeXFMTkgyZVFxN2M0cWVLV3RrUXJxY19HUjM3eERhaTR2eHVBQ1lYZE04Z3ROZlp5RTNDdDRBR3NrUm1VMVNfWnhzQzBTaFZIMm5tRndDQ1NTN1ZIYjBpQXZpWGNURmVVeVRFQm9mVXFLVlZfY3hrcHAxVk9GelRWTWw2N29PMTNWLTFYY09SM2IzaXRkT2tnRFdVM2k4WERQY1UyZU5wdUU3N2JDdDhJSjlBZjNQNzd2UUNRbmFqYm5rRFlqcUtMOVdkZktPVW8?oc=5",
+     "title": "Banjir di Parung Panjang Bogor: 486 Rumah Terendam, Bocah 12 Tahun Tewas Terseret",
+     "published": "2026-12-13T19:47:00+07:00",
+     "victims": {
+      "dead": 1,
+      "houses": 486
+     }
+    },
+    {
+     "name": "Kompas.com Jawa Barat",
+     "url": "https://bandung.kompas.com/read/2026/12/13/195214278/anak-terseret-arus-hingga-masuk-gorong-gorong-saat-banjir-parung-panjang",
+     "title": "Anak Terseret Arus hingga Masuk Gorong-gorong Saat Banjir Parung Panjang Bogor, BPBD Upaya Evakuasi",
+     "published": "2026-12-13T19:52:14+07:00",
+     "victims": {
+      "missing": 1
+     }
+    },
+    {
+     "name": "شبكة تواصل الإخبارية",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE03VjJXV1hLVzhkYThrZzJSVVd2UUpUcC13cTlrOVE3b3BuR1BGaXg1LTAzMFVUeEtoQ0NLYTEybkdubDRiRUQ1U052aFJiREJEZ2tZ?oc=5",
+     "title": "Banjir Rendam Jakarta Selatan dan Bogor, Bekasi Tetapkan Siaga",
+     "published": "2026-12-13T19:54:48+07:00"
+    },
+    {
+     "name": "Bogor-Kita.com",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRnNRbW5iRnlZT2hVVFN4WVhuSEh4eGoxYU1oVGdMeWVfbGpOeGRfcHRMclhRZFpHZjVLbnBBVUJoaDI0Tk85SVdfQUJCdHp1bi1KSS1kLUwtMVV0LVAzTWxyUEk3bkFoTVg3QzloTDlXRmFLMFdBYzZTbkJJV1hrdTZFR3hzeHN4dHdsY01sdzZwRU92dkYtemlub3dHMWJTMG5uNA?oc=5",
+     "title": "Banjir Parungpanjang Telan Korban, Bocah 12 Tahun Meninggal Dunia Terseret Arus",
+     "published": "2026-12-13T20:35:39+07:00",
+     "victims": {
+      "dead": 1
+     }
+    },
+    {
+     "name": "VIVA Bogor",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMmwwMHJiM0M4X2EyMkg1bHVKM1UzVGYwbzVpRFZuV21ZVzVBTnhRZmQ3RDY1ZnNiUkhPcWJxaHdRa1NleTc1TVdqX1poek8teTJXQXRUc0hRcUxDYkluQWVCSFZXRlZSM3VWTE9CV1laZUxZenk3X2p0QmxweDJicHBzSmNxYzZmYzBySkhiUEZpbTdpVWxZb1Vfa2RjUmRHYmY1WkV4UEl0WGPSAbABQVVfeXFMTUNYLTVmaG5aSU5yNnBUaHk2WTRUblZvSzBFRnNPdmFTeFZTYkc2aHR1XzUyYWJoNWd3MXU1REJ6RlduTVVIMzdpMnVodW9VNllKT1lrekhVSDBFaDlrYUNNUEFMaWhZQUtvWVNUdEduQVhsVWRUUEtmSUJUZkd4dlFMb0tDQkVwRVFxTGpwMXNxazhoT1h2NEtwYzVEcWxsWW9CTkFoRGtDWHhDQ00weC0?oc=5",
+     "title": "Hujan Deras Kembali Guyur Parungpanjang, Lima Desa Dikepung Banjir",
+     "published": "2026-12-13T20:45:00+07:00"
+    },
+    {
+     "name": "RASIOO.id",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOY3VIZ3FNN1VXTHMxSzBGcXoyWkNxZXE2cjFyUXhobUdfSFFTd3V3Q3hjVXg4Wno3SEhxa3NvdWtLbGo0LU5kVHdLRVFsQWY2Y1VRd21Qem5kU3pYc2xhQWlUUHMtYUJBajVqRS1rR1BYbDhLeHZ6RGR1NVd1YVFoYXRaVmZjUXRqYTh3VFNDLVJvVEdOZm4yMnhVMFhtaVJKRjlj?oc=5",
+     "title": "Innalillahi, Bocah 12 Tahun Tewas Terseret Banjir di Parungpanjang Bogor",
+     "published": "2026-12-13T21:02:59+07:00",
+     "victims": {
+      "dead": 1
+     }
+    },
+    {
+     "name": "VIVA Bogor",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQR0R6b281TFVTOVlwNHJqYnduTUNpeVZvOS1wZk12RlVGZ3lzSDBUc0NyNXBsNS1yNllIeTEwdjhwVHQzVXpNRWVpNU85bGxNSzhZcER4R1lldUlhZC1qNGN5ZjYzeVZ5YzNrS2NJeWRKV1ZGQjZ5S0N4X0RyWk9qWVUyd2NZamYwYkpxZGNYX29qSUlQSnlzeXIweU5aWlpZb1JLSFgtc2lPWjBNanhwLS0tMm03QdIBuwFBVV95cUxPSi16ZWF3Qm1EdjkyVjdabHVQdUtXRHd2TFB0c09wSjIzYXVTV0dSSGpSVjVER2RoSlhSRmRxa2JnYWV0Q1BlWE1ZYnFReEdzcnJtcVZfWVVtMWduWFdJWnEyYmhieEg0S0lTRVAzTy1NUUlkRzZ6MGVaMjFEbG9qcHRHUkN5eTFTUG9hN1hhLTNKRnVKeVhsZzh4T2dyejRQaHYwWFItRVk0X1RKanlJdVNWUVFialRIU0tr?oc=5",
+     "title": "Banjir Parungpanjang Telan Korban Jiwa, Bocah 12 Tahun Tewas Terseret Arus",
+     "published": "2026-12-13T21:14:00+07:00",
+     "victims": {
+      "dead": 1
+     }
+    },
+    {
+     "name": "Limapagi",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBURTNfMTlmckpWS0d3MC1oQ1VJU2t6S3Q2TE9fRE1IQWpENklrOVp6c0RiUFFDUEtWTlZPTnRTZzZxRlBIUEpUY29DZHhiQmo1aV9DS2JQTHI3Vk92dDNMQw?oc=5",
+     "title": "Banjir Parung Panjang Rendam Rumah dan Tewaskan Anak 12 Tahun",
+     "published": "2026-12-13T22:42:07+07:00",
+     "victims": {
+      "dead": 1
+     }
+    },
+    {
+     "name": "Peradaban.id",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HcDNwQWFWV0I2b0tQV0dEbVRjZ09uZFZvZ29IbFRaODNueXpiUDQ5SU5pazI2RVR0ZTRuVVN5ejVKUE53OTFFZzJOeVZHRFdTQU5ScGRNbzdWdjFTaEFCcVJ6Ni1Zbm8?oc=5",
+     "title": "Banjir Parung Panjang Bogor Tewaskan Anak 12 Tahun",
+     "published": "2026-12-13T22:43:54+07:00",
+     "victims": {
+      "dead": 1
+     }
+    },
+    {
+     "name": "CentralBatam",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9IVFdaSUtobml5VjI0aTk5clZwbE4yY094cjhsWVdPQUdDR1BXZmhTLU9nbEJRNnJBY0dISTJUMjkwclNndU9xbU1YakhNZXA1LUJkOURFQURfVGpZVk9Rc0RGOEdoSDJDbHc?oc=5",
+     "title": "Banjir Rendam Tujuh Kelas SD Negeri Perumnas Parung Panjang",
+     "published": "2026-12-13T22:56:33+07:00"
+    },
+    {
+     "name": "Bogor Daily",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPb1ZYQXhQNGw4MU5fQ2tkdVoyQ3RMV0VZRXBoSzFrbFVxZGNyQjlFc25Fd2dTZzFMeDhVS2FxRktsRGlBeXo2YWp5TmpRSXRjMWZuc3ZLdjZvNW0yanhZeTBKRkREQ3IzRlA5V0hPMjVLRFN1aDd4QVRkaXRWazJLYTUwOVVzb3NLSmlMd0tmNXJ4UQ?oc=5",
+     "title": "Bocah 12 Tahun Tewas Terseret Banjir di Parungpanjang Bogor, Terjebak di Gorong-Gorong",
+     "published": "2026-12-14T02:00:32+07:00",
+     "victims": {
+      "dead": 1
+     }
+    },
+    {
+     "name": "شبكة تواصل الإخبارية",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5YeDdFWDB3dFJSNGZHWFh6THAzRmpUczB5MU94VURIMUhndWEwVm45Z0FiRjlIVldfU01XY2lCaXVsYTRNUmgxWXl2TmN6czNaZ3g4?oc=5",
+     "title": "Banjir 1,5 Meter Rendam Sejumlah Desa di Parung Panjang Bogor",
+     "published": "2026-12-14T02:51:37+07:00"
+    },
+    {
+     "name": "Limapagi",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QYXZ1NlhYSWZVU01qaU5EX2FNUEJSWDNFc2cwZkpiZGh3QmxielgxbXgtbE9VTnBKRlFEYm1IbzVST05fRUZKYTJINEpXV3ZoUmY0WUhULTJmZ0RLZ3lUUEZvRlh5ZzJZZWg5ZA?oc=5",
+     "title": "Banjir 1,5 Meter Rendam Parung Panjang, BPBD Evakuasi Warga",
+     "published": "2026-12-14T03:31:00+07:00"
+    },
+    {
+     "name": "Pojok Bogor",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNYWtoN3JnOU1UcmVtNUhoM2tya1E3OGRCUkdOMHRlX0swZE1mc1FqRUdfQXhZMGZTbWgtVHpvOGtKMUhHeS1sTU1YZzd5MEs4V1dTck1sYmUyd002MkdVM2pCcWYyUlVlemJjX25XOUI4ZHVpU1FKZTl3T1VUTV9KT2Z6RmI0U2JnOUNoN0NFNWZWRVBUdWVzWW1nbE5sOXZfNFFRLXBIQ0phejMyYmN4WUxOTXBWOE9IbU5pUVVuVkdLcmtfbHRSd0Q2a0xvTnFvbi1hVkpn?oc=5",
+     "title": "Banjir Parung Panjang Rendam Ratusan Rumah, Rudy Susmanto Perintahkan Bantuan Disalurkan Hari Ini",
+     "published": "2026-12-14T07:02:00+07:00"
+    },
+    {
+     "name": "Mahatva.id",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMnNDSTZsaXpXMUNtU0VORFdLUkVCVWVYYW5SUm9SdXBJc1Jadk44cGR0S2hralVPMm94emhLU1ZUVFgwemtZUlJvVzNaWXc0RU5hYkotZ3FySnA2Q01PMXg1YV9xSFc3TUlvU09TYTBmeG5KSktpWlFpNWxybjNxY0xLcVY?oc=5",
+     "title": "Rudy Susmanto Pastikan Bantuan Korban Banjir Parung Panjang - Mahatva | Kreatif, Aktual dan Terpercaya",
+     "published": "2026-12-14T07:40:00+07:00"
+    },
+    {
+     "name": "iNews.ID",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZHh2UnA1bVpob0xfZ1pZTmZTb190UWVvVGxxWndycjQ1R2tRdm1CeVhlNWx2X2lFZnY1T1BpRUxTT3NxTXVFbElIcmtIczN4UEhFdXVrM2V5ekE1clhHcVBoYmhBWUYwZGo2dHU3Z1R4ajU0d2dBWDdoUlJ6V2d5VGpNaWpHWUVnS242WnFRZFg4S3BJLWJyYU02VzLSAaIBQVVfeXFMTkpybUF4blRqSzJWdW1ncXRpeG1uTFNZanVyR2owbERnaXJhbnQ0MG1HWDNzM0M4a0Y2bVZ2bDFWeXg5eWtvWGtYUjN0WkxCTlRDT0swbFpqcmx4Q09mLU1ucHcwOUZibXV5WUZMMU9DMk9JckJmRnVLeU1hdnlRTVdQejAwX3FUUi1xemF1Smp6S2ZLQzM5dXJXRXpOeHc5R2pR?oc=5",
+     "title": "Banjir 1,5 Meter Rendam Parung Panjang Bogor, Warga Dievakuasi",
+     "published": "2026-12-14T08:15:00+07:00"
+    },
+    {
+     "name": "iNews.ID",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOWFRERnk0WGc3Q2xuS2lPVFJBS05aMnlCaDhwU2xUaTVpaTlLb3c1UHFieWJqSUhaMlZiY1hZYTU0YkRTQUtIMHZQWkZxY0VMbTVxV3BXdGxrVFd2ZnZCVWJ4elBPblBDbEE5QmtZWHZCYjlmQndySzBsaklXNjE1cU8xb3cxOUgwNEJ3NWN5SW1WYWtiTUozWWZuam9pQkRlN2Z30gGiAUFVX3lxTE0zamNtSlF5UFNqLW5VdWZVZnhLODVrbzh1b09PSnRSMWR6UGl4Q2hLaG5rSkI3R3FCRHQxQ2RiWmFTbzJ6TGhuMk42NnpPUzEzbDdnZ2ctdnhtcVhSTUIzeERGczVyRDhvOEhHWmZRWlRCbmYwdlNoMDRRVU9lNmx1V0FoQklTNXhBT2VwQ3JoQk04VXFlRXZYSmJCMFp2M2Radw?oc=5",
+     "title": "Kali Cimanceuri Meluap, Lima Desa di Parung Panjang Terendam Banjir",
+     "published": "2026-12-14T08:29:29+07:00"
     }
    ],
-   "report_count": 2,
+   "report_count": 35,
    "extraction": "llm",
-   "confidence": 0.9
+   "confidence": 1.0
   },
   {
    "id": "a0027a4925",
@@ -674,9 +767,9 @@
    "past": false,
    "event_age_days": 0,
    "first_reported": "2026-12-13T09:39:29+07:00",
-   "last_reported": "2026-12-13T16:08:02+07:00",
+   "last_reported": "2026-12-14T08:24:38+07:00",
    "victims": {
-    "dead": 2,
+    "dead": 6,
     "injured": 1,
     "affected": 3
    },
@@ -684,6 +777,34 @@
     {
      "type": "lainnya",
      "name": "Helikopter TNI AD Bell-412EP"
+    },
+    {
+     "type": "lainnya",
+     "name": "helikopter"
+    },
+    {
+     "type": "lainnya",
+     "name": "Helikopter TNI AD"
+    },
+    {
+     "type": "lainnya",
+     "name": "Helikopter Bell 412EP"
+    },
+    {
+     "type": "lainnya",
+     "name": "TNI AD"
+    },
+    {
+     "type": "fasilitas_kesehatan",
+     "name": "RS Dustira"
+    },
+    {
+     "type": "lahan",
+     "name": "perkebunan teh"
+    },
+    {
+     "type": "lainnya",
+     "name": "TNI Angkatan Darat"
     }
    ],
    "sources": [
@@ -703,42 +824,268 @@
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMXE2d0Q0UC1yXzNvbVI5ajl1V1pJbERXd2hoaW0zNjc2VFVmYnllOTJYTGpURl9tT1kzVzNaNWxndnh2MW5RVVlUbk5saUZVOHRud05Jb2V4NmtpS1U3elRkaTVtYk1sWTZuaXJkajJSYVVSWGVvRVRzZnU4SHVHVUF3VGE1LTY2UVBoSUlSQ0dFeFlZ?oc=5",
      "title": "Helikopter Jatuh dan Terbakar di Ciwidey Bandung",
      "published": "2026-12-13T16:08:02+07:00"
+    },
+    {
+     "name": "Satumedia.id",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTlhaX0lLTzhURGRPMERlRERmcUc5d29WOEdBbG1HTG9LdWNrZGNndF9jdU91NmlfYXZRTS0yeW4zTFl1X1l6QWw0X3ZhcmtnZUFqTkFoS21UNThwSmt5S2JmelktSWN5dl96UEVfcnRhY2ItWEtXTFFDOGUyM1NmQjM2MFNwX2FLekN6QXp6aDVQdzl5RHNPOFg1eFR0dk5sNE1j?oc=5",
+     "title": "Helikopter Jatuh dan Terbakar di Ciwidey Bandung, Dua Orang Tewas",
+     "published": "2026-12-13T17:44:46+07:00",
+     "victims": {
+      "dead": 2
+     }
+    },
+    {
+     "name": "Media Alkhairaat",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPR2w1ejRrcC1BUTRVN0I5OXZLMnNPVmtIOUxISGJ0OE5wU2pUMTJ4RVVKUFJhTGNReXFQeFJjMW1IVXh6djhyZkZBZGZ1b2hWT2dOX2VGd2RCTm5tMGxYV0Qtb3h2ZTdWQXk0MmVubmxaVGkyVkVLcGU5dTlESUZkWnpoSW8zNjhuVEw4dGF6ZnJqYTMxS0hxdGpYRmhpLXA4TVoya290M2YzQncy?oc=5",
+     "title": "Mengerikan! Heli TNI Jatuh dan Terbakar di Ciwidey Saat Latihan, 2 Prajurit Gugur",
+     "published": "2026-12-13T17:49:00+07:00",
+     "victims": {
+      "dead": 2
+     }
+    },
+    {
+     "name": "Kompas.id",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNW0zUlB1V05UM2FUNjdCRG1XQm1YYlNlRm5tVnNkeGRHYzJiMHE3U0I5elBZMllzS1p5SGNkaHVQZVlUTEZyN25mb0tNMnk2anktQUtUay1DUVNBVjBNb3g2UTN1Nm9iRnR5UEFvVVVJNVpobkU1cjB4cWh6Q0g2SjdtUjI4U3FuVkIxdHItYU9jQ29yMllfbWFVVk83a3RMZVoxQzFGZlcyTlRteW03RWVPYjh0X1p1RjB2TkpaUElTdw?oc=5",
+     "title": "Helikopter TNI AD Jatuh hingga Terbakar di Bandung, Dua Prajurit Gugur",
+     "published": "2026-12-13T18:11:49+07:00",
+     "victims": {
+      "dead": 2
+     }
+    },
+    {
+     "name": "Bukamatanews.id",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcTFWMHpkc2oxQ3lzVTZHWUxqMmo3QTNhTFducXRnVnR2U0tsNF83V1VhQW0yNnN1bTRGT3IxbnM2RTRvOGF1WHB2THBsVjdKZ1R3N01EMVg2T2hldk45ZC01R2FQZ1ozZlNHb2lQazBtN200akFUQ2gtTDhRWklKQUZhRUdVVXZ1XzF5YnhqWUppZVJkd216UjNqOHJIMDN2SjExNVVoZGF2NTE4U3l4anZ1eTE?oc=5",
+     "title": "Helikopter TNI AD Jatuh dan Terbakar di Ciwidey, Enam Orang Meninggal Dunia",
+     "published": "2026-12-13T19:11:43+07:00",
+     "victims": {
+      "dead": 6
+     }
+    },
+    {
+     "name": "ANTARA News Bali",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWWFidTI1VzBVelZSRERfTmVqS0l4OW94a0wzSTlkNUxsR3piamVYamRvcXFjXzN6MlhrYmp6V3RYbnlvbmhsdFZPbzZmcjlKRllFM21zYXdFcWdjRTJUNm0xM0ZVQ052bnpGSmtSQm01czBUQ2FoZDlSWm1JT2FMRjJGcDRmMTFDMkt2eENvRWVwVkFPYW8zMHhNQ3VtTXRaYVAtT2RiQlPSAa4BQVVfeXFMTnBSN2trcGZ0T0I2aGlYVTRYVlRnOTJWSFc0YlhVbHhhT3VNRDVxNi1nUF82SkViY0JEb2l0MnBrMHlCTTZYa1JlZFFlb3FlRFN2YWk0Y1N6TkN4dVcyS2wzWndXT2dSOUI1Z0tKY0hlT1UtQVQ5NE1KMWhPWWpvYUpZTmx3WHpHTVpocG1YVms0amtNbHZIclJpSF9qMGNxTlJYT2lmX2g1eXJLWWVn?oc=5",
+     "title": "Enam tentara tewas dalam kecelakaan helikopter di Ciwidey Jabar",
+     "published": "2026-12-13T19:16:12+07:00",
+     "victims": {
+      "dead": 6
+     }
+    },
+    {
+     "name": "Head Topics",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNUWgzeVc4QXNQek1FN0g3bWEzYnVxV3hDd2dmRGZGVTAwN2Y3NTEzdUMzS1c1QU9QWUQtekNoZmZxX244ZzY3SWt6QTFZN0ZZUDhGVmdUSktrTmxPQVVqSU9UejctZVc2QWtsOEQzNmJJUUlxRGZwVDVqdDRMS3RURXRhT3l5UGFGWm51NnhCckl4b0xKbmtYMg?oc=5",
+     "title": "BREAKING NEWS! Helikopter TNI AD Jatuh dan Terbakar di Bandung, 2 Tewas dan 1 Luka-Luka",
+     "published": "2026-12-13T19:28:00+07:00",
+     "victims": {
+      "dead": 2,
+      "injured": 1
+     }
+    },
+    {
+     "name": "Ketik",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQb2Fnd0R5OTJDdHUxcnhOTzF5dFpDcjVMb01rNHpxYmxGNTk4OEFhNkNHdndVRF9WWEl5c2FHR1dhRzhDbi0ycHNlUjBsQXBBZ2cwV2NxZWdZM0VTQUg5QlAzdVJwc204T1U0djdmdU93eENPazdUTHhiZDZzOFBkdzVxUEZQXzRLQ1hrV1NRZWNoSmJEejlhZ0RMcWtJdm5hR2t1aTI5WmpEOUnSAasBQVVfeXFMUG9hZ3dEeTkyQ3R1MXJ4Tk8xeXRaQ3I1TG9NazR6cWJsRjU5ODhBYTZDR3Z3VURfVlhJeXNhR0dXYUc4Q24tMnBzZVIwbEFwQWdnMFdjcWVnWTNFU0FIOUJQM3VScHNtOE9VNHY3ZnVPd3hDT2s3VEx4YmQ2czhQZHc1cVBGUF80S0NYa1dTUWVjaEpiRHo5YWdETHFrSXZuYUdrdWkyOVpqRDlJ?oc=5",
+     "title": "Enam Prajurit TNI Gugur dalam Kecelakaan Helikopter Bell 412EP di Bandung, Satu Kritis",
+     "published": "2026-12-13T19:44:00+07:00",
+     "victims": {
+      "dead": 6,
+      "injured": 1
+     }
+    },
+    {
+     "name": "Jabar Ekspres",
+     "url": "https://jabarekspres.com/berita/2026/12/13/6-personel-tni-ad-tewas-dalam-kecelakaan-helikopter-di-rancabali/",
+     "title": "6 Personel TNI AD Tewas dalam Kecelakaan Helikopter di Rancabali",
+     "published": "2026-12-13T19:48:54+07:00",
+     "victims": {
+      "dead": 6,
+      "injured": 1
+     }
+    },
+    {
+     "name": "dara.co.id",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOclU3MlVnb2JZMjkxT3p3QW5pa2t2c1JTbmpvS29YREpCZE5qaW5mUlFCRWRsUzQ4d0ppSWxQR3Rma2xuTVZ1VC1Td3lRT3hCYVhoZGVyT3NFVVRLTWJ5Wm53YUNpakxCSzIzOGcwb0k5UC1lMGt3dEozWXNlQmlUSzBEWXRaTE1nU2Q5ZWJtWDlYSW10ZXVsM0FucTZmbTJTSjktanZZUXdRaUVXQzY4S1RNNEdsY0dzRnc?oc=5",
+     "title": "Helikopter TNI AD Jatuh dan Terbakar di Rancabali Kabupaten Bandung, Enam Tewas",
+     "published": "2026-12-13T19:52:57+07:00",
+     "victims": {
+      "dead": 6
+     }
+    },
+    {
+     "name": "Katasulsel.com",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUmVkVF9qeTNpcHVxUkVreGFUYU51YWJUQ2E1REh1Q2lvNlhsdVJYV1V3Wm5nYkhNRll6Z0NhQzBUUGt5WTU4c2JaM2Utd01aa09hbUVFV3daX3JVQUtyM1U2TjRrQklTandraTZuNlR0Sk5tN0lwSFNhVUhWNXl3Mms5S3FWWWdWODF6V09MUEpIWHlaTDBwWTBQVHZvMV9fLUE?oc=5",
+     "title": "Helikopter Bell-412 TNI AD Jatuh dan Terbakar di Bandung, Enam Prajurit Gugur",
+     "published": "2026-12-13T20:07:56+07:00",
+     "victims": {
+      "dead": 6
+     }
+    },
+    {
+     "name": "ANTARA News",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWDBMRHQ5WTB6dWhWYTNKaXU2emNSbmNjX3JuU0R5Y0Y2Si1GWk4wdXc0U09EeUZ2S0VoYTBrTWd1c2hNZkFJRTBGcTQ2WDJERTd2dVF6SEs1TUJ6OTEzaEhTRmMwM2FKb1RpZDhDS0ltay1oWUd3S2pMTVB2X3VrUkdqSXFDR3EtczJSd2dzZlNodTFReFg4RlFneTgxbXVpTlZhZXI2LWdOUE1V0gGyAUFVX3lxTE1ZeUxVbFZFeDdzTERtZXBWTG13Tm9fM194YjYwempMMXplMFpOcmJ1VE9faWQyWTRsLV9ueUJtVU5sMXVseEZQUlRqMm9XaUgzY18yREZHQWRmOWppd0ZIR2NQZVgtNmhhTmphYjFrNUNiODFXZXRRLWRnenVIdGV1cVpYeHh0dEg5NzR2dENBcnloTTZUT0xIN3NORmlTNE41NHlsdHRqTEl5N2tYRTJwWHc?oc=5",
+     "title": "Polresta Bandung: Korban kecelakaan heli dievakuasi ke RS Dustira",
+     "published": "2026-12-13T20:12:30+07:00"
+    },
+    {
+     "name": "ANTARA Megapolitan",
+     "url": "https://megapolitan.antaranews.com/berita/569443/para-korban-kecelakaan-helikopter-di-bandung-dibawa-ke-rs-dustira-enam-meninggal-satu-selamat",
+     "title": "Para korban kecelakaan helikopter di Bandung dibawa ke RS Dustira, enam meninggal satu selamat",
+     "published": "2026-12-13T20:17:25+07:00",
+     "victims": {
+      "dead": 6,
+      "injured": 1
+     }
+    },
+    {
+     "name": "Kompas.com Jawa Barat",
+     "url": "https://bandung.kompas.com/read/2026/12/13/205639678/enam-prajurit-tni-gugur-dalam-kecelakaan-helikopter-identifikasi-berlangsung",
+     "title": "Enam Prajurit TNI Gugur dalam Kecelakaan Helikopter, Identifikasi Berlangsung di RS Dustira",
+     "published": "2026-12-13T20:56:39+07:00",
+     "victims": {
+      "dead": 6,
+      "injured": 1
+     }
+    },
+    {
+     "name": "ANTARA Jawa Barat",
+     "url": "https://jabar.antaranews.com/berita/724947/panglima-tni-meninjau-jenazah-korban-kecelakaan-helikopter-di-cimahi",
+     "title": "Panglima TNI meninjau jenazah korban kecelakaan helikopter di Cimahi",
+     "published": "2026-12-13T22:40:30+07:00",
+     "victims": {
+      "dead": 6,
+      "injured": 1
+     }
+    },
+    {
+     "name": "Kompas TV Jawa Barat",
+     "url": "https://www.kompas.tv/regional/707615/kecelakaan-helikopter-di-ciwidey-panglima-tni-tinjau-identifikasi-korban-di-rs-dustira-cimahi",
+     "title": "Kecelakaan Helikopter di Ciwidey: Panglima TNI Tinjau Identifikasi Korban di RS Dustira Cimahi",
+     "published": "2026-12-14T01:15:29+07:00",
+     "victims": {
+      "dead": 6,
+      "injured": 1
+     }
+    },
+    {
+     "name": "Lintas Priangan",
+     "url": "https://lintaspriangan.com/berita-jabar/berita-bandung/kecelakaan-helikopter-di-ciwidey-berita-bandung-141226/",
+     "title": "12 Fakta di Balik Kecelakaan Helikopter di Ciwidey",
+     "published": "2026-12-13T21:07:40+00:00",
+     "victims": {
+      "dead": 6,
+      "injured": 1
+     }
+    },
+    {
+     "name": "Bangkapos.com",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOdzBBcE5ZLU5jNzBMbkQ4Q1FWTTUxWG5ob3hKb3lIY1ZTS2dyU3dBeFlmUkZfMW5CWTExak1GdDR0djc4RzlDdFk1TFQ0dmJmN0pSX1JJSEtxc3JwUXBxTE1sTURkcEduMlI5bmstU3BKYlJyaGVjZkJFSGMyRUZfN1VjT3UwNmNQSF94aVhPLUE0NkFMZ1ppZjI1djBJbEZHV2NTenNGdlF3YVNfV24tMDExX1RETFBvMU0xSkQ2Zml0ZGNpQmVyQURRRDBRTXZKRXE4cw?oc=5",
+     "title": "Nama 6 Prajurit TNI AD yang Gugur Kecelakaan Helikopter di Bandung, 1 Luka-luka dan Kronologinya",
+     "published": "2026-12-14T08:24:38+07:00",
+     "victims": {
+      "dead": 6,
+      "injured": 1
+     }
     }
    ],
-   "report_count": 2,
+   "report_count": 19,
    "extraction": "llm",
    "confidence": 1.0
   },
   {
-   "id": "ce8654b12c",
-   "category": "longsor",
+   "id": "c14db4da8c",
+   "category": "perundungan",
    "subcategory": null,
-   "title": "​Gerak Cepat Pemkab Bogor Respons Longsor di Kiarapandak Sukajaya, Ekskavator Siaga di UPT Cigudeg Diturunkan",
-   "summary": "Pemkab Bogor melakukan penanganan longsor di Kiarapandak, Sukajaya dengan menurunkan ekskavator ke UPT Cigudeg.",
-   "kab_kota": "Kabupaten Bogor",
-   "kecamatan": "Sukajaya",
+   "title": "POLIDIK di SMPN 1 Pagaden Barat, AKP Ikin Sodikin Ajak Pelajar Hindari Perundungan",
+   "summary": "POLIDIK di SMPN 1 Pagaden Barat, Kabupaten Subang, untuk mengajak pelajar hindari perundungan.",
+   "kab_kota": "Kabupaten Subang",
+   "kecamatan": "Pagaden Barat",
    "desa": null,
-   "lat": -6.63132,
-   "lon": 106.47046,
+   "lat": -6.48362,
+   "lon": 107.76497,
    "location_precision": "kecamatan",
    "event_time": null,
    "past": false,
    "event_age_days": null,
-   "first_reported": "2026-12-13T16:03:10+07:00",
-   "last_reported": "2026-12-13T16:03:10+07:00",
+   "first_reported": "2026-12-14T07:59:00+07:00",
+   "last_reported": "2026-12-14T07:59:00+07:00",
    "victims": {},
    "affected_entities": [
     {
-     "type": "lainnya",
+     "type": "sekolah",
+     "name": "SMPN 1 Pagaden Barat"
+    }
+   ],
+   "sources": [
+    {
+     "name": "lampuhijau.co.id",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWkJpb0FxY0lSb1FGX2hCMXl0bVVWS1ExMnJwX0Rnb1lUd0NXNUNNVFU3UDVfNHZTN1p6VmREam1VNGtjNzh0Wi1zLXlPOGM1akJlWG12QlN5YnBSb3A4aVpFaGNLQnZNRGh3MFBpaGktTDE0ZERmVV8wTGpDbHZpUWlqb1RhMC1Rc3dBaGdFYWlpSWQ5MDlST1Y1Nzc0b2ZIUHJhOW9nSkE4ZVMyU0FIUzNkdUFVTV9SMmhHN0ZHSTNlY1B5YVZBZFVtVzU3X0FZUmc?oc=5",
+     "title": "POLIDIK di SMPN 1 Pagaden Barat, AKP Ikin Sodikin Ajak Pelajar Hindari Perundungan",
+     "published": "2026-12-14T07:59:00+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.8
+  },
+  {
+   "id": "1963da18a4",
+   "category": "longsor",
+   "subcategory": null,
+   "title": "Longsor Tebing 50 Meter Hancurkan Rumah Warga Pangandaran, Tak Ada Korban Jiwa",
+   "summary": "Longsor tebing setinggi 50 meter menghancurkan rumah warga di Kabupaten Pangandaran tanpa menimbulkan korban jiwa.",
+   "kab_kota": "Kabupaten Pangandaran",
+   "kecamatan": null,
+   "desa": null,
+   "lat": -7.63564,
+   "lon": 108.51859,
+   "location_precision": "kab_kota",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-14T07:03:56+07:00",
+   "last_reported": "2026-12-14T07:03:56+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "permukiman",
      "name": null
     }
    ],
    "sources": [
     {
-     "name": "Jabaronline",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQM2FNRk1ZOHNMeVBDSmh1YS14NlpJLWJjbzJlei1aR0xwRHg4TjM1MGJvMXg0bFgzX1h4a2tsUnZWd19fMWdDMGZSSW92bEVlWmtiZGRUQVZuZm1WeW03dGNoNloxQkV0N0VzTkxFajVNTDJ5ZmhxVWVaVWpkSjZLVEFqUzJXTF9PZ3dSZ3YtNXZEV1RJWUstbWxVc210NU9f?oc=5",
-     "title": "​Gerak Cepat Pemkab Bogor Respons Longsor di Kiarapandak Sukajaya, Ekskavator Siaga di UPT Cigudeg Diturunkan",
-     "published": "2026-12-13T16:03:10+07:00"
+     "name": "Tribunnews.com",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQc3Q0V2ZPMGlqWXBtNzhJa2Rzai1JSE9Md1R5Zm50anNFTnlYUFdqT2RjSXdnNG12cHhucXExZ1BEcHpOZzBpaXZENVladjdOZUNKY2hOYU5qQUh4MXVHOWxYbXFmM2NmLWNBRkZFM0lRZDJlS0NzZlppcXNGWHNaZEo5cWEzVHZuSDJvQ1Z2dUl4dzJLbW5IX29FT2VmaG1UZ2F4T1p2XzFqS090UzlZM09pWVVBVmZLblJ0MFVGQnBkblBMeHc?oc=5",
+     "title": "Longsor Tebing 50 Meter Hancurkan Rumah Warga Pangandaran, Tak Ada Korban Jiwa",
+     "published": "2026-12-14T07:03:56+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.95
+  },
+  {
+   "id": "f6e20b7fd3",
+   "category": "gempa",
+   "subcategory": null,
+   "title": "Brimob Siagakan Food Truck Bagi Korban Gempa Cianjur",
+   "summary": "Brimob menyiapkan food truck untuk membantu korban gempa di Kabupaten Cianjur.",
+   "kab_kota": "Kabupaten Cianjur",
+   "kecamatan": null,
+   "desa": null,
+   "lat": -7.13089,
+   "lon": 107.1592,
+   "location_precision": "kab_kota",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-14T05:23:15+07:00",
+   "last_reported": "2026-12-14T05:23:15+07:00",
+   "victims": {},
+   "affected_entities": [],
+   "sources": [
+    {
+     "name": "Tribratanews",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVTlqWXZiX0RFa0VOTXZoUy1oSzh6MEM2eWRvM3FiNXhialhKS2k4WkJnSjRjSjBzR3NVcWRfdGZCdzBON05EcS1TZmFsNlBXbDRaUTlheV96dk85ejFEZ09zS1pXYTB1QjB4a3g5V2NaTWtDc2RZU0x1cndOai1jRDRrbVQxLTZfbk5hV2szRGVmQnRMYlFRRg?oc=5",
+     "title": "Brimob Siagakan Food Truck Bagi Korban Gempa Cianjur",
+     "published": "2026-12-14T05:23:15+07:00"
     }
    ],
    "report_count": 1,
@@ -746,40 +1093,131 @@
    "confidence": 0.9
   },
   {
-   "id": "c94f9eeea9",
-   "category": "lainnya",
-   "subcategory": "pohon tumbang",
-   "title": "Pohon dan Tiang Listrik di Jalan RE Martadinata Bogor Roboh, Mobil hingga Motor Tertimpa",
-   "summary": "Pohon dan tiang listrik di Jalan RE Martadinata, Kota Bogor roboh dan menimpa mobil serta motor.",
-   "kab_kota": "Kota Bogor",
-   "kecamatan": "Bogor Tengah",
-   "desa": null,
-   "lat": -6.59323,
-   "lon": 106.79856,
-   "location_precision": "kecamatan",
+   "id": "d867208e65",
+   "category": "longsor",
+   "subcategory": null,
+   "title": "Hujan Deras Picu Longsor di Ciamis, Dapur Rumah Warga Rusak Tertimbun",
+   "summary": "Longsor terjadi di Kabupaten Ciamis setelah hujan deras, merusak dapur rumah warga yang tertimbun tanah.",
+   "kab_kota": "Kabupaten Ciamis",
+   "kecamatan": null,
+   "desa": "Mekarsari",
+   "lat": -7.29025,
+   "lon": 108.42865,
+   "location_precision": "kab_kota",
    "event_time": null,
    "past": false,
    "event_age_days": null,
-   "first_reported": "2026-12-13T15:14:31+07:00",
-   "last_reported": "2026-12-13T15:14:31+07:00",
+   "first_reported": "2026-12-13T20:11:25+07:00",
+   "last_reported": "2026-12-14T05:00:00+07:00",
    "victims": {},
    "affected_entities": [
     {
-     "type": "jalan_jembatan",
-     "name": "Jalan RE Martadinata"
+     "type": "rumah",
+     "name": null
+    },
+    {
+     "type": "permukiman",
+     "name": null
     }
    ],
    "sources": [
     {
-     "name": "Radar Bogor",
-     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPeGhMTUdtUk1JTG1TRF9Ia2piT0E3VEZDMjBPd3oxXzlibHRIWllaOVVKQ1VrbU95UUFHOF9Kd05kdE1tMjNmbjJHRG50UGk2aTd3ME1PQmU3Y3hQaEtkQWVMQ21NWTNzaVNudTFWUXpMb0JLZ3N4S0Z4NU1JMm1HLWFGOW5MOHJRNDhqdmJNd1gwMVlja1RncnNKS08zSmctdnhuc1VJU3ZKR2ZFR0xIY0NFYWxwUzROZEtWTFJwdnp6eFpacGFObkdRT2pwSXZXd0FjalRuemF1Nlp50gHcAUFVX3lxTE94aExNR21STUlMbVNEX0hramJPQTdURkMyME93ejFfOWJsdEhaWVo5VUpDVWttT3lRQUc4X0p3TmR0TW0yM2ZuMkdEbnRQaTZpN3cwTU9CZTdjeFBoS2RBZUxDbU1ZM3NpU251MVZRekxvQktnc3hLRng1TUkybUctYUY5bkw4clE0OGp2Yk13WDAxWWNrVGdyc0pLTzNKZy12eG5zVUlTdkpHZkVHTEhjQ0VhbHBTNE5kS1ZMUnB2enp4WlpwYU5uR1FPanBJdld3QWNqVG56YXU2Wnk?oc=5",
-     "title": "Pohon dan Tiang Listrik di Jalan RE Martadinata Bogor Roboh, Mobil hingga Motor Tertimpa",
-     "published": "2026-12-13T15:14:31+07:00"
+     "name": "Fokus Jabar",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSGN6YTZIbU5kUUJJX3RWSktKR2sxTGk3YzJ4RlVnNV9Idk5Tci02cE11b2pIMjhlaGZRaDk1a0pVTHpIcG5GNTVheF9WQVpDR2Jjd3B6V290Zy1GVERWVmRyYmppdTNNVzBXaWJ1OGQxa19qZmhMOEpyNU54eHNqZEk1Y3BiLVVvRUJ0X0ZXYmVibENXeko1ZUxBU05aUC12LW42MnVCRmI?oc=5",
+     "title": "Tebing Longsor Terjang Rumah Warga Mekarsari Ciamis, Dinding Dapur Jebol",
+     "published": "2026-12-13T20:11:25+07:00"
+    },
+    {
+     "name": "Suarajabar.id",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZ3NnWmlwMGkwX2FET0hORjJ2UWVGV1BLQmlvdml2UE83SVRtZHNQNDlTaHNxSjl4WldSNUx3WW1SbXpncXNPQXRGakwzZmFIMFJiX2NpOWpQTnlwY0c2REFQLTdtTm92VzZ0ZmxxT2syNnQwbEhqU0pEUlB3U2FXbnZ6aVR2TURqVDNxc0c2bFlrTkxDaTZnRW5qZDF5Z080Y1RXM1c5SU1HOUw0VFBXanpEbHRTd9IBuwFBVV95cUxOdFRwX0w4VzlaYXZOWmFINVk5T1dXTjY2RWV1bXpiY1JrcWNUdUF1S1B2TTZqUllaNWNnMl82WU1rdDVWVzh1THFUTmUtVEExOEtyUU9hSE5xSnpJTVhSYkxKaDY3by1WVy1nWkpUZjRIRWFHeEFSWjUtRkJobFdWd0JoZjBOR3RmLWpBNkYxWDQxOW9COEd5cEhNTThEaWl4OTRiWnhNZXF5N2YtUnNfdV9LT0Vnc2VlUDdF?oc=5",
+     "title": "Hujan Deras Picu Longsor di Ciamis, Dapur Rumah Warga Rusak Tertimbun",
+     "published": "2026-12-14T05:00:00+07:00"
+    }
+   ],
+   "report_count": 2,
+   "extraction": "llm",
+   "confidence": 0.95
+  },
+  {
+   "id": "ca5c39dbf0",
+   "category": "angin",
+   "subcategory": "angin kencang",
+   "title": "Cuaca Ekstrem Sukabumi Rusak 38 Rumah, Atap SDN Palasari Ambruk",
+   "summary": "Cuaca ekstrem di Kabupaten Sukabumi menyebabkan 38 rumah rusak dan atap SDN Palasari ambruk.",
+   "kab_kota": "Kabupaten Sukabumi",
+   "kecamatan": null,
+   "desa": null,
+   "lat": -7.07632,
+   "lon": 106.70757,
+   "location_precision": "kab_kota",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-14T05:00:00+07:00",
+   "last_reported": "2026-12-14T05:00:00+07:00",
+   "victims": {
+    "houses": 38
+   },
+   "affected_entities": [
+    {
+     "type": "sekolah",
+     "name": "SDN Palasari"
+    },
+    {
+     "type": "permukiman",
+     "name": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "Pikiran Rakyat Koran",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQlZNZEd4S25jLV9CVTMwSFljeHFrVkdGWkk0XzBFeDZVMGpWOUx1eUlyNXc0LXBsVWVmQ05pcEwzbWhSdzFjc2Jyb1NzRHBsRG5nM3RlUmFtak9qQmRmbG43MkZ5S2FvSXJKcXYwVXBxNWtfY1RjY0RFcU5MLW9mazRHalhXZTZrMV9pOW5Xc3poN1lFbVU2ZE1DUUd3Zk5kVGpSTlo0a1VuZzNlZDFNLVNjQTlPQQ?oc=5",
+     "title": "Cuaca Ekstrem Sukabumi Rusak 38 Rumah, Atap SDN Palasari Ambruk",
+     "published": "2026-12-14T05:00:00+07:00",
+     "victims": {
+      "houses": 38
+     }
     }
    ],
    "report_count": 1,
    "extraction": "llm",
-   "confidence": 0.8
+   "confidence": 0.95
+  },
+  {
+   "id": "3e09405b7b",
+   "category": "banjir",
+   "subcategory": null,
+   "title": "Banjir Pangandaran Rendam Jalan Kawasan Wisata, Drainase Kembali Jadi Sorotan",
+   "summary": "Banjir merendam jalan di kawasan wisata Pangandaran dan kembali menyoroti masalah buruknya sistem drainase di wilayah tersebut.",
+   "kab_kota": "Kabupaten Pangandaran",
+   "kecamatan": null,
+   "desa": null,
+   "lat": -7.63564,
+   "lon": 108.51859,
+   "location_precision": "kab_kota",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-14T05:00:00+07:00",
+   "last_reported": "2026-12-14T05:00:00+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "jalan_jembatan",
+     "name": "jalan kawasan wisata Pangandaran"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Pikiran Rakyat Koran",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOem1hUFNnU04tU25RekhiSUMxUmJtMXZvNVZzSS1NNGEydTdkck95dUhUcS1XRUlSQnNWUGN5QzRPRVZEVDdtSVZ0WnVaV2ZPTDdORVdBamdDWVZHV0FxekhNTlpTUDRUX0hHdVNZaDgtZW1rOHlJNllscUxRbWdETEg1S01xSGN5andKc3IyaU9MdEVDN1FBS2MxVkV1VnUzOVdRcWZlRGlWbFdZMEtSOHB4S3lNQk45SUFraEFnSXpmRFBVaVFBcg?oc=5",
+     "title": "Banjir Pangandaran Rendam Jalan Kawasan Wisata, Drainase Kembali Jadi Sorotan",
+     "published": "2026-12-14T05:00:00+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.95
   },
   {
    "id": "4a25694f6e",
@@ -797,7 +1235,7 @@
    "past": false,
    "event_age_days": 1,
    "first_reported": "2026-12-13T14:46:54+07:00",
-   "last_reported": "2026-12-13T14:46:54+07:00",
+   "last_reported": "2026-12-14T03:19:13+07:00",
    "victims": {
     "houses": 1
    },
@@ -816,11 +1254,172 @@
      "victims": {
       "houses": 1
      }
+    },
+    {
+     "name": "Desk Jabar",
+     "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNUk9aZ3hjMko4Q2lzMjMzekI3NHFndHNrTlNnOUE2MFJVT3dRc3hwbFpXTmg4dUdEbU1QWTF0aDh0bGFuOWVITi1rZmdqWk1rNWZkX1dEY3BuSTNpQW9paWtJbHlCU3NxUzhDWU5pdDFXSVY1eU5NTEJDVTFIS2hDaVlnb0JXY3A2UEJqUk9wWDFZa0xhMGt1NVZPelVkSS1vTGFUTGxGNWZ0MFdOc3REY2NHbGE4enpmWUZ3UnlmUmpxUjhyeVlJTFR2TjZHUG1XVHJsM3daZ19SSG5yMHZLU3lBUkt4aDNGRTRJQ0pZZw?oc=5",
+     "title": "KEBAKARAN: Jadi Abu Sebelum Bantuan Tiba, Warga Tasela Tagih Pos Damkar Permanen ke Pemkab Tasikmalaya",
+     "published": "2026-12-14T03:19:13+07:00"
+    }
+   ],
+   "report_count": 2,
+   "extraction": "llm",
+   "confidence": 0.98
+  },
+  {
+   "id": "2e7216227d",
+   "category": "kecelakaan",
+   "subcategory": null,
+   "title": "Kecelakaan Elf di Ciater: Pemeriksaan Sistem Pengereman Jadi Kunci Mengungkap Penyebab",
+   "summary": "Kecelakaan Elf di Blok Gracia, Kecamatan Ciater, Kabupaten Subang pada 13 Desember 2026 menewaskan tiga orang dan melukai empat orang lainnya.",
+   "kab_kota": "Kabupaten Subang",
+   "kecamatan": "Ciater",
+   "desa": null,
+   "lat": -6.73821,
+   "lon": 107.66953,
+   "location_precision": "kecamatan",
+   "event_time": "2026-12-13T00:00:00+07:00",
+   "past": false,
+   "event_age_days": 1,
+   "first_reported": "2026-12-13T22:57:12+00:00",
+   "last_reported": "2026-12-13T22:57:12+00:00",
+   "victims": {
+    "dead": 3,
+    "injured": 4
+   },
+   "affected_entities": [
+    {
+     "type": "jalan_jembatan",
+     "name": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "Lintas Priangan",
+     "url": "https://lintaspriangan.com/berita-jabar/berita-subang/kecelakaan-elf-di-ciater-berita-subang-141226/",
+     "title": "Kecelakaan Elf di Ciater: Pemeriksaan Sistem Pengereman Jadi Kunci Mengungkap Penyebab",
+     "published": "2026-12-13T22:57:12+00:00",
+     "victims": {
+      "dead": 3,
+      "injured": 4
+     }
     }
    ],
    "report_count": 1,
    "extraction": "llm",
    "confidence": 0.98
+  },
+  {
+   "id": "d4be7d6cbc",
+   "category": "longsor",
+   "subcategory": null,
+   "title": "Longsor Bongkahan Batu di Garut Jadi Peringatan, 241 Ribu Hektare Wilayah Masuk Kategori Bahaya Tinggi",
+   "summary": "Bongkahan batu berdiameter sekitar dua meter jatuh dari tebing dan menutup jalan penghubung Kecamatan Cisewu-Caringin di Kabupaten Garut pada 25 November 2026.",
+   "kab_kota": "Kabupaten Garut",
+   "kecamatan": "Cisewu",
+   "desa": "Pamalayan",
+   "lat": -7.37758,
+   "lon": 107.5232,
+   "location_precision": "kecamatan",
+   "event_time": "2026-11-25T00:00:00+07:00",
+   "past": true,
+   "event_age_days": 19,
+   "first_reported": "2026-12-13T21:17:52+00:00",
+   "last_reported": "2026-12-13T21:17:52+00:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "jalan_jembatan",
+     "name": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "Lintas Priangan",
+     "url": "https://lintaspriangan.com/priangan-timur/berita-garut/longsor-bongkahan-batu-di-garut-berita-garut-141226/",
+     "title": "Longsor Bongkahan Batu di Garut Jadi Peringatan, 241 Ribu Hektare Wilayah Masuk Kategori Bahaya Tinggi",
+     "published": "2026-12-13T21:17:52+00:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.9
+  },
+  {
+   "id": "f7ae86defa",
+   "category": "banjir",
+   "subcategory": "banjir sungai",
+   "title": "Sungai Cioray Meluap, Area Sawah Tiga Kampung di Cibadak Terendam Banjir",
+   "summary": "Sungai Cioray meluap di Cibadak, Kabupaten Sukabumi, menenggelamkan area sawah tiga kampung. Dampaknya belum ada laporan korban, namun wilayah terdampak terendam air.",
+   "kab_kota": "Kabupaten Sukabumi",
+   "kecamatan": "Cibadak",
+   "desa": null,
+   "lat": -6.8955,
+   "lon": 106.76299,
+   "location_precision": "kecamatan",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T19:17:00+07:00",
+   "last_reported": "2026-12-13T19:17:00+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "permukiman",
+     "name": null
+    },
+    {
+     "type": "lahan",
+     "name": "sawah"
+    }
+   ],
+   "sources": [
+    {
+     "name": "MediaAksara.id",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMmlIaW00bmVYcmNSYm1teFFURnBpT1M0UlNmRUJvdXVFdGVmU2swSGI5dUE3R3l3WUVCbUM4MEZHajBSd1FlQWl5NHZsMzZBNG43MVZJN3cza0NHMUR2NHJDX3hRYXE3OUltb2tpRkFyeS1WN1pwOEJJNWo0NnlnQW1pOWJGOVozdXQzdGVjXzFVM05BOFJ2emdaYw?oc=5",
+     "title": "Sungai Cioray Meluap, Area Sawah Tiga Kampung di Cibadak Terendam Banjir",
+     "published": "2026-12-13T19:17:00+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.8
+  },
+  {
+   "id": "551ad41b88",
+   "category": "kebakaran",
+   "subcategory": "gudang",
+   "title": "Kebakaran Gudang Galeri Batu di Ciawi Bogor, Api Sempat Merambat ke Bangunan Sekitar",
+   "summary": "Sebuah gudang galeri batu di Ciawi, Kabupaten Bogor, mengalami kebakaran dan api sempat merambat ke bangunan di sekitarnya.",
+   "kab_kota": "Kabupaten Bogor",
+   "kecamatan": "Ciawi",
+   "desa": null,
+   "lat": -6.70909,
+   "lon": 106.89365,
+   "location_precision": "kecamatan",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T19:10:12+07:00",
+   "last_reported": "2026-12-13T19:10:12+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "lainnya",
+     "name": "Gudang Galeri Batu"
+    }
+   ],
+   "sources": [
+    {
+     "name": "juru ketik",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUGhURHhScUdjdklHSmI0RG1VR29JQTVIOXNTR2lfSjVRaS0xeDkxdGNab3dvbE5fZlZjc3JQcnB5ODRob2FZVy01WXlsR0JleFJDdmQ0NXJ5RkNmSFpTczhxWC1ZaDlFdENuZXVJTFRHdDhCU0xhNlpxTlJRVkM2bEVuLTBkX2ZFbGoxeUl1ZjE5OXFIdmF5M0NWTjNnMWNKa05sa0tXTV9NZw?oc=5",
+     "title": "Kebakaran Gudang Galeri Batu di Ciawi Bogor, Api Sempat Merambat ke Bangunan Sekitar",
+     "published": "2026-12-13T19:10:12+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.95
   },
   {
    "id": "0293d1c115",
@@ -838,7 +1437,7 @@
    "past": false,
    "event_age_days": null,
    "first_reported": "2026-12-13T14:05:00+07:00",
-   "last_reported": "2026-12-13T14:05:00+07:00",
+   "last_reported": "2026-12-13T19:09:00+07:00",
    "victims": {},
    "affected_entities": [
     {
@@ -852,72 +1451,49 @@
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZkw5SDAzWUc2cHRiTTg2enZVV3h5NGRERTJwMDZCTl9aRDRUaVNac0kzSzFya3NWa1lNWElkOUxlcHMtdXMtbFJBcDdvZTNDUlBaZGhlSnJQY2w4ZThZTHJTYk1pVEs0N0xncGlyenBaa1BHOVF5QmpuTlFoQU8xUDBhTFBJQ1g4X1JadEpOV2J1bjF2NnlCUzJCWGVoaFJWc0tCb2ZHelgtVUNneElyMmI2ZkRxTVhKZHpwN3JNRHh6SHU0ZzBQWmZYZFVpd9IB0wFBVV95cUxPMTg3Ujdoek83SlRBb2VHNzNldmF0T0dnX1lES0RGVm11MFg1MzFmbEpOeTJWRUNjanZCN1l5Y2JWOE84Y3ZhOWpvVVBpZW5OVkVieUlDWWprV2tuODVXa0g2Rlh0XzE4VENucHdTSjdZb0Y3SncyUFdlcDdTX2U1MWFMMVoxcFo2bzNEa1NXd0tpZDB1UDlfSFhFajg1TVRnZkk4eTVza2pnVk5MZmlMY082R1FnVWhoQnVmT2F0VlJYcjhrcUtyaDBybnNvcU1aRDM4?oc=5",
      "title": "Siswa SD di Sukabumi Diduga Jadi Korban Bullying hingga Kencing Darah",
      "published": "2026-12-13T14:05:00+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.9
-  },
-  {
-   "id": "38d066f5fa",
-   "category": "longsor",
-   "subcategory": null,
-   "title": "Batu Besar Longsor Saat Hujan Deras, Dapur Rumah Lansia di Kota Tasikmalaya Jebol",
-   "summary": "Batu besar longsor saat hujan deras di Kota Tasikmalaya, menyebabkan dapur rumah seorang lansia jebol.",
-   "kab_kota": "Kota Tasikmalaya",
-   "kecamatan": null,
-   "desa": null,
-   "lat": -7.36053,
-   "lon": 108.21912,
-   "location_precision": "kab_kota",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-13T14:02:04+07:00",
-   "last_reported": "2026-12-13T14:02:04+07:00",
-   "victims": {
-    "houses": 1
-   },
-   "affected_entities": [
+    },
     {
-     "type": "rumah",
-     "name": null
+     "name": "detikcom",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONWdFQkJmTkttblIwVDNtOWczTm1tRnRnWG9NbkllOVpJa0tNd3BjaTNHUVVQY245dkdSbnNxWlhmT2FEZUJQY2pLR013dGJZYVBOTHJqMldjamNkdmpCdFNPSkM4ZmNoSGM2RXpUSVBLd1MzMWlxa1lVcDdsZmwtWk9CRFhPTlg1YWNYem9Nb3Jac1NxVGU3OGcteVQwb1pBVUhfX0JzQ0xldnEw0gGsAUFVX3lxTE41Z0VCQmZOS21uUjBUM205ZzNObW1GdGdYb01uSWU5WklrS013cGNpM0dRVVBjbjl2R1Juc3FaWGZPYURlQlBjaktHTXd0YllhUE5McmoyV2NqY2R2akJ0U09KQzhmY2hIYzZFelRJUEt3UzMxaXFrWVVwN2xmbC1aT0JEWE9OWDVhY1h6b01vclpzU3FUZTc4Zy15VDBvWkFVSF9fQnNDTGV2cTA?oc=5",
+     "title": "Kasus Bullying Siswa SD di Sukabumi, Sekolah Minta Tak Viral",
+     "published": "2026-12-13T19:09:00+07:00"
     }
    ],
-   "sources": [
-    {
-     "name": "Inilahkoran.id",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMWNmczhJZEFKRFBTSVRZN0t5UXNnXzE1SDY2ZlE1b0NUSDRSOFRZbHpEc0dKeHMxelBLbVRVUkRoSUVYU0dkSTIzZVBiWjRjTS1Zb29wOU41NGdzSDZXRDVwc2NxWUpkWjZlZjRjQWFnNmRIRVBXQUhfTjAwU0ZJbzMtZzhlelJkZEFBZVZ4WFoxTlU2ZzA0MGxHU2hJQ2k0a3FjbVlZWHpuS2M?oc=5",
-     "title": "Batu Besar Longsor Saat Hujan Deras, Dapur Rumah Lansia di Kota Tasikmalaya Jebol",
-     "published": "2026-12-13T14:02:04+07:00",
-     "victims": {
-      "houses": 1
-     }
-    }
-   ],
-   "report_count": 1,
+   "report_count": 2,
    "extraction": "llm",
    "confidence": 0.9
   },
   {
    "id": "3fb5f8371e",
    "category": "banjir",
-   "subcategory": null,
-   "title": "Banjir Pasteur Setinggi 60 Sentimeter, Material Hulu dan Hambatan Drainase Jadi Sorotan",
-   "summary": "Banjir setinggi 60 cm menggenangi Jalan Dr. Djunjunan di Kota Bandung pada 11 Desember 2026 akibat hujan deras, menghentikan arus lalu lintas dan menyisakan lumpur serta material terbawa aliran.",
+   "subcategory": "banjir bandang",
+   "title": "Banjir Terjang Pasteur Bandung, Rumpun Bambu dan Batu Besar Terbawa Arus dari Lembang",
+   "summary": "Banjir menerjang kawasan Pasteur, Kota Bandung, yang membawa material berupa rumpun bambu dan batu besar dari arah Lembang.",
    "kab_kota": "Kota Bandung",
-   "kecamatan": "Pasteur",
+   "kecamatan": "Sukajadi",
    "desa": "Pasteur",
-   "lat": -6.91924,
-   "lon": 107.6366,
+   "lat": -6.88833,
+   "lon": 107.59002,
    "location_precision": "kecamatan",
    "event_time": "2026-12-11T00:00:00+07:00",
    "past": false,
-   "event_age_days": 1,
-   "first_reported": "2026-12-12T17:48:04+07:00",
-   "last_reported": "2026-12-13T13:51:21+07:00",
+   "event_age_days": 2,
+   "first_reported": "2026-12-13T09:52:29+07:00",
+   "last_reported": "2026-12-13T18:58:17+07:00",
    "victims": {},
    "affected_entities": [
+    {
+     "type": "sekolah",
+     "name": "SMP Negeri 55 Bandung"
+    },
+    {
+     "type": "desa",
+     "name": null
+    },
+    {
+     "type": "lahan",
+     "name": null
+    },
     {
      "type": "jalan_jembatan",
      "name": "Pasteur"
@@ -933,68 +1509,18 @@
     {
      "type": "jalan_jembatan",
      "name": "Jalan Pasteur"
+    },
+    {
+     "type": "permukiman",
+     "name": "Pasteur"
     }
    ],
    "sources": [
     {
-     "name": "Nuansa Realita News",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNjk3UHVOTkZMNFVaU1pnamNOekcxNVUzY05RQkE0N2RNSWNCNUhNdmZsQXI0QjZuNEt0RDdlM1FZU3EtNEloRGtFZGYwUXpOZVNWWTZObVJkek9xN1cxRGUtQkVHZVhwdmRrMWVrMXlQRDJGMllHelZXTkJwX2NfdnZjRTRFU3Y5b09uWmxBYlBvbkNSRnpzR2x6eGlMTF9GS1ROZlRVNU96TVIySzRGbU9XcGRSNFk3b3l0TldqNWJRQQ?oc=5",
-     "title": "Farhan Ungkap Penyebab Banjir Pasteur, Material dari Lembang Picu Genangan hingga Lumpur Tebal",
-     "published": "2026-12-12T17:48:04+07:00"
-    },
-    {
-     "name": "Koran Mandala",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPY0E2MUFIcHBrMzFjVUI5UU5IMEJaLVVjTzJaRzZnSWhxQ2hZc2tkM3ZaeDUxZlVjNGNoRGxYZHpZdFBKYzY1ZlRYaXZMbVlua29Lb3BReUtWWG10SngxdXRTbXVteTVhYnRlalRrQ3hITmctLXNRWVR1ZmdfTjRXUGJVUnFHcExnQUhuOFUwMlPSAZYBQVVfeXFMTWl4RlFVSmFudE5jU0c3LTB5TWUzWG8xUmJWNjJ1bUF4RHVoX1dFbVNRazBTNkRVOGlwc1RnVjIyNFJhV1dXNDJzRXpqZ2F0UEJya09TSkVndll2WXQ1b2hURl90WjlpZG15WldjeHV5RlRTcUI1MWE4TUF2U2wxdGFzazFiX1hnN0lSdmR6SC1naHJnSGFR?oc=5",
-     "title": "Pasteur Banjir lagi, Farhan Salahkan Lembang",
-     "published": "2026-12-12T18:26:57+07:00"
-    },
-    {
-     "name": "Tribunjabar.id",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNYUdTTm5oaE5VRzY0cFVENFN5cmM1UVRVME52N0RMZ0Z1MXBLV0FyOGc2SENXV0NpQThDQmY1Zmo2aDJQV09jaWxCQ0NOaGJ1M3VWSWNXQ0R3SFVVbndKWFFTR2pzb1dQWFlFNkI1S1pXNmZIdTRHSHJMd01iWENUR2x2QlRwVTRhRlgyZk9PUGduZ2JGM2U3YzlGN1c4eHdDSng2T1cwTmU5QW5ERnkzVkZxdnUwS3pOSkRUaGNHa2llRFZVeEp6UDBhOFJjRkNpUVB3RzNRZllidw?oc=5",
-     "title": "Farhan Ungkap Penyebab Banjir Pasteur Bandung, Material Rumpun Bambu dan Lumpur dari Lembang",
-     "published": "2026-12-12T18:54:26+07:00"
-    },
-    {
-     "name": "Fokus Jabar",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTzFBN0dRV0M0M1pSVlJ0X1dLcnRSdVd2Znp2YVJtOXEwSWhlUjNJWUVFNTU0YWRBcE1vTFhnWmJxQThNYUtTN1NyV2VyWVByM1hjdVZ5NXMzcnllVzNreFA1YjIxckFwWEdEcWZLUFlwd3JJX2h2T0ZrR3R6WEpYazB5bENQSnd5WGVUcnM2SzVVM3RaYXJzalVyT1J6NHpESWdtMEw3RU5vUXIx?oc=5",
-     "title": "Banjir Pasteur Bandung Bawa Bambu dan Batu Besar, Farhan Ungkap Penyebabnya",
-     "published": "2026-12-12T19:57:10+07:00"
-    },
-    {
-     "name": "MetroTVNews.com",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSnVjcS10VC1oaGp0UmFzaGFLQnNUVkxDSFNxWThPM0JiWkJXVnU4VlBSZDZlbmV6X0tTSjRqY2NyNXBHTVhkeWF2U2tuTTNkbEtsQUlwNFRwLVJpbVNWQm9GYXc5TVBvUm1WamN6eVJXWTlVRTdDZ1FRbHJvVjNmQllab0ExSmlVdl9wQlBuNmpxemZNQk0zSC14bXVyV1RqMGpLN1FEYS1VWS13dVE?oc=5",
-     "title": "Banjir Pasteur Bandung Dipicu Kiriman Air dan Material dari Lembang",
-     "published": "2026-12-12T20:32:23+07:00"
-    },
-    {
-     "name": "Destinasi Bandung",
-     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQc1Q4RDJvZmxkY1kyVzlfWmhFTEdBQWg1U2RidE5sTUI3MGRTMUdqa0hYTVRwVUVzZW5GdzdqbWgteU5fcmNKV29FU0E5U19iWmFoUWdJY2dfSDBpMm5WM09DVmV2LVBiX2dFQ1VRMzVGR0lCMDFFY0lVeUtzZFFZYm1xSzlqMnpjRmpkRXFQb09icTJWeUpmSVl0cWNQRVlVUTV3M051Y2NLeENPVFVHNm1FVC03OUF1eXF0RlVsUTVnNnVXNmhpTmYzU01Odw?oc=5",
-     "title": "Farhan Ungkap Penyebab Banjir Pasteur, Material dari Lembang Terbawa hingga ke Jalan",
-     "published": "2026-12-12T22:25:57+07:00"
-    },
-    {
-     "name": "Berita KBB",
-     "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNUFJrNW5wMFljOFVWaHJBa19qMFVzd3VZN0NCVE5OaTBwVlJfZmZnUkxhRkFKcVhaeGE1VWxDdXJ3c0dMQW9KNEpGNXpiUXJjR1pYMjdSYVhJWXlibzliVEFjNnFVWmk2VzhRRWVHVnFUcER6aDdZa2ZkT0ZuWEZpRlk3WUxIeGhwLW5JZkhuZWU4dGJxcmZWZ0R2Nk8zMGI3blRWTm5QcEpRUEMyZUptSnZQM3RiNjBldEo3aHFaWll5Y3U0S1lrVVlmZzVSLXZxYkI0VXYyQ3dvUlA5aVMtYTd0ZlRvZ1EyQW9IWmRrSUk1VkxEN01CcQ?oc=5",
-     "title": "Banjir Pasteur Bawa Lumpur dan Bambu dari Hulu, Pemkot Bandung Perkuat Koordinasi Lintas Wilayah",
-     "published": "2026-12-12T23:07:48+07:00"
-    },
-    {
-     "name": "rmoljabar.id",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNckNKSzVrTGM2WHdQc25iX2VvOHJVZ0NuaWZ2NldBSUNqWk9WZ1NWRVJkMk4yWlVvWHZ6a0haQ2FlSDY1TG5hQk1DZTNNbk96bWpzaDBZQ3NnNXFrWXlNTHFFZVdLUXZ0Yi11U3lyXzU4ak1zdVMtSWpXeHZPNC12Q3EzT3oxWEswUExMUk9VdVBQVXc4emU5NWFORGJ1M3d4VWpMZXdzX2g1eHlpaFE?oc=5",
-     "title": "Material dari Lembang Picu Banjir Pasteur, Farhan Temukan Rumpun Bambu dan Batu Besar",
-     "published": "2026-12-13T05:33:03+07:00"
-    },
-    {
-     "name": "Mata Bandung",
-     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNZ2xnWG9jX05qUVl2am1RT2pMdVJXRDFIakw5S1JqbUd0NWtmNndmazY4NTd0LWZ1cG5Vbi0xM2RvaTB6MGNJWFd3NENERFRjajV1T0h1bVBOa0M0QXdwWEc5UTd1cE5EVXdONmI2VEs1SzRMREJZeEtnWG9vLXh2QUxvcjZBU0w2eGs4Nm5RbWszSGxtUVBLekZacDB4ajRjSjAtd3pQeDVTUm8tZ3pnZ21pb2pXQmlqU2VlUmJUeWJIRVhPNFFPdE82c3ZfbEJTOGNKSlNaUVZnR19yeE5aLW91RzZKb3M?oc=5",
-     "title": "Farhan Ungkap Penyebab Banjir Pasteur, Lumpur dan Batu Besar Terbawa Arus dari Lembang",
-     "published": "2026-12-13T07:05:00+07:00"
-    },
-    {
-     "name": "Kompas.com",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUWtGa2djS2lYNXU5T2R4WkFQSy00T0Y3QWNmbTNSbUZ5amFyZEVzTFdYY0JSVF9ZQ3ZSbnJ4MmlYX2FCaWZvVW5wMUpWM0hqVlFwQjdWZlBaVFRlYnVFZkhqU2trLW00ZHVvNjdzdXUwMTl5UVdETUJuX2sxWVpCZVQ1NWFKZFk4eE03dGw4OHIzZ2EzU1lTTTAxSTlYQ3UtYkJqcGYzcjF2MFQ0YzFZUDFtX24wbjU2cXNKTnVFT3lfWktfdWc?oc=5",
+     "name": "Kompas.com Jawa Barat",
+     "url": "https://bandung.kompas.com/read/2026/12/13/095229878/banjir-bandung-farhan-sebut-aliran-air-dari-lembang-bawa-lumpur-batu-besar",
      "title": "Banjir Bandung, Farhan Sebut Aliran Air dari Lembang Bawa Lumpur, Batu Besar, dan Bambu",
-     "published": "2026-12-13T09:52:00+07:00"
+     "published": "2026-12-13T09:52:29+07:00"
     },
     {
      "name": "Satumedia.id",
@@ -1055,11 +1581,628 @@
      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5iMXJNVWZhcEFsWi1TbXpMYnhldzJDUkxrTDVxSGlqSDA2NFVBZS03TVo1SWtTQkZyRWYyX05fNjg5M21yekVKTm9RYw?oc=5",
      "title": "Material dari Lembang Diduga Picu Banjir Pasteur, Lumpur dan Batu Besar Terjang Jalanan Bandung!",
      "published": "2026-12-13T13:51:21+07:00"
+    },
+    {
+     "name": "terasjabar.id",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQVEFrS0dXX1VzbXdmOHBCRS1lUHRVajZfdU5UMm02eTJwT3R6c1FGYjhrTzRoSGRKT283VDJkRzUxZmhiSnR0TEs2Wk5kTUs3NGs5YWFIUTd0dnVWNEdYWWR2cUJYYVpGUWNSWFM4d3hXcjFoMENpM01HWGZUeEI0Sk1EbHBUX3VQaFh0cHcxSHNveldHRFFmaTM2SFdVb0ZselA1MGR0akJFNVU?oc=5",
+     "title": "Banjir Pasteur Tak Cukup Dikaitkan dengan Erosi Lembang, Perubahan Lahan Perlu Dikaji",
+     "published": "2026-12-13T16:02:42+07:00"
+    },
+    {
+     "name": "Dobrak",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcXR6cE12cGR1RlRIYzdDY29VYzhISG1OME9TbTBwM0daRjZSZkZMVVdqUW5IZTlEbHpTTVhPdFdEQlhybzd0alByTXMwTUVCcGx2SFQwQTBNVEptVlJ0NHNoUzFsclJUSHhReFVpWXlNOUF6ZjB0QTNrRS1YeEtuY3pvVlJLdnhkSWE2YThiTTZncFVOX2hBdUFSMU5PN1hhVnV0OHFDeXBNMHpFWlpCM0lRUnpsUTlWdmszVTdkQdIBxAFBVV95cUxOOXJuWWo0TVU5UkYwYkljMXg4QWNWLUF5Z3RpU2Q3Y3c2akZ5Y0gxMTVHZldIVjR4dU1EWXFFX0FYdlpVTzJpWVlYd0ZJdXpZZnoxaGZ6d01kbkpoZ0E0RlRkMzBlTWNHU09velZkc0owc29fUDR5REhvdmtXWnBYelZjVHhXeDVCWlhwb1VxR2VCdDllaFRnMHVmUHlQUzNsSGs2VXJGREVadXp3NUVKaDByZHd2bDN1S1k4b0IyNk1uX2RV?oc=5",
+     "title": "Banjir Terjang Pasteur Bandung, Rumpun Bambu dan Batu Besar Terbawa Arus dari Lembang",
+     "published": "2026-12-13T18:58:17+07:00"
     }
    ],
-   "report_count": 20,
+   "report_count": 13,
+   "extraction": "llm",
+   "confidence": 0.95
+  },
+  {
+   "id": "89a2dc5eb2",
+   "category": "banjir",
+   "subcategory": "banjir",
+   "title": "Bocah 12 Tahun Meninggal Terseret Arus Banjir di Pingku Bogor",
+   "summary": "Seorang anak berusia 12 tahun meninggal dunia akibat terseret arus banjir di wilayah Pingku, Kecamatan Cibinong, Kabupaten Bogor.",
+   "kab_kota": "Kabupaten Bogor",
+   "kecamatan": "Cibinong",
+   "desa": "Pingku",
+   "lat": -6.48391,
+   "lon": 106.83542,
+   "location_precision": "kecamatan",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T18:44:10+07:00",
+   "last_reported": "2026-12-13T18:44:10+07:00",
+   "victims": {
+    "dead": 1
+   },
+   "affected_entities": [],
+   "sources": [
+    {
+     "name": "Radar Bogor",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPUktOWGlHT1RSYUJIUV9NS3RhaWd0NjZaeHViX3NhOWtBazh2RHVHVkZvM01EUkZjYWswNUxZTFpMOV9iU0kyQTdZZEd3Y05EVTgzZTUzX01QNFFFOHVOQy1BVjhWc0lWdmRLS2RRUkREZ0xwNGpMSTlsNWV3QVdqakdraS11OFBmNWNfc09hUmk3OEpveXVBam9UbWdDWmtzY0NlUnRWb3owQWpMN1lTYmlQNk5CMzVMUmVF0gHAAUFVX3lxTFBKSDFTalpUTlZOTUt3TnE0RzJHVXVrUEs0Rko5VS0tUHFxUkJXRlltWjN5MmpIbXBrSy1xZVNWZFlIaW5KVEpFRnRFVGNHRzdXSWRzUDVrV0JwR2NZLU9VQXNBWEJFNEJpYS02cW1LbEFIUzNtYTRSMVVuVGJwMWI5LVc4VTRaZVM0ZExqTlJVR3BvNE9DWkh6RlRNUWxJVTVzdHJpOU9xS3dDSVlxUkM0NmE3NndSQ18wWmZuVlA4Vg?oc=5",
+     "title": "Bocah 12 Tahun Meninggal Terseret Arus Banjir di Pingku Bogor",
+     "published": "2026-12-13T18:44:10+07:00",
+     "victims": {
+      "dead": 1
+     }
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.95
+  },
+  {
+   "id": "ce8654b12c",
+   "category": "longsor",
+   "subcategory": "longsor susulan",
+   "title": "Ekskavator Kewalahan! Longsor Susulan Terus Tutupi Jalan dan Sekolah di Sukajaya Bogor",
+   "summary": "Longsor susulan terus terjadi dan menutupi akses jalan serta sekolah di Kecamatan Sukajaya, Kabupaten Bogor, membuat alat berat ekskavator kewalahan.",
+   "kab_kota": "Kabupaten Bogor",
+   "kecamatan": "Sukajaya",
+   "desa": null,
+   "lat": -6.63132,
+   "lon": 106.47046,
+   "location_precision": "kecamatan",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T16:03:10+07:00",
+   "last_reported": "2026-12-13T18:23:00+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "lainnya",
+     "name": null
+    },
+    {
+     "type": "sekolah",
+     "name": null
+    },
+    {
+     "type": "jalan_jembatan",
+     "name": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "Jabaronline",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQM2FNRk1ZOHNMeVBDSmh1YS14NlpJLWJjbzJlei1aR0xwRHg4TjM1MGJvMXg0bFgzX1h4a2tsUnZWd19fMWdDMGZSSW92bEVlWmtiZGRUQVZuZm1WeW03dGNoNloxQkV0N0VzTkxFajVNTDJ5ZmhxVWVaVWpkSjZLVEFqUzJXTF9PZ3dSZ3YtNXZEV1RJWUstbWxVc210NU9f?oc=5",
+     "title": "​Gerak Cepat Pemkab Bogor Respons Longsor di Kiarapandak Sukajaya, Ekskavator Siaga di UPT Cigudeg Diturunkan",
+     "published": "2026-12-13T16:03:10+07:00"
+    },
+    {
+     "name": "Hallo Bogor",
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPTGRWblNRTUtOemZSOTYzd2tBTnN2N2dlTFJKQXFZNEx1M0ptZkpKYWc5MHhlWEhrd0FDMFIwMDhZX1BucUZmUFJ6cW5fbS1QRXJGM1gzOEhuRldXLWNmeExJNkFyWmxhVG9Zd0x3d1ZPdTk4LVdsMnFEMEU5TVNkOXRuTHhnT1Z5ZUpXU2N6c2xFSHMzc0V4WXRUVTJrLXRhLVNkVXdlZmY1V2ZrZHVHWVhpZ09VTmJsRV9fZXNrcTJJRV9ZVW1aSjU3M1pCSXV6cHVrV0c5b05VZDF6Q0NrSHpkd2QtVldFLW1VRNIB8gFBVV95cUxNeTNHRTJ0Nkc0WUw1Xy0xSmVueWZfMHNQQzYxMUc1ZlNtamp6WUJFbEdJU3ctQUdXSTBpOWkxNXd5WkczYUhUQkFEUTMwYkNPM3R1NTNJZ0g2LVRBVURYUWQwdXpTOGY0cjNMZ194RWoyTGRJR1JvcVQ0bFJjLUdnOUdiUjQ2ZzNiYzhhUVR0OWFieEhBSlNEQ1JaWjhsWlFzbmU2WDViUGtiVUdZMjNNVldVMXFuMzNqajd4Rm90ejJiM2RUd0tLMUdwa2lhR1VGNEh2Qk5JdGk0eE9sNjlxWnhzT25xQi1BQm5DMmlhY1U0QQ?oc=5",
+     "title": "Kompak! Orangtua Murid dan Warga Gotong Royong Bersihkan Sekolah yang Diterjang Banjir Lumpur di Sukajaya Bogor",
+     "published": "2026-12-13T17:29:51+07:00"
+    },
+    {
+     "name": "Hallo Bogor",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOOWZyNnJBRnNybURoNjlOYU1PaTJ5NzdBVnVlRzJTaWVrbnlrQUg2VHdzRFQwbHdHbFhvNFY4ekQzaGtnVHQ4amllUXVRc0lPb0lra25TaTdZeFhRc1F0Tkd4VXMzSEUtX1RWU0dHU241U0t6cjdMOFFvQkx3S2l4eGZjcDg3RFU4UFlFdEo5Z0w3d1hGSElvVzR5a2JiMThqSGgyMUhKZjc3ZzQ5QWxYT2Fsa3Y1WXpTMC1pb2xvZmVRRU5EVFR3M1RySdIB0AFBVV95cUxOT25YY2RDMmlNZGZWWU84UVJXVDJKQ1c2UGQ2eTRsNl9lM3hUdy1VTU84UUNqS3FiVDRVOUMxcmY0MFRPWWI4SWdvcl9mUkxnYTJERVdTdm9fVFpGVjd4NU9Rak9mNzJQNUtuTFpnX1V5VlM1YkVyTzk2Z1BObFFoenYxcGNFeVh6YnhLUC1LOW12ZVprMTExQS1aVldJRi1SdHNQNTY1SktfcGNMc2IzampvS0I1SDlONFVvZ2V3M2F5czFZQVNGaTlITHZRb2lR?oc=5",
+     "title": "Ekskavator Kewalahan! Longsor Susulan Terus Tutupi Jalan dan Sekolah di Sukajaya Bogor",
+     "published": "2026-12-13T18:23:00+07:00"
+    }
+   ],
+   "report_count": 3,
+   "extraction": "llm",
+   "confidence": 0.95
+  },
+  {
+   "id": "38d066f5fa",
+   "category": "longsor",
+   "subcategory": null,
+   "title": "‎Hujan Deras di Tasikmalaya Picu Longsor Tebing Berbatu, Hantam Dapur Rumah Warga Hingga Jebol",
+   "summary": "Longsor tebing berbatu terjadi di Kampung Peudeuy, Kecamatan Mangkubumi, Kota Tasikmalaya pada 12 Desember 2026 setelah hujan deras, menimpa dapur rumah warga tanpa menimbulkan korban jiwa atau luka.",
+   "kab_kota": "Kota Tasikmalaya",
+   "kecamatan": "Mangkubumi",
+   "desa": "Kampung Peudeuy",
+   "lat": -7.34745,
+   "lon": 108.18531,
+   "location_precision": "kecamatan",
+   "event_time": "2026-12-12T00:00:00+07:00",
+   "past": false,
+   "event_age_days": 1,
+   "first_reported": "2026-12-13T14:02:04+07:00",
+   "last_reported": "2026-12-13T18:14:47+07:00",
+   "victims": {
+    "houses": 1
+   },
+   "affected_entities": [
+    {
+     "type": "rumah",
+     "name": null
+    },
+    {
+     "type": "lainnya",
+     "name": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "Inilahkoran.id",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMWNmczhJZEFKRFBTSVRZN0t5UXNnXzE1SDY2ZlE1b0NUSDRSOFRZbHpEc0dKeHMxelBLbVRVUkRoSUVYU0dkSTIzZVBiWjRjTS1Zb29wOU41NGdzSDZXRDVwc2NxWUpkWjZlZjRjQWFnNmRIRVBXQUhfTjAwU0ZJbzMtZzhlelJkZEFBZVZ4WFoxTlU2ZzA0MGxHU2hJQ2k0a3FjbVlZWHpuS2M?oc=5",
+     "title": "Batu Besar Longsor Saat Hujan Deras, Dapur Rumah Lansia di Kota Tasikmalaya Jebol",
+     "published": "2026-12-13T14:02:04+07:00",
+     "victims": {
+      "houses": 1
+     }
+    },
+    {
+     "name": "Radar Tasikmalaya",
+     "url": "https://radartasik.id/2026/12/13/hujan-deras-di-tasikmalaya-picu-longsor-tebing-berbatu-hantam-dapur-rumah-warga-hingga-jebol/",
+     "title": "‎Hujan Deras di Tasikmalaya Picu Longsor Tebing Berbatu, Hantam Dapur Rumah Warga Hingga Jebol",
+     "published": "2026-12-13T18:14:47+07:00"
+    }
+   ],
+   "report_count": 2,
+   "extraction": "llm",
+   "confidence": 0.98
+  },
+  {
+   "id": "c19c6e8934",
+   "category": "tawuran",
+   "subcategory": "persiapan tawuran",
+   "title": "Bawa Sajam hingga Hendak Tawuran, Puluhan Anak di Bandung Mengaku Kurang Diperhatikan Orang Tua",
+   "summary": "Puluhan anak diamankan karena membawa senjata tajam dan hendak melakukan tawuran di Kota Bandung, serta mengaku kurang mendapat perhatian dari orang tua.",
+   "kab_kota": "Kota Bandung",
+   "kecamatan": null,
+   "desa": null,
+   "lat": -6.91924,
+   "lon": 107.6366,
+   "location_precision": "kab_kota",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T18:00:00+07:00",
+   "last_reported": "2026-12-13T18:00:00+07:00",
+   "victims": {},
+   "affected_entities": [],
+   "sources": [
+    {
+     "name": "Koran Gala",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOeFFiUXNEalUtQlBoaEwtajJJWXlJSWxNSm9rVmx0ZEs3aVVJblJCWFNqUHVNdVFiMnhkT0FsbFhlejd0akU0VktrNXQ4S044S1hvNmJjSnotS2o2b3lkM2pnOHlaMTQ5eFRMY081b1dGZFA4UWlKeHdqVzZxU0gyaU9sYzluTG1YeTIyRDctLWFUdjFPa2l1OGJJd2pkVFB1ekZ5T3JNbU5JN3JmOF9WMDZPUHNLX0xPdlRlOWI1UmpWQXJMS3lZamZkZmhqbTFnenpz0gHYAUFVX3lxTE50X0pSSGFkeTFXdXNLSnlBSEhmaEhUcDI4WDQyaE1VU2FxSkZBYkdfcktzeFNEb3BvYlEwT082TDU5WGZ2bG5jS2l3RnYtdHh4ZXFQM21zOXc0VnFSRVB6TmlvNC1SNGhqd1FpNlpOWWJmcDNBQnpMaHU4V1VqVk0tZVh3bldhZURPSVJrNVBRYWFvMEpsMHIzTGFzWEVWcjItX0poUnlaVFdfQjJUS3JoS0twaGt2RUZwMzk5NW56LVB6N2xkMV9fOElOSzRvYkQtNzktc2FDeg?oc=5",
+     "title": "Bawa Sajam hingga Hendak Tawuran, Puluhan Anak di Bandung Mengaku Kurang Diperhatikan Orang Tua",
+     "published": "2026-12-13T18:00:00+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.95
+  },
+  {
+   "id": "a22f79ebe6",
+   "category": "kebakaran",
+   "subcategory": "jembatan",
+   "title": "Korban Kebakaran Jembatan Kalinabire Asal Karawang Berharap Segera Dipulangkan",
+   "summary": "Kebakaran melanda Jembatan Kalinabire di Kabupaten Karawang, menimbulkan kerugian dan korban menunggu dipulangkan.",
+   "kab_kota": "Kabupaten Karawang",
+   "kecamatan": null,
+   "desa": null,
+   "lat": -6.25228,
+   "lon": 107.35429,
+   "location_precision": "kab_kota",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T17:25:12+07:00",
+   "last_reported": "2026-12-13T17:25:12+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "jalan_jembatan",
+     "name": "Jembatan Kalinabire"
+    }
+   ],
+   "sources": [
+    {
+     "name": "detik papua",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOTU1Kc2Rrckt5UlJwOUs3TUFpNzZHTmJDQWUwYmxlMjM0OXp4UHdRQ0QzaUlXcnNlNENMbjZTc3hkN0lKSkJQaGE1dXVJaW9PeWZ3Y2hxVTFlNEFpWDZyUGxHdExUM055SnlWTWlIaUdSem1WMkQ3RHlCbWdXaHdNcEN2ZlhCNmVCR2tnamlXTEh0a2huSldzYnFJaDBVZC02WnVaWmFrazdNQQ?oc=5",
+     "title": "Korban Kebakaran Jembatan Kalinabire Asal Karawang Berharap Segera Dipulangkan",
+     "published": "2026-12-13T17:25:12+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.98
+  },
+  {
+   "id": "a1f99a3113",
+   "category": "banjir",
+   "subcategory": null,
+   "title": "Banjir di Bandung Surut Lebih Lama, Pengamat Singgung Cacat Pembangunan",
+   "summary": "Banjir di Kota Bandung berlangsung lebih lama dari perkiraan, menimbulkan kritik terhadap pelaksanaan pembangunan infrastruktur. Dampaknya belum terukur secara detail.",
+   "kab_kota": "Kota Bandung",
+   "kecamatan": null,
+   "desa": null,
+   "lat": -6.91924,
+   "lon": 107.6366,
+   "location_precision": "kab_kota",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T17:04:53+07:00",
+   "last_reported": "2026-12-13T17:04:53+07:00",
+   "victims": {},
+   "affected_entities": [],
+   "sources": [
+    {
+     "name": "Tribunjabar.id",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcHMxX0ZyQmZMVUY2VkpOYXdDVDMtd2NqTkZWN3FrcDdoWnl0c2JrcEdJSmVwTzZpdElfNEFzaTl0aHJBMjNHZGVXcmxVYlRWQ0xkLTA1YnNfRnNIZjNxWXpMQThVNlBQWmNRR2lqbnE5TGM2ZWVNWXp4NzRYY3h5SlpOdmZUTThXVnlycmExS2h1WV9ERVBFQk13NzVHZWl5dFZhYUstdUN4YW5WTmh5d3ZjU0RNbUFLSWxGd2Fn?oc=5",
+     "title": "Banjir di Bandung Surut Lebih Lama, Pengamat Singgung Cacat Pembangunan",
+     "published": "2026-12-13T17:04:53+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.8
+  },
+  {
+   "id": "e9ea255739",
+   "category": "infrastruktur",
+   "subcategory": "rumah ambruk",
+   "title": "Rumah Dua Kakak Beradik di Cibiuk Garut Ambruk Diterjang Hujan Kencang",
+   "summary": "Rumah dua warga di Desa Cibiuk Kidul, Kecamatan Cibiuk, Kabupaten Garut ambruk diterjang hujan deras dan angin kencang pada Senin (16/11/2026) sore.",
+   "kab_kota": "Kabupaten Garut",
+   "kecamatan": "Cibiuk",
+   "desa": "Cibiuk Kidul",
+   "lat": -7.0648,
+   "lon": 107.95554,
+   "location_precision": "kecamatan",
+   "event_time": "2026-11-16T17:00:00+07:00",
+   "past": true,
+   "event_age_days": 27,
+   "first_reported": "2026-12-13T16:56:09.629112+07:00",
+   "last_reported": "2026-12-13T16:56:09.629112+07:00",
+   "victims": {
+    "affected": 2,
+    "houses": 1
+   },
+   "affected_entities": [
+    {
+     "type": "rumah",
+     "name": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "iNews Garut",
+     "url": "https://garut.inews.id/read/730787/rumah-dua-kakak-beradik-di-cibiuk-garut-ambruk-diterjang-hujan-kencang",
+     "title": "Rumah Dua Kakak Beradik di Cibiuk Garut Ambruk Diterjang Hujan Kencang",
+     "published": "2026-12-13T16:56:09.629112+07:00",
+     "victims": {
+      "affected": 2,
+      "houses": 1
+     }
+    }
+   ],
+   "report_count": 1,
    "extraction": "llm",
    "confidence": 0.9
+  },
+  {
+   "id": "96b5cf24b7",
+   "category": "longsor",
+   "subcategory": null,
+   "title": "Kapolres Garut Bantu Keluarga Korban Longsor Margawati, Siapkan Modal Usaha untuk Bangkit",
+   "summary": "Sebuah tanah longsor menimpa Koko (45) di Kampung Taringgul, Kecamatan Garut Kota, Kabupaten Garut pada 27 November 2026, menewaskan satu orang dan menyebabkan bantuan modal usaha bagi keluarga korban.",
+   "kab_kota": "Kabupaten Garut",
+   "kecamatan": "Garut Kota",
+   "desa": "Kampung Taringgul",
+   "lat": -7.24493,
+   "lon": 107.92637,
+   "location_precision": "kecamatan",
+   "event_time": "2026-11-27",
+   "past": true,
+   "event_age_days": 16,
+   "first_reported": "2026-12-13T16:56:09.629112+07:00",
+   "last_reported": "2026-12-13T16:56:09.629112+07:00",
+   "victims": {
+    "dead": 1
+   },
+   "affected_entities": [],
+   "sources": [
+    {
+     "name": "iNews Garut",
+     "url": "https://garut.inews.id/read/733504/kapolres-garut-bantu-keluarga-korban-longsor-margawati-siapkan-modal-usaha-untuk-bangkit",
+     "title": "Kapolres Garut Bantu Keluarga Korban Longsor Margawati, Siapkan Modal Usaha untuk Bangkit",
+     "published": "2026-12-13T16:56:09.629112+07:00",
+     "victims": {
+      "dead": 1
+     }
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.98
+  },
+  {
+   "id": "3adc6d14ed",
+   "category": "kebakaran",
+   "subcategory": null,
+   "title": "Lupa Matikan Tungku Kompor, Rumah Warga Limbangan Garut Ludes Dilalap Api",
+   "summary": "Sebuah rumah semi permanen di Kampung Ciputat, Desa Limbangan Timur, Kecamatan Balubur Limbangan, Kabupaten Garut terbakar pada 30 November 2026 sekitar pukul 19.00 WIB akibat tungku kompor yang tidak dimatikan, dipadamkan oleh empat petugas pemadam kebakaran.",
+   "kab_kota": "Kabupaten Garut",
+   "kecamatan": "Balubur Limbangan",
+   "desa": "Limbangan Timur",
+   "lat": -7.35945,
+   "lon": 107.78794,
+   "location_precision": "kecamatan",
+   "event_time": "2026-11-30T19:00:00+07:00",
+   "past": true,
+   "event_age_days": 13,
+   "first_reported": "2026-12-13T16:56:09.629112+07:00",
+   "last_reported": "2026-12-13T16:56:09.629112+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "rumah",
+     "name": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "iNews Garut",
+     "url": "https://garut.inews.id/read/733990/lupa-matikan-tungku-kompor-rumah-warga-limbangan-garut-ludes-dilalap-api",
+     "title": "Lupa Matikan Tungku Kompor, Rumah Warga Limbangan Garut Ludes Dilalap Api",
+     "published": "2026-12-13T16:56:09.629112+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.95
+  },
+  {
+   "id": "c274d37083",
+   "category": "infrastruktur",
+   "subcategory": "bangunan ambruk",
+   "title": "Perpustakaan SDN 03 Padahurip Garut Ambruk, Polisi Pastikan Tak Ada Korban",
+   "summary": "Bangunan perpustakaan SDN 03 Padahurip di Desa Padahurip, Banjarwangi, Garut ambruk akibat kondisi rusak berat dan curah hujan tinggi tanpa menimbulkan korban jiwa.",
+   "kab_kota": "Kabupaten Garut",
+   "kecamatan": "Banjarwangi",
+   "desa": "Padahurip",
+   "lat": -7.40483,
+   "lon": 107.88301,
+   "location_precision": "kecamatan",
+   "event_time": "2026-12-01T08:00:00+07:00",
+   "past": true,
+   "event_age_days": 12,
+   "first_reported": "2026-12-13T16:56:09.629112+07:00",
+   "last_reported": "2026-12-13T16:56:09.629112+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "sekolah",
+     "name": "SDN 03 Padahurip"
+    }
+   ],
+   "sources": [
+    {
+     "name": "iNews Garut",
+     "url": "https://garut.inews.id/read/734063/perpustakaan-sdn-03-padahurip-garut-ambruk-polisi-pastikan-tak-ada-korban",
+     "title": "Perpustakaan SDN 03 Padahurip Garut Ambruk, Polisi Pastikan Tak Ada Korban",
+     "published": "2026-12-13T16:56:09.629112+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.95
+  },
+  {
+   "id": "1de2893ed9",
+   "category": "tppo",
+   "subcategory": null,
+   "title": "Diduga Korban TPPO di Mimika, Ibu di Cikalongkulon Minta KDM dan Bupati Cianjur Evakuasi Anaknya",
+   "summary": "Seorang ibu di Cikalongkulon, Cianjur meminta KDM dan Bupati Cianjur untuk evakuasi anaknya yang diduga menjadi korban TPPO di Mimika.",
+   "kab_kota": "Kabupaten Cianjur",
+   "kecamatan": "Cikalongkulon",
+   "desa": null,
+   "lat": -6.68477,
+   "lon": 107.21196,
+   "location_precision": "kecamatan",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T16:49:00+07:00",
+   "last_reported": "2026-12-13T16:49:00+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "lainnya",
+     "name": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "PELITA KARAWANG",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMjg0MVZ4a0t5VzFCYzFFWWZpWXh4b2Y1ZjBReHhaYjJ3ZWtLQkdPSVZ6LWdhMWQ0bnVUZ0VocHViRzk1UnlFRFB6eGVvMDVUUG1yZ1NRTmNfeUptQmFVSl9QRWhlYk9oLXk3d3dqWGhNQ2sxd1RET0JUbHg4RTdmR2tjZTc0Zw?oc=5",
+     "title": "Diduga Korban TPPO di Mimika, Ibu di Cikalongkulon Minta KDM dan Bupati Cianjur Evakuasi Anaknya",
+     "published": "2026-12-13T16:49:00+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.8
+  },
+  {
+   "id": "400ea807ba",
+   "category": "gunung",
+   "subcategory": null,
+   "title": "Bekasi Tetapkan Status Siaga Darurat Banjir dan Longsor hingga April 2027",
+   "summary": null,
+   "kab_kota": "Kabupaten Bekasi",
+   "kecamatan": null,
+   "desa": null,
+   "lat": -6.21975,
+   "lon": 107.12171,
+   "location_precision": "kab_kota",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T16:35:05+07:00",
+   "last_reported": "2026-12-13T16:35:05+07:00",
+   "victims": {},
+   "affected_entities": [],
+   "sources": [
+    {
+     "name": "KalderaNews",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbmxsaUg0UTFqRFFPdGF6RDRGeERsc1RObURsVEFpV2RXbE5VMWpHT2RHWUh3Rk1Pdk5KNzJuVHJYVjAzLU5iV0tGLTIyaDMyLWo2V01va29mWTlUam10bDFhWEVmaVZJWHowNy15ZmJrMVdZZElHcUkwdDdyam5SMG9waGhnQkVCZU9BVVZsYjFaZ2Juc3JGWkJ2UG9YVVBINFV0dkJZeHU2Nko0bHpV?oc=5",
+     "title": "Bekasi Tetapkan Status Siaga Darurat Banjir dan Longsor hingga April 2027",
+     "published": "2026-12-13T16:35:05+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "rules",
+   "confidence": 0.4
+  },
+  {
+   "id": "2dd2f0a502",
+   "category": "angin",
+   "subcategory": null,
+   "title": "Rumah Warga di Cilebut Bogor Ambruk Diterpa Angin Kencang, Satu Orang Alami Luka",
+   "summary": "Sebuah rumah warga di Cilebut, Kabupaten Bogor ambruk diterpa angin kencang, menyebabkan satu orang luka.",
+   "kab_kota": "Kabupaten Bogor",
+   "kecamatan": null,
+   "desa": "Cilebut",
+   "lat": -6.5598,
+   "lon": 106.76705,
+   "location_precision": "kab_kota",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T16:18:23+07:00",
+   "last_reported": "2026-12-13T16:18:23+07:00",
+   "victims": {
+    "injured": 1,
+    "houses": 1
+   },
+   "affected_entities": [
+    {
+     "type": "rumah",
+     "name": null
+    }
+   ],
+   "sources": [
+    {
+     "name": "Radar Bogor",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPeUZmLUszYmNPZGhETWFiLVpLSW1JVXlLR1JxU0gwZXdaeGpNMk5WWVAtcmIwbTdtVTkxc295TlpYLW9yR1dBb0R5MnFmSWRZc00zOXZYRGRTQk9TS0VHTW83c1EzOHNhV3dlNi05TUJvSGJ0RFMwMVF4UDRFdTdUN3BWWVhJUHhXSllwdUVJTXh3WFNuRWFfVk5hMVU2djNUREpRVXp3U1NuX1Y4T1NTT2d5U21lRXZqamRyTDd0c3kzWXJ4Vzdxd3hCNS1Sa2psWHhz0gHYAUFVX3lxTE5PM1FfUGtOV0NsUlVHSER5WWliYUN5TnVKYzlTLTJqTXZqcFlERnlQTVNuSTRWMFZVUFVvODJRWGNoYWRxNXA1RWY4SkwzcGJfM3VpdWRydUdOVW5uTnNIQ1JFLWx4ZVFsYnA2SmFJVmNBQUxxSjdUSTlYRl8zakZhWHptRV82MHJyWFpQVzdBMmVvenJNaWpSdTAzYjRRRFBKLS1NbmtyY3pSZ2hmTGZ1WV92XzlscHpCX0I2aHNzMlNjLW5HNHVkMHVsTDNpSWRPWHNUdVA4NQ?oc=5",
+     "title": "Rumah Warga di Cilebut Bogor Ambruk Diterpa Angin Kencang, Satu Orang Alami Luka",
+     "published": "2026-12-13T16:18:23+07:00",
+     "victims": {
+      "injured": 1,
+      "houses": 1
+     }
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.9
+  },
+  {
+   "id": "f4a076daa7",
+   "category": "kebakaran",
+   "subcategory": null,
+   "title": "Kantor Desa Cisarua Bogor Hangus Terbakar, Dokumen Penting dan Motor Dinas Ludes",
+   "summary": "Kantor Desa Cisarua di Kabupaten Bogor terbakar mengakibatkan dokumen penting dan motor dinas ludes.",
+   "kab_kota": "Kabupaten Bogor",
+   "kecamatan": "Cisarua",
+   "desa": "Cisarua Bogor",
+   "lat": -6.69845,
+   "lon": 106.95522,
+   "location_precision": "kecamatan",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T15:42:21+07:00",
+   "last_reported": "2026-12-13T15:42:21+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "kantor",
+     "name": "Kantor Desa Cisarua"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Suarajabar.id",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbGFiSThNbTNvS1dJdW9JQXlKT3ZqTWNIUTVITjhhZ0x2NnRJbEN2TzhLQW1nTFNvWXNEWUh6OGRjVnQ2bFg3eFhJbGJUaVRYR0RVa3E1QWs5Sm5iel91YmhrWWRnM3lvWDg5Szc0dUxkT1M1YVE1VzFtakNRWEpESlZJOWF6c2d0Z0U3QlhqRnhrSXNOcGFrdVUyLVlKM2FVUDQ4RTQ3UnR4Mzl4NzRmQmg1cHBQYURubF9QYWNXMEhmRFZE0gHKAUFVX3lxTE5GZFFlNnExdG0xbHowenpjUFhlcUVJY2pva2ZZNHhIcldTUXJKX0k5bVhNTVZ6Rlc3dGNhdWkzdnlSZnE1TlFlR1dGWmtobm1wbWZJbjI5MWFDMlRNQlc5VWhLQi1oZ2JqQXB2MHE4ZGJjVXVCWlFuem1jZWI3RUdWQ3JuUVlBSWtVVTNRSmJrTTRVa1B2Zm1UdEtpM2ZpVURDbTVEa2xXOHhwYks0aVY5WTllZTR4Q0dLbmZVZXp6RHJYdDBvdFNUb3c?oc=5",
+     "title": "Kantor Desa Cisarua Bogor Hangus Terbakar, Dokumen Penting dan Motor Dinas Ludes",
+     "published": "2026-12-13T15:42:21+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.9
+  },
+  {
+   "id": "112a0de95b",
+   "category": "banjir",
+   "subcategory": null,
+   "title": "Bank Mandiri Bantu Perkuat Peringatan Dini Banjir di Bogor dan Bekasi",
+   "summary": null,
+   "kab_kota": "Kabupaten Bogor",
+   "kecamatan": null,
+   "desa": null,
+   "lat": -6.5598,
+   "lon": 106.76705,
+   "location_precision": "kab_kota",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T15:15:07+07:00",
+   "last_reported": "2026-12-13T15:15:07+07:00",
+   "victims": {},
+   "affected_entities": [],
+   "sources": [
+    {
+     "name": "Inilahkoran.id",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOYUFxYWVtVHh2WDNSSmNVOHBCbG9pVlFfVFB1WUdyMEZhRklHNkNNd2x6bmV5b2RpM3FBeGEzb3VramJ5OElUczhJeUxxT0JGVmp5MHFyejFKYnFpYVJrdTRITWVWSURvaTdtaVpJSFBXbEhHaFozRWJwTXY1Q1QzV2ZUdzQ2aVZ1SHVDel9UNktMb0QwX2VWZ3MyOUY?oc=5",
+     "title": "Bank Mandiri Bantu Perkuat Peringatan Dini Banjir di Bogor dan Bekasi",
+     "published": "2026-12-13T15:15:07+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "rules",
+   "confidence": 0.4
+  },
+  {
+   "id": "c94f9eeea9",
+   "category": "lainnya",
+   "subcategory": "pohon tumbang",
+   "title": "Pohon dan Tiang Listrik di Jalan RE Martadinata Bogor Roboh, Mobil hingga Motor Tertimpa",
+   "summary": "Pohon dan tiang listrik di Jalan RE Martadinata, Kota Bogor roboh dan menimpa mobil serta motor.",
+   "kab_kota": "Kota Bogor",
+   "kecamatan": "Bogor Tengah",
+   "desa": null,
+   "lat": -6.59323,
+   "lon": 106.79856,
+   "location_precision": "kecamatan",
+   "event_time": null,
+   "past": false,
+   "event_age_days": null,
+   "first_reported": "2026-12-13T15:14:31+07:00",
+   "last_reported": "2026-12-13T15:14:31+07:00",
+   "victims": {},
+   "affected_entities": [
+    {
+     "type": "jalan_jembatan",
+     "name": "Jalan RE Martadinata"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Radar Bogor",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPeGhMTUdtUk1JTG1TRF9Ia2piT0E3VEZDMjBPd3oxXzlibHRIWllaOVVKQ1VrbU95UUFHOF9Kd05kdE1tMjNmbjJHRG50UGk2aTd3ME1PQmU3Y3hQaEtkQWVMQ21NWTNzaVNudTFWUXpMb0JLZ3N4S0Z4NU1JMm1HLWFGOW5MOHJRNDhqdmJNd1gwMVlja1RncnNKS08zSmctdnhuc1VJU3ZKR2ZFR0xIY0NFYWxwUzROZEtWTFJwdnp6eFpacGFObkdRT2pwSXZXd0FjalRuemF1Nlp50gHcAUFVX3lxTE94aExNR21STUlMbVNEX0hramJPQTdURkMyME93ejFfOWJsdEhaWVo5VUpDVWttT3lRQUc4X0p3TmR0TW0yM2ZuMkdEbnRQaTZpN3cwTU9CZTdjeFBoS2RBZUxDbU1ZM3NpU251MVZRekxvQktnc3hLRng1TUkybUctYUY5bkw4clE0OGp2Yk13WDAxWWNrVGdyc0pLTzNKZy12eG5zVUlTdkpHZkVHTEhjQ0VhbHBTNE5kS1ZMUnB2enp4WlpwYU5uR1FPanBJdld3QWNqVG56YXU2Wnk?oc=5",
+     "title": "Pohon dan Tiang Listrik di Jalan RE Martadinata Bogor Roboh, Mobil hingga Motor Tertimpa",
+     "published": "2026-12-13T15:14:31+07:00"
+    }
+   ],
+   "report_count": 1,
+   "extraction": "llm",
+   "confidence": 0.8
   },
   {
    "id": "c655eb2c6d",
@@ -1135,15 +2278,15 @@
    "title": "Kebakaran Pabrik Limbah Plastik di Sumedang, Kerugian Ditaksir Miliaran Rupiah",
    "summary": "Kebakaran terjadi di sebuah pabrik limbah plastik di Kabupaten Sumedang, menimbulkan kerugian diperkirakan miliaran rupiah.",
    "kab_kota": "Kabupaten Sumedang",
-   "kecamatan": "Tanjungsari",
+   "kecamatan": null,
    "desa": null,
-   "lat": -6.86782,
-   "lon": 107.79684,
-   "location_precision": "kecamatan",
+   "lat": -6.82475,
+   "lon": 107.98127,
+   "location_precision": "kab_kota",
    "event_time": null,
    "past": false,
    "event_age_days": null,
-   "first_reported": "2026-12-12T20:41:18+07:00",
+   "first_reported": "2026-12-13T12:13:00+07:00",
    "last_reported": "2026-12-13T12:13:00+07:00",
    "victims": {},
    "affected_entities": [
@@ -1154,455 +2297,21 @@
    ],
    "sources": [
     {
-     "name": "detikcom",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNcFNxM2RBQVlLZE9XaWt3WncwVFRnTXF1aFBOeDRMYnc2YjR4R0ZoMXBZcEROal9TZ01PNmJxS1lTSUxQQ05tUFJJeFpJdmlCREV0SllEcGpZT08zYlo2MjhSZEp1Snl2TExXQl91aHVyY1J2V0lmZzFKRjBtN2RjQk53Y3RiVzFhUThPdkFFc2drbkExcXhmQ1B2VHAySWNtX3M0dEZwWF96dmlHTGFSSmNESGEtbU85QlHSAboBQVVfeXFMTXBTcTNkQUFZS2RPV2lrd1p3MFRUZ01xdWhQTng0TGJ3NmI0eEdGaDFwWXBETmpfU2dNTzZicUtZU0lMUENObVBSSXhaSXZpQkRFdEpZRHBqWU9PM2JaNjI4UmRKdUp5dkxMV0JfdWh1cmNSdldJZmcxSkYwbTdkY0JOd2N0YlcxYVE4T3ZBRXNna25BMXF4ZkNQdlRwMkljbV9zNHRGcFhfenZpR0xhUkpjREhhLW1POUJR?oc=5",
-     "title": "Gudang Limbah Plastik Sumedang Ludes Terbakar, Kerugian Capai Miliaran",
-     "published": "2026-12-12T20:41:18+07:00"
-    },
-    {
-     "name": "Kilat",
-     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOOWpzcWhHYlR6amZZMFlsVXcxRUFjOU1XcmdFdFVTclhsdTEwcDAyTTZ5cEI3TlJkSGNoM052S1MwQ2dqbkw5QWhBSERObHRmdTZ5WXBTREdmZ25sTV9FLVNYQURjRDlPZEVvVmpPeFNKSzk5a2JhU2xrSGdYV1h5alQxWHhHSXBWNzd0OWZEVWhqVFZuTFVVRGc3eU1YZ3REdEhSR3FyZks0YlFFQkViMTBhS1ZDRHBxLVNWaFhFc0FWdVM4T1BfN3Rnc0xGbmFQSVZBa2g4cGjSAd4BQVVfeXFMT1pTM3Q3Q2ZhdFNIY3BTX3lESXlCd3JhYl92ZG56VkpUY056eUNoOHAtU2FEeEV3TDNhVThmTXRTY2ZfNTY4WUFOUjg5YmZEQ1MtVGE0Sm0yUHZDb3lxbWVTSDFmOFIxZUptOEZ2bTFWSmN0enhrVE5yeFpqUC1OYkxRNTNnZ0V0d1dmYkdHZlNDc292d0UyemdfTW5sbVpMWkFYSXFPN1MzU1hFdTBCczhGd1FyTXVLYzNQdDc2bmdDekxsODNmWFZETklwTUc4Y0pnUVh4RjZTaEhhbUNR?oc=5",
-     "title": "Pabrik Pengolahan Limbah Plastik di Tanjungsari Sumedang Terbakar, Diduga karena Korselting Listrik",
-     "published": "2026-12-12T21:04:34+07:00"
-    },
-    {
-     "name": "Harapan Rakyat",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQXJZZE1TSE5PMy1POXlES1dfVWMtanhpTkJDWjVscW9aSVZiQTVJTzZvMWhjZkp4MTRBMUxuc1k5NDgwakZsWlJBRmZ3TUxieWw4d00wd2Q4VGF0NUxtQjNzZ25zZlZ5c3lLanNHc2N5SDVReEExWjhLRjc1SG0zV3VaU0o1VGU1X2tWSDRESHRWSEVFeWtnVXNsLVYwQ01UcnpOMVRqY0tmcExIV3ZfMzB2RU5TNlRwaGdN?oc=5",
-     "title": "Pabrik Pengolahan Limbah Plastik di Sumedang Terbakar, Kerugian Ditaksir Miliaran",
-     "published": "2026-12-12T22:42:38+07:00"
-    },
-    {
      "name": "iNews.ID",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOc0R2NW9CX3BtckV3ZFI0ZXdkcnRWWTQtdndPSXJQTnp5OU85S2JKLW53RFR0MmZBNnZPMmhRQUhic0RtN19iTUltd2RHbmtCOTViTnBoc3ZTY0diUWJ5SXdaeDc3WEtDS2xsSDlTU2EtZE5tckVKQmUyMG5TdElBa0d6Tk1aLXlCaDJONTBiVVg5UC1feGwtOTVVUWxxclV6RDJrMjZJLXZUNmR1Z2c4YnVqRdIBuAFBVV95cUxOSmh3c1lIajNwTDlkeGw0Yng2WHJHR2U5dlY0S2M0OExXQkNQY3ZwSV8ySHVWM2UzV0tHOEJHa0tzWWF4ai1TcGViLWVWY0hEaHAxVkFhcmF4RnowQUVvdmJvV2JJX1cwVEp0MlBRZnVkRHVza01Wdm5qTHZmR2oxRTZjNWNtcWdoOU9hRWU3VG9SNUxjNkhUa3VqR3lzNXMxNnRYX0VxV2RzUU1PSmRPYjFqVWpEcFY1?oc=5",
      "title": "Kebakaran Pabrik Limbah Plastik di Sumedang, Kerugian Ditaksir Miliaran Rupiah",
      "published": "2026-12-13T12:13:00+07:00"
     }
    ],
-   "report_count": 4,
+   "report_count": 1,
    "extraction": "llm",
    "confidence": 0.95
   },
   {
-   "id": "8994c79c76",
-   "category": "kebakaran",
-   "subcategory": null,
-   "title": "Kunjungi Korban Kebakaran di Aren Jaya Bekasi Timur, Wali Kota Tri Adhianto Salurkan Bantuan Material Rp50 Juta",
-   "summary": "Pemerintah Kota Bekasi menyalurkan bantuan material sebesar Rp50 juta untuk korban terdampak kebakaran di Kelurahan Aren Jaya, Kecamatan Bekasi Timur, Kota Bekasi.",
-   "kab_kota": "Kota Bekasi",
-   "kecamatan": "Bekasi Timur",
-   "desa": "Aren Jaya",
-   "lat": -6.24214,
-   "lon": 107.01913,
-   "location_precision": "kecamatan",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T23:38:20+07:00",
-   "last_reported": "2026-12-13T09:03:00+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "permukiman",
-     "name": "Aren Jaya"
-    }
-   ],
-   "sources": [
-    {
-     "name": "Detik Perkara",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNamM2YTJUS0g1aWRnYlI2X3dJZURqcVE3a3gxejNZaVpORS1HUmxyWlBZMTRaaHVMOV9YSnNLVzgxVHpsUzQ3Y1NYNm5KT1dveV9sNFJDaTZHemowTXNDamZGcHZzOERpQ1dGSFdFdlp2eU9pRnRrSHFaRnRwQnZHOVI2M1VUM0hSTld4aUhFb3VRaTZqZWlRYlN4YUM4RzNCV0lYN0RDMWx5RkhlRXIxakJxMHlHUjA2dXh5eHdaSFhnMnNoTnFubDVaUFk?oc=5",
-     "title": "Wali Kota Bekasi Kunjungi Korban Kebakaran di Aren Jaya, Pemkot Siapkan Bantuan Awal Rp 50 Juta",
-     "published": "2026-12-12T23:38:20+07:00"
-    },
-    {
-     "name": "Pojok Bekasi",
-     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRVVlTHdEQlZJQnA3bDF2dTNGRG1JQzZSMGVkZnYxNkRjcmw0Y3lzakJzdUZqclJHaGprdmgxUXpWQS10bFRWRWtMbjZjckhuSmw1ZVhIZW1hZGh0aGlBTHBBZm82OEFHNVlhcXNxcGxZTWxaMTlmUzFHNTNKVDVVZi1lRHFOczlZcHFuTTJXT2lCdXEzai1DUEVIQlZfRWYzaFd6bXVrX3A4bjRfck5XOUpoSEJUZ2R1ZzFGbEEwYlZBVTJYMkxCX2UxQVBhSDJueW0tcVEwdXdvT3h3b0dUak5FM1U?oc=5",
-     "title": "Kunjungi Korban Kebakaran di Aren Jaya Bekasi Timur, Wali Kota Tri Adhianto Salurkan Bantuan Material Rp50 Juta",
-     "published": "2026-12-13T09:03:00+07:00"
-    }
-   ],
-   "report_count": 2,
-   "extraction": "llm",
-   "confidence": 0.8
-  },
-  {
-   "id": "baf22ee404",
-   "category": "infrastruktur",
-   "subcategory": "jembatan putus",
-   "title": "Jembatan Kandanghaur Ambruk – Video",
-   "summary": "Jembatan di Kecamatan Kandanghaur, Kabupaten Indramayu ambruk, menimbulkan potensi kerusakan dan gangguan lalu lintas.",
-   "kab_kota": "Kabupaten Indramayu",
-   "kecamatan": "Kandanghaur",
-   "desa": null,
-   "lat": -6.35666,
-   "lon": 108.0949,
-   "location_precision": "kecamatan",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-13T09:00:00+07:00",
-   "last_reported": "2026-12-13T09:00:00+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "jalan_jembatan",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "Radar Cirebon Televisi",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8yZjljZkFScVRMRzJ5dUZOai00M3RGd3AzZkJFR3pybERyMUR1bE50Y0RzWmFGTmlZWVIzc1ZqRS04VWhxTHU0MGFtWUVsT29zOEc5UjczcEtDSjdEX0Q4WWdUZkdYM1VfWWxrRjhLeVBpaEdleGtOY1dfVmlTQQ?oc=5",
-     "title": "Jembatan Kandanghaur Ambruk – Video",
-     "published": "2026-12-13T09:00:00+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.8
-  },
-  {
-   "id": "c736489416",
+   "id": "16b35e6b3f",
    "category": "gempa",
    "subcategory": null,
-   "title": "Gempa Magnitudo 4,3 Guncang Selatan Pangandaran, Warga Sempat Panik dan Berhamburan Keluar Rumah",
-   "summary": "Gempa magnitude 4,3 mengguncang wilayah selatan Pangandaran pada 13 Desember 2026, menyebabkan kepanikan warga yang berhamburan keluar rumah.",
-   "kab_kota": "Kabupaten Pangandaran",
-   "kecamatan": null,
-   "desa": null,
-   "lat": -7.63564,
-   "lon": 108.51859,
-   "location_precision": "kab_kota",
-   "event_time": "2026-12-13T06:26:01+07:00",
-   "past": false,
-   "event_age_days": 0,
-   "first_reported": "2026-12-13T06:26:01+07:00",
-   "last_reported": "2026-12-13T08:58:26+07:00",
-   "victims": {},
-   "affected_entities": [],
-   "sources": [
-    {
-     "name": "Kabar Pangandaran",
-     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQOHpMM1cxc21BR0pIcHJiMFVKOGpIeDNtU2pPS3ByLUVlcXdtODJQN2hmSlZOVGVhY1dGS29UZkZqM04xd21Ic3NodTB1ekU2QWlnbmJ4bmxHdTJjVVJzaWJHRWxHSkZUOVhRRXlBVmVuRFRIb0V3Y09TV2pEdnVjUlVZS04xQzhiQy1Bb0g0SWtPcTZxaktoUUFQLWg4RFU1M2x2dk1LQUV6YjcyVEVWcmdKRlhTNU5hSkdyaUlHX2FxNGdHWWxIdUctZWtGUDlKMEdrcDJ1SmJiM3BRYUtidFBXWThfaUdVb0Ntd3pDWG15MWZ5VlhkNjlTX2UxOGhO?oc=5",
-     "title": "Gempa Magnitudo 4,3 Guncang Selatan Pangandaran, Warga Sempat Panik dan Berhamburan Keluar Rumah",
-     "published": "2026-12-13T06:26:01+07:00"
-    },
-    {
-     "name": "Kabar Priangan",
-     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOWGRlWmlrMzRaZUxkc2hPV2p4cFhZUDlJbWZadG1ITEUwUExYUlFLZlRjUmwtMXNGMWhkR0ttamF0OEZWNjFPSmtqdHZwNlRMMmVUWWFGMU02Rm9HYlhWbk81eDc0b0V3ODdXd2daV2JJSnNzV3Q0OFZvbmpoX1ZoY3B5cnBWdVFzdk94aHd1UUNSMmNDQm5CU2JPUjVwVDQtTVhXalJCTDZZemw4NDZ4LXR6dV9jb2RkQkt2NWR1SUo2THFkMFNYRmNsbm5oam5SWmJaYmZLRG5vYjczZ2RrYm83cFJkZEZmRG9pNWR3?oc=5",
-     "title": "Pangandaran Kembali Ramai Wisatawan Minggu Pagi Ini, Usai Gempa Magnitudo 4,3 SR Kemarin",
-     "published": "2026-12-13T08:58:26+07:00"
-    }
-   ],
-   "report_count": 2,
-   "extraction": "llm",
-   "confidence": 0.98
-  },
-  {
-   "id": "708143afe0",
-   "category": "angin",
-   "subcategory": null,
-   "title": "47 Rumah Rusak Diterjang Puting Beliung di Caringin Sukabumi, Sejumlah Warga Terpaksa Mengungsi",
-   "summary": "47 rumah rusak diterjang puting beliung di Kecamatan Caringin, Kabupaten Sukabumi, menyebabkan sejumlah warga terpaksa mengungsi.",
-   "kab_kota": "Kabupaten Sukabumi",
-   "kecamatan": "Caringin",
-   "desa": null,
-   "lat": -6.85057,
-   "lon": 106.88166,
-   "location_precision": "kecamatan",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-13T08:15:00+07:00",
-   "last_reported": "2026-12-13T08:15:00+07:00",
-   "victims": {
-    "houses": 47
-   },
-   "affected_entities": [
-    {
-     "type": "permukiman",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "Media Pakuan",
-     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNemJ1ZEx4MUdRYWNUcmo3dk5HazVkeFVMX0RhN2NwTGgzejQ0NXV2b0ZoWWFVZUZJZWZCcnczTVlHa3A5RU1tMWV2NHNTZEM4b0hocWRQdWd0dFpCWlUwelcwckxlT05ldnpUczJiMkpOVjZRRmRINVl4bHpNcFo3SnpPdHhFZk1mcC1yN01ob0ZyWHBJanVCYkJCODF5a1U2TWdUMkEyZXJyeW5LN3NiZU82YjQ5Ty0wMk5fTzE0eU9uTUREaVdBckl0eExqd0ptdVZIbktKTktHS1hMWjB4YlRUdDM3X3NidWd3Sjk5Rk1rbzg?oc=5",
-     "title": "47 Rumah Rusak Diterjang Puting Beliung di Caringin Sukabumi, Sejumlah Warga Terpaksa Mengungsi",
-     "published": "2026-12-13T08:15:00+07:00",
-     "victims": {
-      "houses": 47
-     }
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.9
-  },
-  {
-   "id": "444ec30323",
-   "category": "infrastruktur",
-   "subcategory": "bangunan runtuh",
-   "title": "Miris! Bangunan SDN Palasari Sukabumi Lapuk, Satu Ruang Kelas Ambruk dan Tiga Terancam",
-   "summary": "Bangunan SDN Palasari di Kabupaten Sukabumi mengalami kerusakan parah dengan satu ruang kelas ambruk dan tiga ruang lainnya terancam ambruk.",
-   "kab_kota": "Kabupaten Sukabumi",
-   "kecamatan": null,
-   "desa": "Palasari",
-   "lat": -7.07632,
-   "lon": 106.70757,
-   "location_precision": "kab_kota",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-13T07:15:00+07:00",
-   "last_reported": "2026-12-13T07:15:00+07:00",
-   "victims": {
-    "houses": 1
-   },
-   "affected_entities": [
-    {
-     "type": "sekolah",
-     "name": "SDN Palasari"
-    }
-   ],
-   "sources": [
-    {
-     "name": "Media Pakuan",
-     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZ0s1WTlVaWQxdlZjOWl6Zkt2QmdBVjVHdnkxcTJ2SU5UZjNiQ0U1VFFaTklTY2ZINS13R0stMDd5TjFlRjlNbV91RDlRMkZPS29oQXFwTVBMZGRkNjdTWDN3VFladFZyLU5fZXVrMmFZNXdldXFBbE9JUTFKYUF2VHRNWkpmOUpJbUpERkN6MFE4MDVMOWZGXzFpOUlGYldkMTlYS2dvazRnbGVOVnhIdnNPZHh6ZWZFd0hLVTdQNnM5Y0pwbXNMVkRLTlItTnI5cWUzNERrUDNWN1FxYUNqT2lzRHh6UQ?oc=5",
-     "title": "Miris! Bangunan SDN Palasari Sukabumi Lapuk, Satu Ruang Kelas Ambruk dan Tiga Terancam",
-     "published": "2026-12-13T07:15:00+07:00",
-     "victims": {
-      "houses": 1
-     }
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.9
-  },
-  {
-   "id": "73f1ab4af4",
-   "category": "longsor",
-   "subcategory": null,
-   "title": "BPBD Ciamis segera melakukan kajian kondisi daerah longsor di Cipaku",
-   "summary": "Longsor di Dusun Cicurug, Desa Mekarsari, Kecamatan Cipaku, Ciamis pada 9 Desember 2026 menimbulkan dua korban tewas dan empat rumah rusak berat, serta satu pabrik tahu terancam.",
-   "kab_kota": "Kabupaten Ciamis",
-   "kecamatan": "Cipaku",
-   "desa": "Mekarsari",
-   "lat": -7.23335,
-   "lon": 108.36248,
-   "location_precision": "kecamatan",
-   "event_time": "2026-12-09",
-   "past": false,
-   "event_age_days": 3,
-   "first_reported": "2026-12-12T19:00:00+07:00",
-   "last_reported": "2026-12-13T06:19:00+07:00",
-   "victims": {
-    "dead": 2,
-    "houses": 4
-   },
-   "affected_entities": [
-    {
-     "type": "desa",
-     "name": null
-    },
-    {
-     "type": "rumah",
-     "name": null
-    },
-    {
-     "type": "pabrik",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "Alonesia",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQjlmX3hBcEpEbHNyX21OM3NleTFrblItdnFxcWJZeWVHM19qOHZkUS1PTkoyb2p2NVpzcXIzaTBnZF84Y0kzc2RKSkw0Y21MT24ycmcwREp5SHBOY2ZZNV9WeURkdXJxRVpkQ2t1aUVjeHR2c05tMlVKcWcxQy13ekt3QUJRUmU5Wk4tV3dKVlVMYUhqck95TmRXXzVQS2lXVXhOS1BKb1VhZ3hBQm5ZSmVmdWlfSER1NGJWbkk5bjVfYlFkTnJj0gHMAUFVX3lxTE55RHJtdU1WbHlQVVIzOHpHXzVNaUR5ckFSMy11ZVJndWRuakFTSWVxeFZvQ3RVb20yZkFUeUpRamo1aVk3RW1zTFRybGQwZkh3MkRzM1JEUzZmTTN5a2R4TGdNX3JxUENMTHI3T0JVZXQ2NTk1NXc1VHBlSzdOQkdqZVVXaDB1V2gxYnBpT3FpVUwzb3lyM21fcnY1Z2hWX2t3VlBtODZad1haTndDX29NUFI5eVBwQVFwMFJ2MFV1cllQcncyZVQ2QVp0Nw?oc=5",
-     "title": "BPBD Ciamis Kaji Lokasi Longsor Cipaku, Dua Warga Tewas dan Empat Rumah Rusak Berat",
-     "published": "2026-12-12T19:00:00+07:00",
-     "victims": {
-      "dead": 2,
-      "houses": 4
-     }
-    },
-    {
-     "name": "ANTARA Jawa Barat",
-     "url": "https://jabar.antaranews.com/berita/724623/bpbd-ciamis-segera-melakukan-kajian-kondisi-daerah-longsor-di-cipaku",
-     "title": "BPBD Ciamis segera melakukan kajian kondisi daerah longsor di Cipaku",
-     "published": "2026-12-12T19:06:55+07:00",
-     "victims": {
-      "dead": 2,
-      "houses": 4
-     }
-    },
-    {
-     "name": "Inilahkoran.id",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPakcxZGtGWnhTM2Q3cVY5NjRxcG9MdGwzalZSWnJIQjZWck4zTWFQMjVJQTloS1EzaFVTQkNrck1wN0dQUGFBYTZNVHFwUHotd0RETVZGSFp4TTJnbWxJMGRwUWFzR29peUxzaFV4RE9EMmhDSnh3R1gyRkd0U1o4TlluSTA2WU90ckg0cWk1bGowTW8wTnBZdzk1elpWZ2ZsZ1NnRDFHV2tqcUFLVGc?oc=5",
-     "title": "BPBD Ciamis Kaji Lokasi Longsor di Cipaku, Empat Rumah Rusak Berat Bakal Direlokasi",
-     "published": "2026-12-12T19:20:04+07:00",
-     "victims": {
-      "houses": 4
-     }
-    },
-    {
-     "name": "Tribunjabar.id",
-     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOVkpUQW5ieDJkd1VMMDZBN0xQWU90Yy14dTlOZEQ3U0gtcWNTNjBhMGpYUVJqcUJ2cHM4Z29rUEZ0N1BYWUJ0RHgwel9ZdXptaDgzekkzQndfMkhfYkNpZkhFYWIzRVh2ZmVRczU0WHRLRkRjMnl1UUxPOF9tZTNVbG0xODBjR0c3UmFMZ2ZlVjR5RVlMOXF5ZWNwalp6TEFOeGNjUnlPcXlCaFppRG8xZXppQ2J5WF9aMUR5bHZJQWJRc1VMdXJybWNYVDdsSUstRllkRW9TcnpyOUJ6em9Z?oc=5",
-     "title": "SAKSI KATA: Kisah Pilu Sapri Korban Longsor Cipaku Ciamis: Rumah Rata dengan Tanah, 2 Kerabat Tewas",
-     "published": "2026-12-12T21:19:27+07:00"
-    },
-    {
-     "name": "WestJavaToday.com",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSnN2Q0xFWkdHM3VReHN3cWV2R253SWhiUEFNQ1hSQzRWeV9FTDBkSEJEa3BkdFNEUE5EM3lSV2tURjFBYjFndndWZ184NElJSldCVmd1N3RhaXBOZmpFVmk2b19Xak9ucW1OVUVkdTYyX29LV1Rhdi02MGN4d3pjWTJlbEgxOWZNUW0tb005emZVWEVpYkNlNXJ2SHpnSXJ0YXg2NkFXYml4RjFP?oc=5",
-     "title": "BPBD Ciamis Segera Kaji Zona Longsor, Empat Rumah Rusak Berat Harus Dikosongkan",
-     "published": "2026-12-13T06:19:00+07:00",
-     "victims": {
-      "houses": 4
-     }
-    }
-   ],
-   "report_count": 5,
-   "extraction": "llm",
-   "confidence": 0.98
-  },
-  {
-   "id": "2e63eda785",
-   "category": "kebakaran",
-   "subcategory": null,
-   "title": "Kebakaran Toko Material di Cipayung, Dua Bangunan Usaha Ludes Dilalap Api",
-   "summary": "Kebakaran terjadi di toko material di Cipayung, Kota Depok, mengakibatkan dua bangunan usaha ludes dilalap api.",
-   "kab_kota": "Kota Depok",
-   "kecamatan": "Cipayung",
-   "desa": null,
-   "lat": -6.4297,
-   "lon": 106.80283,
-   "location_precision": "kecamatan",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-13T06:17:23+07:00",
-   "last_reported": "2026-12-13T06:17:23+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "pabrik",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "TINTAHIJAU.com",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWmhscURQNXlBX2F3Mmc4TW5CYnExb2kzQ2dsSlVnTjRNZnBtZVlVdHBxSDFrX1pNTjV6dXByN2FYdy1MN0EyMWZ3NTIxTlRILXhNM19aVUxlUUV2NDBuLXBUTjhvR0hWT0xDa21Mb05ValFJQkdrODVOaTJjdFlZQmZkMDQyUE9JOVJkZElqUHlIU2tTYXl5eUFMdVo2SHk5UXl2bXVPVlNYbzhncGIwTUtn?oc=5",
-     "title": "Kebakaran Toko Material di Cipayung, Dua Bangunan Usaha Ludes Dilalap Api",
-     "published": "2026-12-13T06:17:23+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.9
-  },
-  {
-   "id": "d417af0a9c",
-   "category": "angin",
-   "subcategory": null,
-   "title": "Polda Jabar Matangkan Pengamanan Nataru 2026, Cuaca Ekstrem Jadi Perhatian",
-   "summary": null,
-   "kab_kota": null,
-   "kecamatan": null,
-   "desa": null,
-   "lat": null,
-   "lon": null,
-   "location_precision": null,
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-13T05:30:53+07:00",
-   "last_reported": "2026-12-13T05:30:53+07:00",
-   "victims": {},
-   "affected_entities": [],
-   "sources": [
-    {
-     "name": "KAPOL.ID",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPOUVOYnVWcFI0RFBDYzNQTUVRVlBiOC1SUDhuVDgzWXpjdEd2Zy1mUXdFR1RRMXJCWXFjNHRiajFndWxEWmIyWUtWVWpVTVJ3TzBSX0ZUUWI4alZkaW9EWk45RzBBZFFrS0JCZ1p6Zmx6QTZXQjltc05VNXVZcHFMM3VvU0xVV1ZtNV8wdlZrbV80RWJGSUE?oc=5",
-     "title": "Polda Jabar Matangkan Pengamanan Nataru 2026, Cuaca Ekstrem Jadi Perhatian",
-     "published": "2026-12-13T05:30:53+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "rules",
-   "confidence": 0.4
-  },
-  {
-   "id": "d2d6a3b9ae",
-   "category": "kebakaran",
-   "subcategory": "permukiman",
-   "title": "Rumah Sekaligus Toko di Telagasari Karawang Terbakar Sabtu Malam, Damkar Berjibaku Padamkan Api",
-   "summary": null,
-   "kab_kota": "Kabupaten Karawang",
-   "kecamatan": "Telagasari",
-   "desa": null,
-   "lat": -6.26999,
-   "lon": 107.4137,
-   "location_precision": "kecamatan",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T23:46:31+07:00",
-   "last_reported": "2026-12-12T23:46:31+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "pasar",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "Delik Jabar",
-     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQcHRNd3NtSklmQk41Umh4VGFydlJFZy1MQ2hFZ0l4RkloNkhYaFo0TXVmeC1oeXpIeHZQMXpDTzJ3V2xaMHdEVmRMMFBHOThDWkw5Z0kwV21FdTVNdjgzTVh0aDZzTzdDRFV6RHZaVUZuQXY3WmphbVVSa18tTXFHY000b0JVdlVjMVc2ejlMS1JmaEw3UnVMZUdiMnEzQnlMREpSOTE5eUI5Uy00aXZmbFR0QzlEcEZlcVhsbFRKdGxqanJMcWNNR0pfZ3hXbnpLUmFKOU1iaFpNV0lq0gHiAUFVX3lxTE1FUENuMjVpanBsTGZxdy1UY1lyUzBWS05oNTMzUWN1R1p3bFRzbTRQV3l2TFRobzFsZkwwX3ZwYmxIcUNRSlRDeVF5QmRkMmIyVHFHQ0xLa0pUQ3dSb1FWb2NqdHo5ZlcwN3ZldjF0bTN1TVVWaFFVUUttc2tMaFhPZDA5WTJFdGRkbjltOUFTLTloU2JrVldjN2VQWUZ2Nk45UjY1eUs0RWRuWHlzNTdnR20tb3BwQW4zcktPaDJyVE1wR1Qtb0RZU0hKZmY5QnQwRGd2dkgzZ0ZHeXVDNk0xSXc?oc=5",
-     "title": "Rumah Sekaligus Toko di Telagasari Karawang Terbakar Sabtu Malam, Damkar Berjibaku Padamkan Api",
-     "published": "2026-12-12T23:46:31+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "rules",
-   "confidence": 0.4
-  },
-  {
-   "id": "e523f754cf",
-   "category": "gempa",
-   "subcategory": null,
-   "title": "Gempa Magnitudo 3,6 Guncang Wilayah Kabupaten Kuningan dan Tasikmalaya",
-   "summary": null,
-   "kab_kota": "Kabupaten Kuningan",
-   "kecamatan": null,
-   "desa": null,
-   "lat": -7.00338,
-   "lon": 108.55981,
-   "location_precision": "kab_kota",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T23:40:53+07:00",
-   "last_reported": "2026-12-12T23:40:53+07:00",
-   "victims": {},
-   "affected_entities": [],
-   "sources": [
-    {
-     "name": "Tribratanews",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQeWVRaXZhZW0xemlSWWp0TldCdWtfN19MWGNKanNKci1vekVnSnFWaDFDNFZqaVR2SEVoUDBTWU9jbmZqUzcyYll4SW44ZzVSb3F1LVdBNmp4eTJmbVp5TjIwWG1VRzNlUGxrZ2xSU3ktVnllVTJ3ZkEyMXZTVDN0RGFzemRXSkN2UlBMWGdabVRJeDFNb0lha3EyNTR3MXNYR1NiRWUtTVRrMGFNLW1WTQ?oc=5",
-     "title": "Gempa Magnitudo 3,6 Guncang Wilayah Kabupaten Kuningan dan Tasikmalaya",
-     "published": "2026-12-12T23:40:53+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "rules",
-   "confidence": 0.4
-  },
-  {
-   "id": "7ad4e8bdb2",
-   "category": "longsor",
-   "subcategory": null,
-   "title": "BMKG Peringatkan Hujan Lebat dan Petir di Cianjur, Warga Diminta Waspadai Banjir dan Longsor",
+   "title": "Polresta Magelang Kirim Bantuan Logistik Bantu Korban Gempa Cianjur",
    "summary": null,
    "kab_kota": "Kabupaten Cianjur",
    "kecamatan": null,
@@ -1613,462 +2322,21 @@
    "event_time": null,
    "past": false,
    "event_age_days": null,
-   "first_reported": "2026-12-12T23:21:13+07:00",
-   "last_reported": "2026-12-12T23:21:13+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "desa",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "detiksatu.com",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVlZkZllSQnBpVWRKT20yajI3U2wwTkx4eXZIYUZ4MEpnUmY1Ykc2aXJYOVFUOHlNaTItYzZGTVdxc2VjeUlCb0Nkd0RFa0JLX3Rzd2RvWDdlQXpxUmhoOFFxT2p5Y25BaFV4b1RmQ2dLcXpCVURyZ1dfSDVnZDVRSUtnMA?oc=5",
-     "title": "BMKG Peringatkan Hujan Lebat dan Petir di Cianjur, Warga Diminta Waspadai Banjir dan Longsor",
-     "published": "2026-12-12T23:21:13+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "rules",
-   "confidence": 0.4
-  },
-  {
-   "id": "f2ffbfe200",
-   "category": "longsor",
-   "subcategory": null,
-   "title": "Empat Rumah dan Satu Pabrik Tahu di Ciamis Terancam Longsor, BPBD Lakukan Koordinasi",
-   "summary": null,
-   "kab_kota": "Kabupaten Ciamis",
-   "kecamatan": null,
-   "desa": null,
-   "lat": -7.29025,
-   "lon": 108.42865,
-   "location_precision": "kab_kota",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T23:01:33+07:00",
-   "last_reported": "2026-12-12T23:01:33+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "pabrik",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "LINGKAR.news",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOalpfa21IMHBtblhKV0NoS1JLUFR3VXhXNVFXQkFVelZubmFNa0diZ0daQWJ0T284UGpxWGFaaWJ3NnVESmI2WlNRUFJSZTVTcTFQWllJREVuWi1mQjhDdVZBNjJiM21QOGpIaE9xdnRaYkdWZVpwZzN2ZDJLYVNrbjZZejFvaE1KN1FWZWZ4bDdzV2VIYkdmaEEybjFXUEJmQ3BodVZ5TkFjcWZfc2toeQ?oc=5",
-     "title": "Empat Rumah dan Satu Pabrik Tahu di Ciamis Terancam Longsor, BPBD Lakukan Koordinasi",
-     "published": "2026-12-12T23:01:33+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "rules",
-   "confidence": 0.4
-  },
-  {
-   "id": "a22aa04495",
-   "category": "kekerasan_seksual",
-   "subcategory": null,
-   "title": "Hampir 2 Bulan Mandek, Aduan ke KSP Bikin Kasus Kekerasan Seksual Remaja di Sukabumi Bergerak dalam 5 Jam",
-   "summary": null,
-   "kab_kota": "Kabupaten Sukabumi",
-   "kecamatan": null,
-   "desa": null,
-   "lat": -7.07632,
-   "lon": 106.70757,
-   "location_precision": "kab_kota",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T20:51:30+07:00",
-   "last_reported": "2026-12-12T20:59:00+07:00",
+   "first_reported": "2026-12-13T10:47:40+07:00",
+   "last_reported": "2026-12-13T10:47:40+07:00",
    "victims": {},
    "affected_entities": [],
    "sources": [
     {
-     "name": "KUMBANEWS.COM",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPLXdDTjJNTmlLQXhleG92d19YdkdQVnBTcm9zd000X0RoM05qcGlKNTJ0ckc5b0dyU0RxNlhNRUh0LTdtSVYxR2pkMUFNdWptWWJ2V0ZtVmNzSTdpVDd6ZE81TTJ0dno1Zkg0cjZCYUFXRUVHa1Bfa3Z0UWYxVk9EYnZPaG9NMVZKTDM0TnVEMjNHcERXR2Y5aGx5ZGM0OUhVZ1VxSTZtX0MxZjM2b1FLNFFTTGFuaE9JNGR2eV9ONFR6OVN1OUE?oc=5",
-     "title": "Hampir 2 Bulan Mandek, Aduan ke KSP Bikin Kasus Kekerasan Seksual Remaja di Sukabumi Bergerak dalam 5 Jam",
-     "published": "2026-12-12T20:51:30+07:00"
-    },
-    {
-     "name": "Sukabumi Update",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQVXQ1QjBtV2gxRmNiMU9sMGlDd0Y0R1VwaDF1VmhOeU5Nak5nTzdhRmZNVmxBWVVjekFobmFIejMyTUdhNDZxUGpSdm90bXpBeXRYNVlNYUt6azhUNjZDSElDWVhxNWdqVlZxOFJhYmI1elpuTUJRWXZnSDlySHB4a3pVajJqcnpXV1Rib1ZILW9KRVdBVjVNUFl4Rk5IdjNZZG1sOGdacDhMcVhXOXM5bXQzeWVQVTFvZFg2Z2JuRzlSZVlQWTJvSzQtQmR5ODVOYUpz0gHTAUFVX3lxTFBVallPRUdSRWU3UmpfeWptR1l5dTJQT3hUOUJ0VDJJcUx3dWlqekxNQjhCOVR4c3VMOVEzY0dCREt3Z1RTY2prVlBUOUJwZWV5RHlKM2tGZzVLVzFsaVdjekthSzN4MEVHd2FYX1lNdjRXOUZyTXB3ZVdfREpnZEc1S3FrajI3clhQNFFCX0ZWXzN1R2Ftd004U0RJYUVXRWxMMTZSOS1LbzdNQjg5VmdObmZCbkkzRXl3UmpuRjhlaXNiV2JQdGQ5VmN0eUpOZHdoRW8?oc=5",
-     "title": "KSP Kawal Kasus Kekerasan Seksual Remaja 15 Tahun di Sukabumi, 2 Tersangka Langsung Ditahan",
-     "published": "2026-12-12T20:59:00+07:00"
-    }
-   ],
-   "report_count": 2,
-   "extraction": "rules",
-   "confidence": 0.4
-  },
-  {
-   "id": "ff1dafec26",
-   "category": "banjir",
-   "subcategory": null,
-   "title": "Banjir Pangandaran Menuntut Penanganan Terpadu dari Drainase hingga Sungai",
-   "summary": "Banjir terjadi di Kabupaten Pangandarian dengan genangan berulang di kawasan permukiman dan objek wisata Pantai Pangandarian, membutuhkan penanganan terpadu dari drainase hingga sungai.",
-   "kab_kota": "Kabupaten Pangandaran",
-   "kecamatan": null,
-   "desa": null,
-   "lat": -7.63564,
-   "lon": 108.51859,
-   "location_precision": "kab_kota",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T20:16:52+00:00",
-   "last_reported": "2026-12-12T20:16:52+00:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "permukiman",
-     "name": null
-    },
-    {
-     "type": "objek_wisata",
-     "name": "Pantai Pangandaran"
-    }
-   ],
-   "sources": [
-    {
-     "name": "Lintas Priangan",
-     "url": "https://lintaspriangan.com/priangan-timur/berita-pangandaran/banjir-pangandaran-berita-pangandaran-131226/",
-     "title": "Banjir Pangandaran Menuntut Penanganan Terpadu dari Drainase hingga Sungai",
-     "published": "2026-12-12T20:16:52+00:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.8
-  },
-  {
-   "id": "5c87abbb1b",
-   "category": "tawuran",
-   "subcategory": null,
-   "title": "Geng Motor Diduga Lempari Sejumlah Mobil di Ciamis, Kaca Truk Pecah",
-   "summary": null,
-   "kab_kota": "Kabupaten Ciamis",
-   "kecamatan": null,
-   "desa": null,
-   "lat": -7.29025,
-   "lon": 108.42865,
-   "location_precision": "kab_kota",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T19:24:36+07:00",
-   "last_reported": "2026-12-12T19:24:36+07:00",
-   "victims": {},
-   "affected_entities": [],
-   "sources": [
-    {
-     "name": "Insiden 24",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQ2RMb05zRDlzMmlDTnQ2Q0RCeHB5bTNLUzdwaDdwRjVPSmRiZmtHNk1ncXo3dVhfVjV6bUZhRFJkRzJVQ3J5WUxRX3VFNXhzSkd1SmNKTTFXRjMyWS1EdGZfQ2FLUnRPUWI4ZWdYR29Tc1BZTmtTTEZ0ZS1SMGNObnBtbTVXS1dLOEpZUlRoY3FxRVB5TUZrd3pnX3VmY2s1clEzVzlfWWt5enJVYU02NNIBtgFBVV95cUxOTXJXeTdMaS1Zd1JnUnZoRFdHWF9WVVdGQ0ZaSmlnQ1hmMm4wYWtYekxvS0lMOGJ3NzNTaWRSVWhZTWNDR2t0dHpqQVY5VFkyWGlHNXc3aGNPRDBTWjBONTlpaGdQUlhtbUVrZ2VVa2g1akhNdVBkbkpuTTVIamt2cHJVZ0RfOHZQRlZlajdEdGJoZDRuX3h1QUlZX2N2dUxKTlItVUdMTHpNOVY0VmxRRjZ3S0RDQQ?oc=5",
-     "title": "Geng Motor Diduga Lempari Sejumlah Mobil di Ciamis, Kaca Truk Pecah",
-     "published": "2026-12-12T19:24:36+07:00"
+     "name": "Tribratanews",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORGZOd2J1a05hS0tGYnM3WXZXcU83UzB6d0IzcE5JYTJjTTBvWWRXTGc4QVJXVm14b1k1eHFqcHJ5U2pBWmY3VDNpbks5T0g2bFZfTmR1WndEazk3VE1SUURMdU5oM0xCMHJ1aFhUTmlHSzFTdGs4MVlXSXNpTDZsblVYV3R2UHRPaUxlUTkzc1BOSWhncnhZd3d4Q1RkM1NuZFAta1VfWDg1RkN0?oc=5",
+     "title": "Polresta Magelang Kirim Bantuan Logistik Bantu Korban Gempa Cianjur",
+     "published": "2026-12-13T10:47:40+07:00"
     }
    ],
    "report_count": 1,
    "extraction": "rules",
    "confidence": 0.4
-  },
-  {
-   "id": "8ca6f7f884",
-   "category": "longsor",
-   "subcategory": null,
-   "title": "Hujan Deras Bikin Tanah Bergerak di Cikelet Garut, Empat Rumah Terancam dan Jalan Nyaris Putus",
-   "summary": "Hujan deras pada 1 Desember 2026 menyebabkan longsor dan pergeseran tanah di Kecamatan Cikelet, Kabupaten Garut, mengancam empat rumah dan merusak jalan desa hingga hampir amblas.",
-   "kab_kota": "Kabupaten Garut",
-   "kecamatan": "Cikelet",
-   "desa": null,
-   "lat": -7.55322,
-   "lon": 107.69636,
-   "location_precision": "kecamatan",
-   "event_time": "2026-12-01T15:30:00+07:00",
-   "past": true,
-   "event_age_days": 11,
-   "first_reported": "2026-12-12T19:14:03.636397+07:00",
-   "last_reported": "2026-12-12T19:14:03.636397+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "rumah_ibadah",
-     "name": null
-    },
-    {
-     "type": "jalan_jembatan",
-     "name": "Jalan Cibogo"
-    },
-    {
-     "type": "jalan_jembatan",
-     "name": "Jalan Cisubang"
-    }
-   ],
-   "sources": [
-    {
-     "name": "iNews Garut",
-     "url": "https://garut.inews.id/read/734552/hujan-deras-bikin-tanah-bergerak-di-cikelet-garut-empat-rumah-terancam-dan-jalan-nyaris-putus",
-     "title": "Hujan Deras Bikin Tanah Bergerak di Cikelet Garut, Empat Rumah Terancam dan Jalan Nyaris Putus",
-     "published": "2026-12-12T19:14:03.636397+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.98
-  },
-  {
-   "id": "eab518cf37",
-   "category": "banjir",
-   "subcategory": null,
-   "title": "Viral Ibu Pengendara Motor Nyaris Terseret Derasnya Banjir di Depan Terminal Ledeng Kota Bandung",
-   "summary": "Seorang ibu pengendara sepeda motor nyaris terseret derasnya arus banjir di depan Terminal Ledeng, Kota Bandung.",
-   "kab_kota": "Kota Bandung",
-   "kecamatan": "Cidadap",
-   "desa": "Ledeng",
-   "lat": -6.86362,
-   "lon": 107.60619,
-   "location_precision": "kecamatan",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T18:35:58+07:00",
-   "last_reported": "2026-12-12T18:35:58+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "jalan_jembatan",
-     "name": "Jalan di depan Terminal Ledeng"
-    }
-   ],
-   "sources": [
-    {
-     "name": "TribunWow.com",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdzlOUlRKdkdWSjc5ZmNxNjUyd3VGMXFQRWJJWWI5aFlFRC05WVpueGFPcDNTb05BMW55dy0xekRLZFIza3hMZFVDQzdpam9oUlhOVlRJZWxwRWRQNnIxcTVrVU5QYWk3M0QweUh4U3NYbmM0OHVsS180N2h0aGhsWlh0dHlpamQ5ZldaRURDdHp2YTBsME9pYzdWZFY1Q211VEdwWXRBZ3pkckUwYkdGcDZFWjZwVkxiSTRZMm5WUXhRbHpzY3AxU3gwNUptTV9k?oc=5",
-     "title": "Viral Ibu Pengendara Motor Nyaris Terseret Derasnya Banjir di Depan Terminal Ledeng Kota Bandung",
-     "published": "2026-12-12T18:35:58+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.7
-  },
-  {
-   "id": "efd32a2e2f",
-   "category": "tawuran",
-   "subcategory": null,
-   "title": "Remaja 15 Tahun Asal Rancabungur Bogor Tewas Diduga akibat Tawuran di Kemang, Keluarga Minta Pelaku Ditangkap",
-   "summary": null,
-   "kab_kota": "Kabupaten Bogor",
-   "kecamatan": "Rancabungur",
-   "desa": null,
-   "lat": -6.52168,
-   "lon": 106.71369,
-   "location_precision": "kecamatan",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T18:30:00+07:00",
-   "last_reported": "2026-12-12T18:30:00+07:00",
-   "victims": {},
-   "affected_entities": [],
-   "sources": [
-    {
-     "name": "Hallo Bogor",
-     "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPdEg4VV81anA5VHk4RnBoNTUyLTZ2XzdyRkJ0N0lrZ1k1eC1yNFZhd1BkTVVIaWJibkdYUzZlNS1LYlFMUTI4dl9wYkowSjFxaUYtOFVTUnBjYnBpeWpodDNpU0FhcERwdGh0MXN4MVpGR1BYQ1NXMmNabkkxY29IYW1lMDlHOGp2Y0xPQkhydHlTYzQ3REpKNVVMNGhCdXRGSmNxOWI4Sl93d2tLd3pIRnYybGhQbThHVkFmM0Ywb0RPcmhhalI1RzJHVGxaWll0YXg3R2RWbGpBcnBNZ3JzSExwbW50RUgyNG1fYzdnWdIB7wFBVV95cUxPdEg4VV81anA5VHk4RnBoNTUyLTZ2XzdyRkJ0N0lrZ1k1eC1yNFZhd1BkTVVIaWJibkdYUzZlNS1LYlFMUTI4dl9wYkowSjFxaUYtOFVTUnBjYnBpeWpodDNpU0FhcERwdGh0MXN4MVpGR1BYQ1NXMmNabkkxY29IYW1lMDlHOGp2Y0xPQkhydHlTYzQ3REpKNVVMNGhCdXRGSmNxOWI4Sl93d2tLd3pIRnYybGhQbThHVkFmM0Ywb0RPcmhhalI1RzJHVGxaWll0YXg3R2RWbGpBcnBNZ3JzSExwbW50RUgyNG1fYzdnWQ?oc=5",
-     "title": "Remaja 15 Tahun Asal Rancabungur Bogor Tewas Diduga akibat Tawuran di Kemang, Keluarga Minta Pelaku Ditangkap",
-     "published": "2026-12-12T18:30:00+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "rules",
-   "confidence": 0.4
-  },
-  {
-   "id": "f4a076daa7",
-   "category": "kebakaran",
-   "subcategory": null,
-   "title": "Kantor Desa di Cisarua Bogor Kebakaran, Dokumen Ludes Dilalap Api",
-   "summary": "Kantor desa di Cisarua, Kabupaten Bogor terbakar pada 12 Desember 2026, mengakibatkan kerusakan pada dokumen dan bangunan kantor.",
-   "kab_kota": "Kabupaten Bogor",
-   "kecamatan": "Cisarua",
-   "desa": "Cisarua Bogor",
-   "lat": -6.69845,
-   "lon": 106.95522,
-   "location_precision": "kecamatan",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T17:00:49+07:00",
-   "last_reported": "2026-12-12T18:07:11+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "kantor",
-     "name": "Kantor Desa Cisarua"
-    },
-    {
-     "type": "desa",
-     "name": null
-    },
-    {
-     "type": "kantor",
-     "name": "Kantor Desa"
-    }
-   ],
-   "sources": [
-    {
-     "name": "Tribunnewsbogor.com",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbjJISEdHZXM1dkkwMnFuc3BMZVBRVEJIUXlnMFZ3RFVPaU81dFpVUk5Ub3NJZWxlY3Y3MkcyVEFaVmptUHowUW1wY1dpTkVQUzJXWHhLOW42UGN0SXZob2M1N21WZmsySndlYXg4MVRoR2F5RFlFYTdwREVnMW9BbUIzOXFwY2puVlowVFVFb1UzQlVCa0hrZHlxSkkzZEs3Mkp3TW95QWtzVExEZ3gzY1RCdXR3M0lXN1VEU0FxQTRqbGJtSUNwc3lISQ?oc=5",
-     "title": "Kantor Desa Cisarua Bogor Terbakar, Dokumen hingga Kendaraan Dinas Hangus Dilalap Api",
-     "published": "2026-12-12T17:00:49+07:00"
-    },
-    {
-     "name": "tvbangsa.id",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTVo4cmNoMllmUUdlMEx5MTRQMy1EbnMxclZIMXVCa2Q1NTdnMUpyd0hQWm9RbVZBMHJUcVdRdFhlRmhXMGd0TkItYjlmYm1nZnN6QmVhRnFBT2ZsdUNRZnNKZVdGX0o4SENkNEpUTDR1c25Fc2NFQnBlWGJTcDB4WHFIREhJaFNUQnB2YXR3V1VCYS15c0dVS3FlR0o1UDF2?oc=5",
-     "title": "Kebakaran Hanguskan Kantor Desa di Bogor, Dokumen Ikut Ludes",
-     "published": "2026-12-12T17:01:09+07:00"
-    },
-    {
-     "name": "شبكة تواصل الإخبارية",
-     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9HU2w0Y3NLeHAyUE1kN2NBUTBwbFpqVjY1NlhnTko4ejBIcTFPMW1XSWczWXhMOXhqQWxPWlZHUXZpRHREXzJUZDJ6M1JHbzRMUWc4?oc=5",
-     "title": "Kebakaran Hanguskan Kantor Desa Cisarua di Bogor",
-     "published": "2026-12-12T17:05:01+07:00"
-    },
-    {
-     "name": "CNN Indonesia",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPdS16SkZBcVRjNkdwZEtpREFSY2ktbkVyOW55M01nN0FzazJTbmhjU3hnOW0tdGdJVzlOeVlmT3k3aGs3c3BTY1MyZmdIY1hwRFo2X3Mxb3Jnd3l0Q2pWdGdkeVhKcnJaSXJTVlBTMXpxRFhtOGMwSEtmQzRGaUJ3alpJalI1eWFOaXg3ampHN3l0cUt4bWRTQTNBRzZNNDNZaWRka3JjaVJ4cDB6QmtDTjk0eUZIYjFJWkVaTDhpa0pWd01kTDJR0gHMAUFVX3lxTE41Rm5Lb0VhV05QSDlTSFFLNVpyN045c0F0eHhUemJjZFlhYzBIa0xZdjdMenFfRWgwZTNmeVRTc1lNc3ZqWkU4dFNIVURQLXVtd0tvakJNVERDZWVKeW5wSUNxX1FiaW5PajMzQl9ORmNGT0Rjd0J6OGJvT3pkcmU0OVJPcktwa3hfYlVlNXE5LXV2VnBDSnNrMlpFdUhkOTREaTBIYXBITXljd3NmRS1wNUx3ejBZTTRTVEN3Rl9FcU52SWFwajBaQmRZRQ?oc=5",
-     "title": "Kantor Desa di Cisarua Bogor Kebakaran, Dokumen Ludes Dilalap Api",
-     "published": "2026-12-12T17:17:19+07:00"
-    },
-    {
-     "name": "Poros Jakarta",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQZHpSRk1GblhmbFg4Q1lSVnRia1U4NFhwR3ZocTNoUWxhaUlYMEN4THdtejBITEVLMG85NUpTNnV4Q1VNSEFuVzBudDhGRGVoMWEwaDQzZkUzWDQwTWxnVnRKQnVmYTZ2Z1hlUW9sdDZkYXpFNE1xMXBmYTZCTVBSXzZrMHBYZ3ZjWHF6eXBhblI5TFBPcWU3YW9uMXVoTm1KbW82djVtdlRVQzNMSTlHLVhRdVFpMjJVUmZGSVhfaFhaVHVqNGo40gHMAUFVX3lxTE9Rc1hNTFgwV2t4ZDg4U0h5MjUtSFpGcDZNci1vTVR6TUFqc2VTdzB5eFl1My1BazB5RVQ2MEdMM0V0YmNkLU9IWm9SRHRIYUhoTkxlNmEtd0d3SUhWeUdoVWtzRk9nUFpvOFByR25hUFhsb1ZIcDY3UElrSmZmX2lHYVFGU1VUeUR3bWVWMk82US1KdVBCN2NKSW5TSHF2RUZab2dFTmRySTNSMXg2Y2s2Wm9wdGlGWlR0Q24zQXFOZUhiRmc4Vk4zNUVVaw?oc=5",
-     "title": "Kantor Desa Cisarua Bogor Ludes Terbakar, Dokumen Penting dan Motor Dinas Hangus",
-     "published": "2026-12-12T18:07:11+07:00"
-    }
-   ],
-   "report_count": 5,
-   "extraction": "llm",
-   "confidence": 0.99
-  },
-  {
-   "id": "48a3f7339b",
-   "category": "banjir",
-   "subcategory": null,
-   "title": "Banjir SMPN 55 Bandung Berkaitan dengan Irigasi Kabupaten Bandung, Farhan Minta Koordinasi Lintas Daerah",
-   "summary": "Banjir melanda SMPN 55 Bandung yang terkait dengan sistem irigasi Kabupaten Bandung, menimbulkan kerusakan pada fasilitas sekolah.",
-   "kab_kota": "Kota Bandung",
-   "kecamatan": null,
-   "desa": null,
-   "lat": -6.91924,
-   "lon": 107.6366,
-   "location_precision": "kab_kota",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T18:02:59+07:00",
-   "last_reported": "2026-12-12T18:02:59+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "sekolah",
-     "name": "SMPN 55 Bandung"
-    }
-   ],
-   "sources": [
-    {
-     "name": "rmoljabar.id",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPRnREMS0wX0g3WnBaemFMZHJzc1ZfUFdaSmN4NW5NX2RZVmpCX0pLUG5zaGpIMTU1QmlUbWtoX05sa21wOUcwOHUwY3Y4TTZXelM4ZEo0ZWdZc2h5SUk4TU95SXExVnRkaUREczVYUFpzZjJtaWM0SXVDQ19acWIxcVNtWWQ2eFRZWnVITkU0d0xzQWNsRnY1NWlpRURwYTRLekhETENZdklNMTRCQ1JxMXpmN1NxdmRKcXR2amVFOTUyX1h1cXJ3?oc=5",
-     "title": "Banjir SMPN 55 Bandung Berkaitan dengan Irigasi Kabupaten Bandung, Farhan Minta Koordinasi Lintas Daerah",
-     "published": "2026-12-12T18:02:59+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.9
-  },
-  {
-   "id": "6c3245c892",
-   "category": "kebakaran",
-   "subcategory": null,
-   "title": "Rumah Milik Dedi Karnata Ludes Terbakar di Tasikmalaya Selatan, Kerugian Rp 1,5 Miliar",
-   "summary": "Sebuah rumah milik Dedi Karnata di Tasikmalaya Selatan terbakar, mengakibatkan kerugian sekitar Rp 1,5 miliar.",
-   "kab_kota": "Kabupaten Tasikmalaya",
-   "kecamatan": null,
-   "desa": null,
-   "lat": -7.49674,
-   "lon": 108.14157,
-   "location_precision": "kab_kota",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T18:01:58+07:00",
-   "last_reported": "2026-12-12T18:01:58+07:00",
-   "victims": {},
-   "affected_entities": [
-    {
-     "type": "rumah",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "Tribunnews.com",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPSVVsTUFLTVhRTG9sTGJqU3V3YnhiTmZyZENlcEVFb3dHWDdzeGxEalBhUElpZVpoUEtXdGVzdTlVcEg2YzdqdWhXOVF2MVo3UWswU3g4ZjlDdnd3dEtILTJ6dThCNWNlV25BQ1VTQUZDdE03RS1fSldiUDZDdGxSNVVIcF8tSkhvMFVtLUtxbHNBb3FhRTNzLTktTjVPeDlxMWRnU015cGxCTXJGZmQ1aFkyZFBwNVgySzBQTXNmb0Z0SVYzT2V1VmRsZHBCejVDQm1Zcg?oc=5",
-     "title": "Rumah Milik Dedi Karnata Ludes Terbakar di Tasikmalaya Selatan, Kerugian Rp 1,5 Miliar",
-     "published": "2026-12-12T18:01:58+07:00"
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.95
-  },
-  {
-   "id": "30247bcc50",
-   "category": "kebakaran",
-   "subcategory": "permukiman",
-   "title": "Charger HP Diduga Picu Kebakaran Maut di Bekasi, 4 Rumah Rusak dan Kerugian Capai Rp800 Juta",
-   "summary": "Sebuah kebakaran yang diduga dipicu oleh pengisi daya ponsel terjadi di Kabupaten Bekasi, menyebabkan 4 rumah rusak dan kerugian ditaksir mencapai Rp800 juta.",
-   "kab_kota": "Kabupaten Bekasi",
-   "kecamatan": null,
-   "desa": null,
-   "lat": -6.21975,
-   "lon": 107.12171,
-   "location_precision": "kab_kota",
-   "event_time": null,
-   "past": false,
-   "event_age_days": null,
-   "first_reported": "2026-12-12T17:57:24+07:00",
-   "last_reported": "2026-12-12T17:57:24+07:00",
-   "victims": {
-    "houses": 4
-   },
-   "affected_entities": [
-    {
-     "type": "permukiman",
-     "name": null
-    }
-   ],
-   "sources": [
-    {
-     "name": "Wawai News",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRFNLRy1NdnF0ZjVFN21vNW42UmlRN0FVZi1USVByQW15NHZFb2Y2ZHVmcW1rU1pRWmFvMmRhQUZ2WjRHWnRfYjVQenNJOFM5Ymo3Qzd3cW00Wks0NE5fb2VzTUhORzdmb091VFk5c25nOG5VQUlnUndKSTlXckdsSVFBbURIX2l5b0l6SVNfaTNUdlpQbUU4OUVVY2tqX3YxTzBJS081LVdiT2dFemFXaWZLUQ?oc=5",
-     "title": "Charger HP Diduga Picu Kebakaran Maut di Bekasi, 4 Rumah Rusak dan Kerugian Capai Rp800 Juta",
-     "published": "2026-12-12T17:57:24+07:00",
-     "victims": {
-      "houses": 4
-     }
-    }
-   ],
-   "report_count": 1,
-   "extraction": "llm",
-   "confidence": 0.95
   }
  ]
 }
