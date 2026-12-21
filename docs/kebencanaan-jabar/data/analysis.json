@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-14T23:48:52+07:00",
+ "generated_at": "2026-12-21T15:21:45+07:00",
  "retention_days": 30,
  "stats": {
-  "queued_this_run": 71,
-  "accepted": 1,
-  "rejected": 19,
-  "deferred": 20,
-  "pending": 120,
-  "published": 7
+  "queued_this_run": 75,
+  "accepted": 2,
+  "rejected": 10,
+  "deferred": 28,
+  "pending": 167,
+  "published": 8
  },
  "llm_providers": [
   {
@@ -41,15 +41,14 @@
   {
    "name": "glm",
    "model": "glm-4.5-flash",
-   "calls": 0,
-   "exhausted": "all models unavailable (rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}})",
+   "calls": 4,
+   "exhausted": null,
    "dead_models": [
-    "glm-4.7-flash",
-    "glm-4.5-flash"
+    "glm-4.7-flash"
    ],
    "errors": [
     "glm-4.7-flash: rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}",
-    "glm-4.5-flash: rate limited: Error code: 429 - {'error': {'code': '1305', 'message': 'The service may be temporarily overloaded, please try again later'}}"
+    "glm-4.5-flash: no response within 60s"
    ]
   },
   {
@@ -68,7 +67,7 @@
    "ok": true,
    "items": 50,
    "error": null,
-   "seconds": 0.4
+   "seconds": 0.6
   },
   {
    "id": "ugm",
@@ -76,15 +75,15 @@
    "ok": true,
    "items": 10,
    "error": null,
-   "seconds": 1.8
+   "seconds": 2.5
   },
   {
    "id": "ipb",
    "name": "IPB University",
-   "ok": true,
-   "items": 10,
-   "error": null,
-   "seconds": 4.2
+   "ok": false,
+   "items": 0,
+   "error": "ConnectError: [Errno 104] Connection reset by peer",
+   "seconds": 1.2
   },
   {
    "id": "unpad",
@@ -92,7 +91,7 @@
    "ok": false,
    "items": 0,
    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.unpad.ac.id/feed/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
-   "seconds": 1.2
+   "seconds": 1.1
   },
   {
    "id": "mongabay-id",
@@ -100,26 +99,73 @@
    "ok": true,
    "items": 20,
    "error": null,
-   "seconds": 0.5
+   "seconds": 0.6
   },
   {
    "id": "bing-analisis",
    "name": "Bing News",
    "ok": true,
-   "items": 326,
+   "items": 347,
    "error": null,
-   "seconds": 6.7
+   "seconds": 8.3
   },
   {
    "id": "gnews-analisis",
    "name": "Google News",
    "ok": true,
-   "items": 224,
+   "items": 261,
    "error": null,
-   "seconds": 2.8
+   "seconds": 2.6
   }
  ],
  "entries": [
+  {
+   "id": "0ebaca0437",
+   "category": "perundungan",
+   "kind": "pendapat_pakar",
+   "title": "Dari Perundungan hingga Konten Kekerasan, Pakar Ungkap Kompleksitas Kasus Siswa di Lembang",
+   "url": "https://bandung.kompas.com/read/2026/12/17/154750078/dari-perundungan-hingga-konten-kekerasan-pakar-ungkap-kompleksitas-kasus",
+   "source": "Kompas.com Jawa Barat",
+   "published": "2026-12-17T15:47:50+07:00",
+   "experts": [
+    {
+     "name": "Rommy Fibri Hardiyanto",
+     "affiliation": "Pakar Komunikasi"
+    }
+   ],
+   "kab_kota": [
+    "Kabupaten Bandung Barat"
+   ],
+   "finding": "Pakar menilai paparan konten kekerasan di media sosial dapat mengubah persepsi remaja sehingga terjadi desensitisasi terhadap kekerasan.",
+   "evidence": "\"Ketika anak atau remaja terus-menerus mengonsumsi konten kekerasan, konstruksi mereka tentang realitas sosial berpotensi mengalami pergeseran...\"",
+   "verified_by": [
+    "groq/openai/gpt-oss-120b",
+    "gemini/gemini-flash-lite-latest"
+   ]
+  },
+  {
+   "id": "e3139fc803",
+   "category": "longsor",
+   "kind": "pendapat_pakar",
+   "title": "Pakar Ingatkan Risiko dan Penyebab Longsor di Sukabumi",
+   "url": "https://www.bloombergtechnoz.com/detail-news/130987/pakar-ingatkan-risiko-dan-penyebab-longsor-di-sukabumi",
+   "source": "Bloomberg Technoz",
+   "published": "2026-12-17T15:40:00+07:00",
+   "experts": [
+    {
+     "name": "Dr Daryono"
+    }
+   ],
+   "kab_kota": [
+    "Kabupaten Sukabumi"
+   ],
+   "finding": "Dr Daryono menjelaskan bahwa peristiwa longsor di jalur kereta api Sukabumi dipicu oleh kondisi geologi perbukitan, lereng curam, dan tanah lapuk, yang diperparah oleh hujan intensitas tinggi, perubahan tutupan lahan, serta sistem drainase yang buruk.",
+   "evidence": "Dari aspek lingkungan, perubahan tutupan lahan, pemotongan lereng, erosi, serta buruknya sistem drainase dapat memperbesar potensi longsor.",
+   "verified_by": [
+    "gemini/gemini-flash-lite-latest",
+    "groq/openai/gpt-oss-120b"
+   ]
+  },
   {
    "id": "2b761fad56",
    "category": "banjir",
@@ -269,29 +315,6 @@
    "verified_by": [
     "groq/openai/gpt-oss-120b",
     "glm/glm-4.5-flash"
-   ]
-  },
-  {
-   "id": "422e046611",
-   "category": "banjir",
-   "kind": "pendapat_pakar",
-   "title": "Bandung Butuh Rp1,2 Triliun Atasi Banjir, Pengamat Lingkungan: Jangan Cuma Bangun Sodetan dan Kolam Retensi",
-   "url": "https://jabarekspres.com/berita/2026/11/19/bandung-butuh-rp12-triliun-atasi-banjir-pengamat-lingkungan-jangan-cuma-bangun-sodetan-dan-kolam-retensi/",
-   "source": "jabarekspres.com",
-   "published": "2026-11-19T16:17:29+07:00",
-   "experts": [
-    {
-     "name": "Suwatno"
-    }
-   ],
-   "kab_kota": [
-    "Kota Bandung"
-   ],
-   "finding": "Pengamat lingkungan Suwatno menilai penanganan banjir di Bandung harus mengatasi masalah lingkungan seperti berkurangnya kawasan resapan, alih fungsi lahan, dan sedimentasi, bukan hanya membangun sodetan dan kolam retensi.",
-   "evidence": "“Jangan sampai kita hanya sibuk membangun sodetan dan kolam retensi, tetapi persoalan lingkungan yang menjadi penyebab banjir justru tidak disentuh.”",
-   "verified_by": [
-    "groq/openai/gpt-oss-120b",
-    "gemini/gemini-flash-lite-latest"
    ]
   }
  ]
