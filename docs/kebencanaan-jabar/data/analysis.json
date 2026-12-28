@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-21T15:21:45+07:00",
+ "generated_at": "2026-12-28T16:18:39+07:00",
  "retention_days": 30,
  "stats": {
-  "queued_this_run": 75,
-  "accepted": 2,
+  "queued_this_run": 65,
+  "accepted": 5,
   "rejected": 10,
-  "deferred": 28,
-  "pending": 167,
-  "published": 8
+  "deferred": 25,
+  "pending": 202,
+  "published": 9
  },
  "llm_providers": [
   {
@@ -25,7 +25,7 @@
   {
    "name": "groq",
    "model": "openai/gpt-oss-120b",
-   "calls": 9,
+   "calls": 11,
    "exhausted": null,
    "dead_models": [],
    "errors": []
@@ -41,7 +41,7 @@
   {
    "name": "glm",
    "model": "glm-4.5-flash",
-   "calls": 4,
+   "calls": 12,
    "exhausted": null,
    "dead_models": [
     "glm-4.7-flash"
@@ -54,10 +54,12 @@
   {
    "name": "gemini",
    "model": "gemini-flash-lite-latest",
-   "calls": 8,
+   "calls": 12,
    "exhausted": null,
    "dead_models": [],
-   "errors": []
+   "errors": [
+    "gemini-flash-latest: HTTP 503: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]"
+   ]
   }
  ],
  "source_status": [
@@ -67,7 +69,7 @@
    "ok": true,
    "items": 50,
    "error": null,
-   "seconds": 0.6
+   "seconds": 0.4
   },
   {
    "id": "ugm",
@@ -80,10 +82,10 @@
   {
    "id": "ipb",
    "name": "IPB University",
-   "ok": false,
-   "items": 0,
-   "error": "ConnectError: [Errno 104] Connection reset by peer",
-   "seconds": 1.2
+   "ok": true,
+   "items": 10,
+   "error": null,
+   "seconds": 4.7
   },
   {
    "id": "unpad",
@@ -91,7 +93,7 @@
    "ok": false,
    "items": 0,
    "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.unpad.ac.id/feed/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
-   "seconds": 1.1
+   "seconds": 0.5
   },
   {
    "id": "mongabay-id",
@@ -99,26 +101,143 @@
    "ok": true,
    "items": 20,
    "error": null,
-   "seconds": 0.6
+   "seconds": 0.5
   },
   {
    "id": "bing-analisis",
    "name": "Bing News",
    "ok": true,
-   "items": 347,
+   "items": 335,
    "error": null,
-   "seconds": 8.3
+   "seconds": 7.2
   },
   {
    "id": "gnews-analisis",
    "name": "Google News",
    "ok": true,
-   "items": 261,
+   "items": 188,
    "error": null,
-   "seconds": 2.6
+   "seconds": 2.4
   }
  ],
  "entries": [
+  {
+   "id": "62161cafb1",
+   "category": "banjir",
+   "kind": "pendapat_pakar",
+   "title": "Guru Besar UPI Rekomendasikan Pembangunan Sumur Resapan untuk Mengendalikan Aliran Permukaan dan Banjir di Bandung",
+   "url": "https://www.pantau.com/nasional/388107/guru-besar-upi-rekomendasikan-pembangunan-sumur-resapan-untuk-mengendalikan-aliran-permukaan-dan-banjir-di-bandung",
+   "source": "pantau.com",
+   "published": "2026-12-26T13:17:00+07:00",
+   "experts": [
+    {
+     "name": "Prof Dede Sugandi",
+     "affiliation": "Universitas Pendidikan Indonesia"
+    }
+   ],
+   "kab_kota": [
+    "Kota Bandung"
+   ],
+   "finding": "Guru Besar UPI Prof Dede Sugandi menyarankan pembangunan sumur resapan untuk meningkatkan daya serap tanah dan mengurangi aliran permukaan yang menjadi penyebab banjir di Bandung.",
+   "evidence": "\"Jika tanah tertutup lapisan kedap air seperti rumah, pabrik, kantor, tembok, beton, aspal atau penutup yang menutup tanah kedap air, maka air hujan tersebut menjadi aliran permukaan,\" kata Dede dalam keterangannya di Bandung, Jumat (25/12/2026).",
+   "verified_by": [
+    "groq/openai/gpt-oss-120b",
+    "glm/glm-4.5-flash"
+   ]
+  },
+  {
+   "id": "15acfce146",
+   "category": "banjir",
+   "kind": "pendapat_pakar",
+   "title": "Pakar ITB Sebut Banjir Berulang di Bandung Bukan Force Majeure: Infrastruktur Perlu Diperkuat",
+   "url": "https://www.kompas.tv/regional/709871/pakar-itb-sebut-banjir-berulang-di-bandung-bukan-force-majeure-infrastruktur-perlu-diperkuat",
+   "source": "Kompas TV Jawa Barat",
+   "published": "2026-12-26T06:59:27+07:00",
+   "experts": [
+    {
+     "name": "Hadi Kardhana",
+     "affiliation": "Institut Teknologi Bandung (ITB)"
+    }
+   ],
+   "kab_kota": [
+    "Kota Bandung",
+    "Kabupaten Bandung"
+   ],
+   "finding": "Banjir berulang di Cekungan Bandung merupakan risiko yang dapat diantisipasi dan bukan force majeure, disebabkan oleh penurunan muka tanah, keterbatasan kapasitas drainase, serta pengelolaan lingkungan yang perlu diperkuat dengan kombinasi infrastruktur konvensional dan hijau.",
+   "evidence": "\"Sifatnya bukan force majeure, tapi yang memang harus kita bisa antisipasi,\" ujarnya.",
+   "verified_by": [
+    "glm/glm-4.5-flash",
+    "gemini/gemini-flash-latest"
+   ]
+  },
+  {
+   "id": "f38394f37b",
+   "category": "banjir",
+   "kind": "pendapat_pakar",
+   "title": "Banjir Cekungan Bandung, Pakar ITB Ungkap 4 Faktor Penyebab Utama",
+   "url": "https://jabar.antaranews.com/berita/726356/banjir-cekungan-bandung-pakar-itb-ungkap-4-faktor-penyebab-utama",
+   "source": "ANTARA Jawa Barat",
+   "published": "2026-12-22T22:15:54+07:00",
+   "experts": [
+    {
+     "name": "Edi Riawan",
+     "affiliation": "Institut Teknologi Bandung"
+    }
+   ],
+   "kab_kota": [
+    "Kota Bandung"
+   ],
+   "finding": "Menurut pakar ITB, banjir di Cekungan Bandung dipengaruhi empat faktor utama: kapasitas sungai dan drainase, perubahan tata guna lahan, penurunan muka tanah, serta perubahan iklim.",
+   "evidence": "Empat faktor ini perlu diperhatikan agar ke depannya banjir tidak semakin parah,\" ujarnya.",
+   "verified_by": [
+    "groq/openai/gpt-oss-120b",
+    "glm/glm-4.5-flash"
+   ]
+  },
+  {
+   "id": "4a15837f5b",
+   "category": "angin",
+   "kind": "pendapat_pakar",
+   "title": "Bogor-Depok Catat 5.500 Sambaran Petir dalam Tiga Jam, Tanda Cuaca Ekstrem? Ini Kata Dosen IPB University",
+   "url": "https://www.ipb.ac.id/news/index/2026/12/bogor-depok-catat-5-500-sambaran-petir-dalam-tiga-jam-tanda-cuaca-ekstrem-ini-kata-dosen-ipb-university/",
+   "source": "IPB University",
+   "published": "2026-12-22T14:05:45+07:00",
+   "experts": [
+    {
+     "name": "Dr Givo Alsepan",
+     "affiliation": "IPB University"
+    }
+   ],
+   "kab_kota": [
+    "Kabupaten Bogor",
+    "Kota Depok"
+   ],
+   "finding": "Aktivitas petir tinggi di Bogor dan Depok disebabkan oleh pertumbuhan awan cumulonimbus yang didukung oleh kondisi geografis pegunungan dan faktor atmosfer lainnya.",
+   "evidence": "Kondisi geografis Bogor yang berdekatan dengan kawasan pegunungan, seperti Gunung Salak dan Gunung Gede-Pangrango, dinilainya dapat turut mendukung pertumbuhan awan konvektif.",
+   "verified_by": [
+    "glm/glm-4.5-flash",
+    "groq/openai/gpt-oss-120b"
+   ]
+  },
+  {
+   "id": "67f0cf1f18",
+   "category": "gempa",
+   "kind": "kajian_lembaga",
+   "title": "BMKG Petakan 5 Sesar di Bogor, Jadi Acuan Tata Ruang dan Mitigasi Bencana",
+   "url": "https://www.metrotvnews.com/play/K5nC1L8M-bmkg-petakan-5-sesar-di-bogor-jadi-acuan-tata-ruang-dan-mitigasi-bencana",
+   "source": "Metro TV News",
+   "published": "2026-12-22T13:04:00+07:00",
+   "experts": [],
+   "kab_kota": [
+    "Kota Bogor"
+   ],
+   "finding": "Hasil pemetaan mikrozonasi gempa bumi oleh BMKG menunjukkan terdapat lima sesar di wilayah Kota Bogor yang perlu diwaspadai sebagai dasar penyusunan langkah mitigasi dan perencanaan pembangunan.",
+   "evidence": "Hasil kajian tersebut menunjukkan terdapat lima sesar yang perlu diwaspadai sebagai dasar penyusunan langkah mitigasi serta perencanaan pembangunan kota.",
+   "verified_by": [
+    "gemini/gemini-flash-lite-latest",
+    "groq/openai/gpt-oss-120b"
+   ]
+  },
   {
    "id": "0ebaca0437",
    "category": "perundungan",
@@ -216,105 +335,6 @@
    "verified_by": [
     "glm/glm-4.5-flash",
     "groq/openai/gpt-oss-120b"
-   ]
-  },
-  {
-   "id": "78e00cb125",
-   "category": "banjir",
-   "kind": "pendapat_pakar",
-   "title": "Siaga Darurat Bencana Majalengka hingga Mei 2027, Ini Daftar Kecamatan Rawan Banjir dan Longsor",
-   "url": "https://lintaspriangan.com/berita-jabar/berita-majalengka/siaga-darurat-bencana-majalengka-berita-majalengka-261126/",
-   "source": "Lintas Priangan",
-   "published": "2026-11-25T22:15:35+00:00",
-   "experts": [
-    {
-     "name": "Agus Tamim",
-     "affiliation": "Kepala BPBD Kabupaten Majalengka"
-    },
-    {
-     "name": "Yayan Sumantri",
-     "affiliation": "Kepala Badan Keuangan dan Aset Daerah Kabupaten Majalengka"
-    },
-    {
-     "name": "Eman Suherman",
-     "affiliation": "Bupati Majalengka"
-    }
-   ],
-   "kab_kota": [
-    "Kabupaten Majalengka"
-   ],
-   "finding": "Majalengka ditetapkan siaga darurat hingga Mei 2027 karena sejumlah kecamatan rawan banjir dan longsor, dengan fokus pada kesiapsiagaan menghadapi ancaman hidrometeorologi.",
-   "evidence": "Kepala BPBD Kabupaten Majalengka, Agus Tamim, mengidentifikasi sejumlah kecamatan dengan riwayat kerawanan banjir dan tanah longsor.",
-   "verified_by": [
-    "groq/openai/gpt-oss-120b",
-    "glm/glm-4.7-flash"
-   ]
-  },
-  {
-   "id": "98b4c74b14",
-   "category": "banjir",
-   "kind": "pendapat_pakar",
-   "title": "Waspada Cuaca Ekstrem Garut Hari Ini, BMKG Prediksi Hujan Sangat Lebat",
-   "url": "https://lintaspriangan.com/priangan-timur/berita-garut/cuaca-ekstrem-garut-berita-garut-261126/",
-   "source": "Lintas Priangan",
-   "published": "2026-11-25T19:19:26+00:00",
-   "experts": [
-    {
-     "name": "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)",
-     "affiliation": "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)"
-    }
-   ],
-   "kab_kota": [
-    "Kabupaten Garut"
-   ],
-   "finding": "BMKG memprediksi Kabupaten Garut berpotensi mengalami hujan sangat lebat pada Kamis (26/11/2026), yang berpotensi memicu ancaman banjir, longsor, dan kerusakan infrastruktur.",
-   "evidence": "Kabupaten Garut termasuk wilayah yang berpotensi mengalami hujan sangat lebat.",
-   "verified_by": [
-    "glm/glm-4.7-flash",
-    "gemini/gemini-flash-lite-latest"
-   ]
-  },
-  {
-   "id": "72b3230212",
-   "category": "banjir",
-   "kind": "kajian_lembaga",
-   "title": "Kajian BPBD: Muaragembong Paling Luas Rawan Banjir, Disusul Pebayuran",
-   "url": "https://infobekasi.co.id/2026/11/25/kajian-bpbd-muaragembong-paling-luas-rawan-banjir-disusul-pebayuran/",
-   "source": "Info Bekasi",
-   "published": "2026-11-25T11:36:03+07:00",
-   "experts": [],
-   "kab_kota": [
-    "Kabupaten Bekasi"
-   ],
-   "finding": "Muaragembong memiliki luas potensi banjir terbesar di Kabupaten Bekasi dengan 12.767,21 hektare, termasuk 7.505,35 hektare zona bahaya tinggi.",
-   "evidence": "Muaragembong menempati posisi teratas dengan total luas potensi banjir 12.767,21 hektare, di mana 7.505,35 hektare di antaranya masuk zona bahaya tinggi.",
-   "verified_by": [
-    "groq/openai/gpt-oss-120b",
-    "glm/glm-4.5-flash"
-   ]
-  },
-  {
-   "id": "9b5aa482a6",
-   "category": "kecelakaan",
-   "kind": "pendapat_pakar",
-   "title": "Korlantas Turunkan Tim TAA Telusuri Penyebab Kecelakaan Maut di Sumedang",
-   "url": "https://www.detik.com/jabar/berita/d-8767113/korlantas-turunkan-tim-taa-telusuri-penyebab-kecelakaan-maut-di-sumedang",
-   "source": "detikJabar",
-   "published": "2026-11-24T11:22:26+07:00",
-   "experts": [
-    {
-     "name": "Budi Indra Dermawan",
-     "affiliation": "Direktorat Penegakan Hukum (Dirgakkum) Korlantas Polri"
-    }
-   ],
-   "kab_kota": [
-    "Kabupaten Sumedang"
-   ],
-   "finding": "Tim gabungan Korlantas Polri melakukan Traffic Accident Analysis (TAA) untuk mengurai kronologi dan faktor penyebab kecelakaan maut di Sumedang secara menyeluruh.",
-   "evidence": "\"Kami beserta tim hari ini melakukan Traffic Accident Analysis (TAA), jadi melihat sampai sejauh mana proses terjadinya kecelakaan,\" ujar Budi di lokasi kejadian.",
-   "verified_by": [
-    "groq/openai/gpt-oss-120b",
-    "glm/glm-4.5-flash"
    ]
   }
  ]
